@@ -1,0 +1,62 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "DevNest",
+  "version": "1.0.0",
+  "identifier": "com.devnest.desktop",
+  "build": {
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist",
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:5173"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "DevNest",
+        "width": 1024,
+        "height": 660,
+        "minWidth": 680,
+        "minHeight": 440,
+        "decorations": false,
+        "center": true,
+        "resizable": true,
+        "visible": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:",
+      "capabilities": [
+        {
+          "identifier": "main-window",
+          "windows": ["main"],
+          "permissions": [
+            "core:default",
+            "core:window:allow-start-dragging",
+            "core:window:allow-minimize",
+            "core:window:allow-toggle-maximize",
+            "core:window:allow-close",
+            "core:window:allow-start-resize-dragging",
+            "core:window:allow-set-size",
+            "core:window:allow-set-position",
+            "core:window:allow-is-maximized"
+          ]
+        }
+      ]
+    }
+  },
+  "bundle": {
+    "windows": {
+      "nsis": {
+        "languages": ["English"],
+        "installMode": "currentUser"
+      }
+    },
+    "targets": ["nsis"],
+    "icon": ["icons/icon.ico"],
+    "active": true,
+    "publisher": "Leofric Hudde",
+    "copyright": "Copyright © 2026 Leofric Hudde",
+    "shortDescription": "A local workspace for software projects",
+    "category": "DeveloperTool"
+  }
+}

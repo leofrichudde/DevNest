@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="300" viewBox="0 0 1280 300" role="img" aria-label="DevNest — A local workspace for your code">
+<defs><linearGradient id="bg"><stop stop-color="#13131c"/><stop offset="1" stop-color="#241948"/></linearGradient><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#9981ec" opacity=".22"/></pattern></defs>
+<rect width="1280" height="300" rx="22" fill="url(#bg)"/><rect x="760" width="500" height="300" fill="url(#grid)"/>
+<g transform="translate(48 66) scale(.32)"><path fill="#a27aff" d="M56 185 157 80 325 215 456 80V323L355 432 187 297 56 432Z"/><path fill="#7242d6" d="M56 185 187 297 56 432ZM456 323 325 215 456 80Z"/></g>
+<g font-family="Segoe UI,Arial,sans-serif"><text x="238" y="146" font-size="82" font-weight="700" fill="#fff">DevNest</text><text x="242" y="204" font-size="30" fill="#ccc5e4">A local workspace for your code</text></g>
+<g fill="none" stroke="#996bff" stroke-width="8" stroke-linecap="round"><path d="M833 210H1168M902 210C978 210 934 94 1012 94H1115" /><g fill="#251b44"><circle cx="833" cy="210" r="15"/><circle cx="902" cy="210" r="15"/><circle cx="1012" cy="94" r="15"/><circle cx="1115" cy="94" r="15"/><circle cx="1168" cy="210" r="15"/></g></g></svg>

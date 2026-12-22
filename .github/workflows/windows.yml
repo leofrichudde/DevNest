@@ -1,0 +1,23 @@
+name: Windows build
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: cargo test --locked --release --manifest-path src-tauri/Cargo.toml --features tauri/custom-protocol
+      - run: npm run package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DevNest-windows-x64
+          path: src-tauri/target/release/bundle/nsis/*-setup.exe
+          if-no-files-found: error
+

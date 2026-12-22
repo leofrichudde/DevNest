@@ -1,0 +1,14 @@
+node_modules/
+dist/
+release/
+src-tauri/target/
+src-tauri/gen/
+*.log
+.env
+.native/
+.env.*
+!.env.example
+# Only the Windows icon and its source are distributed.
+src-tauri/icons/*
+!src-tauri/icons/icon.ico
+!src-tauri/icons/icon.png

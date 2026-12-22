@@ -1,0 +1,55 @@
+# DevNest 1.0.0 for Windows
+
+Install DevNest, add your first project and run it locally. You can use the workspace without a GitHub account.
+
+## 1. Choose a download
+
+- **Recommended for most users** — Run `DevNest-1.0.0-x64-setup.exe` and follow the installer. It installs for your Windows account. Open DevNest from Start.
+- **Portable** — Save `DevNest-1.0.0-x64-portable.exe` in a folder you control and open it directly. Preferences and workspace data still use your Windows profile.
+- **Source code** — Choose this only if you plan to build the app. The README lists the developer tools. Running either executable requires no Rust compiler or build tools.
+
+Both executables target **64-bit Windows on x64** and require the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/). If Windows reports a missing runtime, install the Evergreen Runtime for x64 and reopen DevNest. For offline installation, download the Evergreen Standalone Installer in advance.
+
+**Before opening the file** — Version 1.0.0 is unsigned. Windows may show an unknown publisher warning. Use a trusted download source. Compare the SHA-256 value with the matching entry in `DevNest-1.0.0-SHA256.txt`. In PowerShell opened in the download folder, run `Get-FileHash .\DevNest-1.0.0-x64-setup.exe -Algorithm SHA256`. For portable, substitute its filename. Stop if the values differ or you cannot verify the source.
+
+## 2. Add your first project
+
+1. Select **Add project** or **Workspace → Add folder**. Choose a trusted folder containing a project file such as `package.json`, `Cargo.toml` or a Git repository.
+2. Open **Projects**. Click the project name and expand **Environment checker** to see what is available.
+3. Press **Ctrl+K** to find a project or action. Use **Settings → Appearance** for light or dark mode. **Settings → Auto-refresh** controls local scans.
+
+If a project is missing, add its own folder directly. The scanner stops at the first project in each path. Removing a folder from Workspace leaves your files on disk.
+
+## 3. Install only the tools you need
+
+- **Run npm projects** — Install [Node.js with npm](https://nodejs.org/en/download). Use the version your project specifies. Check `node -v` and `npm.cmd -v`.
+- **Commit and sync** — Install [Git for Windows](https://git-scm.com/install/windows). Check `git --version`. Set your Git author name and email before your first commit.
+- **Browse GitHub and clone projects** — Install Git and [GitHub CLI](https://cli.github.com/). Check `gh --version`. You need internet access and a GitHub account for these features.
+
+Run the checks in a new PowerShell window. Close and reopen DevNest after installing tools so it picks up your updated PATH.
+
+## 4. Run a trusted npm project
+
+1. Read the project's README and check its scripts. For a trusted npm project with a current `package-lock.json`, run [npm.cmd ci](https://docs.npmjs.com/cli/v11/commands/npm-ci/) in the project folder. This replaces existing node_modules and may run installation scripts. Follow the project's own instructions for other package managers.
+2. In **Projects**, click **Refresh**, then **Run**. Check the folder and command before confirming. DevNest prefers the dev script and falls back to start. npm can also run pre and post hooks.
+3. Read **Terminal → Process output** for the local URL or errors. Use **Stop** on the project card when finished. Closing DevNest stops managed services.
+
+## 5. Connect GitHub and sync
+
+1. Open **Settings → GitHub account**. Select **Connect GitHub** for an existing CLI session or **Sign in with browser** and follow the prompts. Confirm the username in the sidebar.
+2. Open **GitHub** and choose **Clone** on a repository. For another accessible repository, enter `owner/repository` and select **Clone by name**. Choose a destination when prompted.
+3. In **Projects**, select **Commit**. Review the diff, stage only the intended files, enter a message and commit. This saves a local snapshot.
+4. Use **Push** to send committed history to the displayed remote branch. Check the account, destination and files first. For a new repository, use **GitHub → Publish or push → Review**. Check visibility and exclude secrets before publishing.
+5. To bring changes down, use **Fetch** to update remote information and **Pull** with a clean working tree. DevNest only allows fast-forward pulls.
+
+**Disconnect** stops automatic reconnection in DevNest. GitHub CLI stays signed in. Switching the active CLI account can affect other apps.
+
+## 6. Troubleshooting
+
+- **Run is disabled** — Check that package.json contains a nonempty dev or start script. Save changes and select Refresh. Other project types can use a trusted launch profile in Processes.
+- **Project changed** — Refresh and review the new command before approving it.
+- **A service exits immediately** — Read Process output for missing dependencies, required environment variables or a port already in use.
+- **GitHub shows the wrong user** — Check the account in Settings and choose Switch account. Use Refresh in GitHub after reconnecting.
+- **Push rejected** — Your local commit remains available. Fetch and review History. If branches diverged, reconcile them with your usual Git tools before retrying.
+- **Pull is disabled** — Review and commit local changes or stash them with Git. Fetch again and check the branch.
+- **Updating or removing DevNest** — Stop services and exit first. Run the new installer or replace the portable executable. To uninstall the installed version, use Windows Settings → Apps → Installed apps. Removing the portable executable can leave profile data behind.

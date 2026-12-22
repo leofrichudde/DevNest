@@ -1,0 +1,1205 @@
+/* DevNest workspace surfaces */
+body,
+body.light {
+  --canvas: #0b1017;
+  --chrome: #10161f;
+  --surface: #141c27;
+  --lift: #1a2532;
+  --line: #263342;
+  --border: var(--line);
+  --ink: #edf4fa;
+  --muted: #a1b0c2;
+  --soft: #91a4ba;
+  --accent: #56e4c1;
+  --on: #08281f;
+  --tint: #15372f;
+  --aqua: #57dfbe;
+  --blue: #82b5ff;
+  --amber: #ffc376;
+  --lilac: #b8a2ff;
+  --danger: #ff969c;
+  --slice0: #50d9b8;
+  --slice1: #709ffa;
+  --slice2: #b29af7;
+  --slice3: #ffb574;
+  --c0: #233041;
+  --c1: #1a514b;
+  --c2: #1c8374;
+  --c3: #26b796;
+  --c4: #66f3c9;
+  --mono: "Cascadia Mono", Consolas, monospace;
+  --nav-width: clamp(178px, 15.4vw, 220px);
+  --gutter: clamp(16px, 2vw, 34px);
+  background: var(--canvas);
+  color: var(--ink);
+}
+body.light {
+  --canvas: #f3f6fa;
+  --chrome: #fff;
+  --surface: #fff;
+  --lift: #f2f6fa;
+  --line: #dae2ea;
+  --ink: #162338;
+  --muted: #52637a;
+  --soft: #5b6c82;
+  --accent: #00755e;
+  --on: #fff;
+  --tint: #ddf6ee;
+  --aqua: #00745e;
+  --blue: #295fc1;
+  --amber: #965203;
+  --lilac: #7352b7;
+  --danger: #b83542;
+  --slice0: #09987d;
+  --slice1: #477ddc;
+  --slice2: #966edd;
+  --slice3: #de8e24;
+  --c0: #e7eef2;
+  --c1: #b6ebdb;
+  --c2: #74d7bc;
+  --c3: #25ae90;
+  --c4: #087966;
+}
+#root {
+  font-size: 13px;
+  font-weight: 430;
+  letter-spacing: -0.005em;
+  --bar-height: 49px;
+}
+#root button {
+  transition:
+    background-color 0.14s,
+    color 0.14s,
+    border-color 0.14s;
+  box-shadow: none;
+  filter: none;
+  cursor: pointer;
+  color: inherit;
+  background: transparent;
+  border-color: var(--line);
+  font-weight: 500;
+  border-radius: 8px;
+}
+#root button:hover:not(:disabled) {
+  background: var(--lift);
+  color: var(--ink);
+  filter: none;
+}
+#root button:disabled {
+  cursor: default;
+  opacity: 0.48;
+}
+#root button.primary,
+#root .panel .primary,
+#root .gitPanel .primary {
+  background: var(--accent);
+  color: var(--on);
+  border-color: transparent;
+  font-weight: 620;
+}
+#root button.primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 86%, var(--ink));
+}
+#root :is(button, input, textarea, select, [tabindex], summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+#root :is(code, pre) {
+  font-family: var(--mono);
+  color: var(--ink);
+}
+#root :is(input, select, textarea, pre, kbd),
+#root .panel :is(input, select, textarea) {
+  background: var(--lift);
+  border-color: var(--line);
+  color: var(--ink);
+  border-radius: 7px;
+}
+#root select option {
+  background: var(--surface);
+  color: var(--ink);
+}
+#root input::placeholder,
+#root textarea::placeholder {
+  color: var(--soft);
+}
+#root h1,
+#root h2,
+#root h3,
+#root h4,
+#root strong {
+  color: var(--ink);
+}
+#root h1 {
+  font-size: clamp(18px, 1.6vw, 21px);
+  letter-spacing: -0.04em;
+  font-weight: 670;
+}
+#root h2,
+#root .toolbar h2 {
+  font-size: 15px;
+  font-weight: 630;
+}
+#root svg {
+  stroke-width: 1.8;
+}
+#root header {
+  height: var(--bar-height);
+  background: var(--chrome);
+  border-color: var(--line);
+  padding: 0 8px 0 19px;
+  gap: 2px;
+}
+#root .brand {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  gap: 9px;
+  width: calc(var(--nav-width) - 60px);
+  margin: 0;
+}
+#root .brand svg {
+  width: 25px;
+  height: 25px;
+  color: var(--accent);
+  stroke-width: 2.25;
+  fill: color-mix(in srgb, var(--accent) 17%, transparent);
+  pointer-events: none;
+}
+#root header .railToggle {
+  margin-right: auto;
+  color: var(--muted);
+}
+#root header label {
+  border: 1px solid var(--line);
+  background: var(--canvas);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 5px 3px 10px;
+  border-radius: 8px;
+  width: clamp(240px, 35vw, 480px);
+  height: 32px;
+}
+#root header label:focus-within {
+  border-color: var(--accent);
+}
+#root header label input {
+  background: none;
+  outline: 0;
+}
+#root header label .shortcut {
+  font-size: 10px;
+  width: auto;
+  height: 20px;
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--muted);
+  background: var(--surface);
+}
+#root .theme-toggle svg {
+  color: var(--accent);
+  width: 17px;
+  height: 17px;
+}
+#root header button[title="close"]:hover {
+  background: #b92844;
+  color: white;
+}
+#root aside {
+  top: var(--bar-height);
+  padding: 16px 11px 12px;
+  gap: 3px;
+  background: var(--chrome);
+  border-color: var(--line);
+  width: var(--nav-width);
+  scrollbar-width: thin;
+}
+#root aside button:nth-child(n) {
+  margin: 0;
+  gap: 11px;
+  position: relative;
+  justify-content: flex-start;
+  padding: 8px 11px;
+  min-height: 34px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--muted);
+}
+#root aside button:before {
+  display: none;
+}
+#root aside button svg {
+  width: 16px;
+  height: 16px;
+}
+#root aside button.active,
+#root aside button.active:hover {
+  background: var(--tint);
+  color: var(--accent);
+  font-weight: 610;
+}
+#root aside button.active:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 3px;
+  height: 15px;
+  border-radius: 8px;
+  background: var(--accent);
+}
+#root .navHeading {
+  font-size: 10px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.105em;
+  color: var(--soft);
+  margin: 15px 11px 5px;
+}
+#root .navHeading:first-child {
+  margin-top: 2px;
+}
+#root aside button > small {
+  margin-left: auto;
+  background: var(--tint);
+  color: var(--accent);
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+#root aside button[title="Settings"] {
+  margin-top: auto;
+}
+#root aside button.gh-account {
+  padding: 10px 4px 2px;
+  margin-top: 6px;
+  min-height: 50px;
+  border-radius: 0;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 12px;
+}
+#root .gh-account i.avatar {
+  display: flex;
+  background: var(--tint);
+  color: var(--accent);
+  width: 30px;
+  height: 30px;
+  font-weight: 700;
+}
+#root .gh-account b {
+  font-weight: 560;
+}
+#root .gh-account small {
+  color: var(--muted);
+  font-size: 10.5px;
+}
+#root:has(aside.compact) {
+  --nav-width: 62px;
+}
+#root:has(aside.compact) .brand {
+  width: auto;
+  margin-right: 12px;
+}
+#root aside.compact {
+  padding-inline: 9px;
+}
+#root aside.compact button {
+  justify-content: center;
+  padding-inline: 4px;
+}
+#root aside.compact button > span,
+#root aside.compact button > small,
+#root aside.compact .gh-account div,
+#root aside.compact .gh-account > svg,
+#root aside.compact .navHeading:first-child {
+  display: none;
+}
+#root aside.compact .navHeading {
+  font-size: 0;
+  border-top: 1px solid var(--line);
+  margin: 9px 6px;
+}
+#root main {
+  padding-block: 18px 25px;
+  height: calc(100vh - var(--bar-height));
+  scrollbar-color: var(--line) transparent;
+}
+#root main > * {
+  max-width: 1530px;
+  margin-inline: auto;
+}
+#root main .title {
+  margin-bottom: 17px;
+  gap: 9px;
+}
+#root .title button {
+  height: 33px;
+  padding-inline: 13px;
+}
+#root .title button[title] {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+#root .title button[title]:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+#root .demoFlag,
+#root .sample {
+  color: var(--accent);
+  background: var(--tint);
+  border-radius: 6px;
+  font-weight: 560;
+  font-size: 11px;
+  padding: 3px 8px;
+}
+#root section,
+#root main section,
+#root .gitPanel,
+#root .overlay section {
+  background: var(--surface);
+  box-shadow: 0 2px 3px #040c1910;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+}
+#root main .stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  min-height: 0;
+  background: none;
+  gap: 13px;
+}
+#root .stats .metricTile {
+  --tone: var(--blue);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  justify-content: flex-start;
+  gap: 12px;
+  text-align: left;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+  min-width: 0;
+}
+#root .stats .metricTile:hover {
+  background: var(--surface);
+  border-color: var(--tone);
+}
+#root .stats .tone1 {
+  --tone: var(--aqua);
+}
+#root .stats .tone2 {
+  --tone: var(--amber);
+}
+#root .stats .tone3 {
+  --tone: var(--lilac);
+}
+#root .metricTile i {
+  width: 37px;
+  height: 37px;
+  flex: none;
+  justify-content: center;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+  color: var(--tone);
+}
+#root .metricTile i svg {
+  width: 19px;
+  height: 19px;
+  margin: 0;
+}
+#root .metricTile > svg {
+  margin-left: auto;
+  align-self: flex-start;
+  color: var(--soft);
+  width: 13px;
+  height: 13px;
+}
+#root .stats .metricTile strong {
+  font-size: 20px;
+  letter-spacing: -0.035em;
+  margin-top: 1px;
+  font-weight: 640;
+}
+#root .toolbar {
+  margin-block: 19px 10px;
+  gap: 4px;
+}
+#root .toolbar button,
+#root .toolbar select {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  border-radius: 7px;
+}
+#root .toolbar .viewAll {
+  border: 0;
+  background: none;
+  color: var(--accent);
+  margin-right: 7px;
+}
+#root .toolbar button[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--tint);
+  border-color: transparent;
+}
+#root main .cards {
+  gap: 13px;
+}
+#root main .cards .card {
+  padding: 14px 15px 12px;
+  box-shadow: 0 2px 5px #00000005;
+  transition: border-color 0.18s;
+}
+#root .cards .card:hover {
+  border-color: color-mix(in srgb, var(--accent) 43%, var(--line));
+}
+#root main .top {
+  gap: 4px;
+}
+#root .top > i,
+#root .card .top > svg.react {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  margin-right: 7px;
+}
+#root .top > i {
+  background: var(--lift);
+  color: var(--lilac);
+  font-size: 14px;
+  font-weight: 600;
+}
+#root .top > .gitMark {
+  background: #e97c521c;
+  color: #ed825c;
+}
+#root .top > .fast {
+  background: #128b74;
+  color: white;
+}
+#root .top > .next {
+  background: #252932;
+  color: white;
+}
+#root .top > .rust {
+  background: #f09b671f;
+  color: #e89968;
+}
+#root .top > .rust b {
+  background: none;
+  font-size: 13px;
+}
+#root .top > svg.react {
+  background: #51c9f51a;
+  padding: 5px;
+  color: #48bfe3;
+}
+#root .top button {
+  color: var(--soft);
+}
+#root .top button[aria-pressed="true"] {
+  color: var(--amber);
+}
+#root .top .moveProject {
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+#root .info h3 {
+  font-size: 14px;
+  font-weight: 630;
+}
+#root .info h3:hover {
+  color: var(--accent);
+}
+#root .info {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+#root .card .status {
+  margin: 10px 0;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+#root .card .status .gcChip,
+#root .card .status > span {
+  background: var(--lift);
+  color: var(--muted);
+  font: 11.5px var(--mono);
+  border: 0;
+  border-radius: 6px;
+  padding: 4px 7px;
+  gap: 5px;
+}
+#root .status b {
+  font-weight: 500;
+}
+#root .status .gcHash,
+#root .status code {
+  color: var(--muted);
+}
+#root .status button:hover,
+#root .status .gcChip:hover,
+#root .info h3:focus-visible {
+  color: var(--accent);
+  background: var(--tint);
+}
+#root .status em,
+#root .green,
+#root .status > svg {
+  color: var(--aqua);
+}
+#root .status .yellow,
+#root .pending {
+  color: var(--amber);
+}
+#root .status .blue {
+  color: var(--blue);
+}
+#root .red {
+  color: var(--danger);
+}
+#root main .cards .actions {
+  border-color: var(--line);
+  gap: 6px;
+  padding-top: 10px;
+}
+#root main .cards .actions button {
+  background: var(--lift);
+  border: 1px solid transparent;
+  color: var(--ink);
+  font-size: 12px;
+  min-height: 30px;
+  border-radius: 7px;
+}
+#root main .cards .actions button:nth-child(2) {
+  background: var(--tint);
+  color: var(--accent);
+}
+#root main .cards .actions button:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+  filter: none;
+}
+#root main .cards .actions button.gitQuick {
+  background: transparent;
+  border-color: var(--line);
+}
+#root main .cards.list .actions {
+  padding-top: 0;
+}
+#root .insights {
+  display: grid;
+  grid-template-columns: minmax(0, 1.95fr) minmax(285px, 1fr);
+  gap: 13px;
+  margin-block: 15px 0;
+}
+#root main .insights section,
+#root main section.heat,
+#root main .usage {
+  margin-block: 0;
+  padding: 15px 16px;
+  min-width: 0;
+}
+#root main > .heat,
+#root main > .usage {
+  margin-top: 16px !important;
+}
+#root .usage > .row,
+#root .heat > .row {
+  gap: 8px;
+  color: var(--muted);
+  height: 27px;
+}
+#root .usage > .row > svg,
+#root .heat > .row > svg {
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+}
+#root .usage .row button {
+  padding: 6px;
+}
+#root .usageBody {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 1.5vw, 25px);
+  padding: 16px 0 4px;
+}
+#root .diskRing {
+  width: clamp(88px, 8.2vw, 118px);
+  aspect-ratio: 1;
+  position: relative;
+  flex: none;
+}
+#root .diskRing svg {
+  height: 100%;
+  width: 100%;
+  transform: rotate(-90deg);
+  fill: none;
+  stroke-width: 10px;
+}
+#root .diskRing strong {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 600 12px "Inter Variable";
+  margin: 0;
+}
+#root .diskLabels {
+  display: grid;
+  gap: 8px;
+  flex: 1;
+  max-width: 390px;
+}
+#root .diskLabels div {
+  display: flex;
+  font-size: 11.5px;
+  gap: 6px;
+  color: var(--muted);
+  align-items: center;
+}
+#root .diskLabels b {
+  height: 7px;
+  width: 7px;
+  border-radius: 3px;
+}
+#root .diskLabels strong {
+  font-weight: 550;
+  font-size: 11.5px;
+  margin: 0 0 0 auto;
+  white-space: nowrap;
+}
+#root .heat select {
+  font-size: 11.5px;
+  padding: 4px 6px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+}
+#root .calendar {
+  margin-top: 12px;
+  overflow: hidden;
+}
+#root .months {
+  margin: 0 0 5px 28px;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+#root .week {
+  font-size: 10px;
+  line-height: 22px;
+  width: 29px;
+  color: var(--muted);
+}
+#root .days {
+  grid-template-rows: repeat(7, 8.5px);
+  gap: 2.5px;
+  min-width: 0;
+}
+#root .days b,
+#root .heatFoot b {
+  border-radius: 2px;
+}
+#root .level0 {
+  background: var(--c0);
+}
+#root .level1 {
+  background: var(--c1);
+}
+#root .level2 {
+  background: var(--c2);
+}
+#root .level3 {
+  background: var(--c3);
+}
+#root .level4 {
+  background: var(--c4);
+}
+#root .heatFoot,
+#root .heatFoot div {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--muted);
+}
+#root .heatFoot {
+  justify-content: space-between;
+  margin-top: 9px;
+}
+#root .heatFoot b {
+  width: 9px;
+  height: 9px;
+}
+
+#root .panel .row,
+#root .hub .row,
+#root .gitview .row {
+  gap: 9px;
+}
+#root .panel button:not(.primary),
+#root .hub button:not(.primary),
+#root .settingsPanel > button,
+#root .about button,
+#root .workspaceRoot button,
+#root .overlay button:not(.primary, .active) {
+  background: var(--lift);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  padding: 7px 11px;
+}
+#root .panel button:not(.primary):hover,
+#root .hub button:not(.primary):hover,
+#root .overlay button:hover,
+#root .gitview .gitline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+#root .panel .gitline {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  border-radius: 0;
+  padding: 13px 6px;
+}
+#root .panel > .gitline:not(button) {
+  font-size: 11px;
+  color: var(--muted);
+}
+#root .panel .metric,
+#root .workspaceRoot,
+#root .hub .repo {
+  padding: 13px 0;
+  gap: 9px;
+  border-color: var(--line);
+}
+#root .metric progress,
+#root input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+#root .panel .metric span {
+  min-width: 105px;
+  max-width: 45%;
+  overflow-wrap: anywhere;
+}
+#root .workspaceRoot {
+  border-top: 1px solid var(--line);
+  margin: 0;
+  flex-wrap: wrap;
+}
+#root .workspaceRoot strong {
+  font-family: var(--mono);
+  font-size: 12px;
+}
+#root .workspaceRoot > svg {
+  color: var(--accent);
+}
+#root .workspaceRoot button:hover {
+  color: var(--danger);
+}
+#root .settingsPanel {
+  display: grid;
+  padding: 0;
+  background: none;
+  border: 0;
+  gap: 12px;
+  box-shadow: none;
+}
+#root .settingsPanel > br {
+  display: none;
+}
+#root .settingsPanel > .panel,
+#root .about {
+  background: var(--surface);
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  padding: 16px 18px;
+  margin: 0;
+}
+#root .settingsPanel .row {
+  margin: 0;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+#root .settingsPanel svg,
+#root .connections span,
+#root .hub [role="status"] {
+  color: var(--accent);
+}
+#root .settingsPanel .primary svg {
+  color: inherit;
+}
+#root .settingsPanel > button {
+  justify-self: start;
+}
+#root .settingsPanel > p {
+  margin: 0;
+}
+#root .settingsPanel [role="switch"] {
+  border-radius: 16px;
+}
+#root .panel .metric,
+#root .overlay .palette .row {
+  background: var(--surface);
+}
+#root .overlay,
+#root .gitPanel::backdrop {
+  background: #03091190;
+  backdrop-filter: blur(5px);
+}
+#root .gitPanel {
+  color: var(--ink);
+  --good: var(--aqua);
+  --bad: var(--danger);
+}
+#root .gitPanel button.current,
+#root .gitPanel .gcTint,
+#root .palette button.active {
+  background: var(--tint);
+  color: var(--accent);
+  border-color: transparent;
+}
+#root .gitPanel button:not(.primary):hover {
+  border-color: var(--accent);
+}
+#root .gitPanel .gcBox,
+#root .gitPanel .fileGroup {
+  background: var(--canvas);
+}
+#root .gitPanel .gcDiff {
+  background: var(--canvas);
+  color: var(--ink);
+}
+#root .gcDiff .plus {
+  color: var(--aqua);
+}
+#root .gitPanel .gcDiff .minus {
+  color: var(--danger);
+}
+#root .gitPanel code {
+  color: var(--accent);
+}
+#root .gitPanel .gcFileName span {
+  white-space: nowrap;
+}
+#root .overlay .palette {
+  width: min(580px, 90vw);
+}
+#root .toast {
+  background: var(--lift);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 45px #0004;
+}
+#root .empty svg {
+  color: var(--accent);
+}
+#root .empty button {
+  margin: 8px auto;
+}
+#root .hub {
+  grid-template-columns: minmax(0, 1fr);
+}
+#root .hub .repo > * {
+  overflow-wrap: anywhere;
+}
+#root .hub pre,
+#root .panel pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#root .panel + .panel {
+  margin-top: 12px;
+}
+#root .hub input[type="checkbox"],
+#root .panel input[type="checkbox"] {
+  flex: none;
+  width: 15px;
+  height: 15px;
+}
+@media (max-height: 720px) {
+  #root aside {
+    gap: 2px;
+    padding-block: 7px;
+  }
+  #root aside button:nth-child(n) {
+    min-height: 30px;
+    padding-block: 6px;
+  }
+  #root .navHeading {
+    margin-block: 9px 2px;
+  }
+}
+@media (max-width: 1190px) {
+  #root .insights {
+    grid-template-columns: minmax(0, 1.8fr) minmax(312px, 1fr);
+  }
+  #root .stats .metricTile {
+    gap: 8px;
+    padding: 12px;
+  }
+  #root .metricTile > svg {
+    display: none;
+  }
+  #root main .cards .actions {
+    gap: 4px;
+  }
+}
+@media (max-width: 1120px) {
+  body,
+  body.light {
+    --nav-width: 155px;
+    --gutter: 14px;
+  }
+  #root .insights {
+    grid-template-columns: 1fr;
+  }
+  #root main .cards.list .actions {
+    padding-top: 8px;
+  }
+  #root aside {
+    padding-inline: 7px;
+  }
+  #root aside .gh-account i.avatar {
+    display: none;
+  }
+  #root aside.compact .gh-account i.avatar {
+    display: flex;
+  }
+  #root .stats .metricTile strong {
+    font-size: 17px;
+  }
+  #root .metricTile i {
+    height: 29px;
+    width: 29px;
+  }
+  #root .metricTile i svg {
+    width: 16px;
+    height: 16px;
+  }
+  #root .stats .metricTile {
+    font-size: 11.5px;
+    padding: 10px;
+  }
+  #root .title button {
+    padding-inline: 10px;
+  }
+  #root header label {
+    width: 29vw;
+  }
+}
+@media (max-width: 900px) {
+  #root .stats {
+    gap: 8px !important;
+  }
+  #root .stats .metricTile {
+    flex-direction: column;
+    align-items: flex-start;
+    position: relative;
+    padding: 11px 9px;
+  }
+  #root .stats .metricTile strong {
+    margin-top: 5px;
+    font-size: 16px;
+  }
+  #root .metricTile i {
+    position: absolute;
+    right: 9px;
+    top: 10px;
+    width: 18px;
+    height: 18px;
+    background: none;
+  }
+  #root .metricTile i svg {
+    width: 14px;
+    height: 14px;
+  }
+  #root header label .shortcut {
+    display: none;
+  }
+  #root header .sample {
+    font-size: 10px;
+  }
+  #root .activities {
+    display: block;
+  }
+  #root .title {
+    gap: 5px;
+  }
+}
+@media (max-width: 760px) {
+  body,
+  body.light {
+    --nav-width: 130px;
+    --gutter: 11px;
+  }
+  #root aside button:nth-child(n) {
+    font-size: 12px;
+    gap: 6px;
+    padding-inline: 6px;
+  }
+  #root .navHeading {
+    font-size: 9px;
+    margin-inline: 6px;
+  }
+  #root .gh-account b {
+    font-size: 11px;
+  }
+  #root header {
+    padding-left: 10px;
+  }
+  #root header .brand {
+    width: 91px;
+    font-size: 14px;
+    gap: 5px;
+  }
+  #root header .brand svg {
+    width: 19px;
+  }
+  #root header .railToggle {
+    padding: 4px;
+  }
+  #root header label {
+    width: 28vw;
+    left: 45%;
+  }
+  #root .metricTile i {
+    right: 5px;
+  }
+  #root .toolbar .collectionTools {
+    gap: 3px;
+  }
+  #root .toolbar button,
+  #root .toolbar select {
+    padding-inline: 6px;
+  }
+  #root .toolbar .collectionTools select {
+    min-width: 111px;
+  }
+  #root .settingsPanel > .panel {
+    padding: 13px;
+  }
+  #root .panel .metric {
+    flex-wrap: wrap;
+  }
+  #root .title .demoFlag {
+    display: none;
+  }
+}
+@media (max-height: 580px) {
+  #root .navHeading {
+    font-size: 0;
+    margin: 5px 4px 3px;
+    border-top: 1px solid var(--line);
+  }
+  #root .navHeading:first-child {
+    display: none;
+  }
+  #root aside button:nth-child(n) {
+    min-height: 25px;
+    padding-block: 4px;
+  }
+  #root aside button.gh-account {
+    padding-top: 8px;
+    min-height: 43px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #root * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+#root .stats .metricTile i svg {
+  color: var(--tone);
+}
+#root .palette .row button {
+  width: auto;
+  margin: 0;
+}
+#root .palette .row input {
+  background: transparent;
+}
+#root .palette .row {
+  top: 0;
+  padding: 8px;
+  background: var(--surface);
+}
+#root .settingsPanel .row > svg {
+  width: 16px;
+  height: 16px;
+}
+#root .settingsPanel .primary svg {
+  color: var(--on);
+}
+#root .usage .diskLabels {
+  min-width: 0;
+}
+#root .gcRow .gcTint {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+#root .card .actions button.gitQuick:hover {
+  border-color: var(--accent);
+}
+#root .brand svg {
+  flex-shrink: 0;
+}
+#root aside button.gh-account i {
+  display: flex;
+}
+#root aside.compact button.gh-account i {
+  display: flex;
+}
+#root .top .gitMark svg {
+  width: 21px;
+  height: 21px;
+}
+#root .metricTile:focus-visible {
+  outline-color: var(--tone);
+}
+#root .card .status .gcChip b {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+#root .gitPanel {
+  max-width: min(1050px, 94vw);
+}
+#root .hub .row button {
+  min-width: fit-content;
+}
+#root .palette button {
+  overflow-wrap: anywhere;
+}
+#root aside button.gh-account {
+  gap: 5px !important;
+}
+@media (max-width: 1120px) {
+  #root aside:not(.compact) button.gh-account i {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  #root aside button.gh-account {
+    padding-inline: 0;
+  }
+  #root .metricTile i {
+    right: 4px;
+  }
+  #root header .sample {
+    padding: 4px;
+  }
+}

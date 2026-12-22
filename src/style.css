@@ -1,0 +1,1445 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #101116;
+  color: #fafaff;
+  font:
+    1.13vw "Inter Variable",
+    sans-serif;
+  overflow: hidden;
+  --border: #404251;
+  --muted: #bcbfd8;
+  color-scheme: dark;
+}
+button,
+input,
+select {
+  background: none;
+  color: inherit;
+  font: inherit;
+  border: 0;
+  outline-color: #a588ff;
+}
+button,
+select {
+  cursor: pointer;
+}
+button,
+.row,
+span,
+em,
+i {
+  display: flex;
+  align-items: center;
+}
+button {
+  justify-content: center;
+  gap: 0.65vw;
+  border-radius: 0.45vw;
+  padding: 0.55vw 0.78vw;
+}
+button:hover {
+  background: #332c49;
+  filter: brightness(1.2);
+}
+button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+svg {
+  width: 1.45vw;
+  height: 1.45vw;
+  stroke-width: 1.8;
+  flex: none;
+}
+header {
+  height: 3.7vw;
+  border-bottom: 1px solid var(--border);
+  background: #14151b;
+  -webkit-app-region: drag;
+  padding: 0 1vw 0 2vw;
+}
+header button,
+header label {
+  -webkit-app-region: no-drag;
+}
+header button {
+  width: 3.35vw;
+}
+header button svg {
+  width: 1.2vw;
+}
+.brand {
+  font-size: 1.5vw;
+  font-weight: 750;
+  gap: 1.25vw;
+  margin-right: auto;
+}
+.brand i {
+  width: 2.2vw;
+  height: 2vw;
+  background: linear-gradient(40deg, #8951ef, #482195 52%, #9261f4);
+  clip-path: polygon(
+    0 33%,
+    26% 0,
+    68% 34%,
+    100% 0,
+    100% 70%,
+    73% 100%,
+    30% 65%,
+    0 100%
+  );
+}
+label {
+  position: absolute;
+  left: 34%;
+  width: 32%;
+  border: 1px solid #515264;
+  border-radius: 0.55vw;
+  padding: 0.35vw 0.7vw;
+  gap: 0.8vw;
+  background: #1a1b22;
+  color: var(--muted);
+}
+input {
+  width: 75%;
+  outline: none;
+}
+input::placeholder {
+  color: inherit;
+}
+kbd {
+  margin-left: auto;
+  background: #303141;
+  border-radius: 0.3vw;
+  padding: 0.1vw 0.4vw;
+  white-space: nowrap;
+  font: 0.98vw inherit;
+}
+.sample {
+  width: auto;
+  color: #bda2ff;
+  font-size: 0.95vw;
+}
+aside {
+  position: absolute;
+  top: 3.7vw;
+  bottom: 0;
+  width: 15%;
+  border-right: 1px solid var(--border);
+  background: #13141a;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25vw 0.55vw 0.7vw;
+  gap: 0.22vw;
+}
+aside button {
+  justify-content: start;
+  padding: 0.75vw 0.9vw;
+  gap: 1.15vw;
+  font-size: 1.2vw;
+}
+aside button:nth-child(6),
+aside button:nth-child(12) {
+  position: relative;
+  margin-top: 1.9vw;
+}
+aside button:nth-child(12) {
+  margin-top: auto;
+}
+aside button:nth-child(6):before,
+aside button:nth-child(12):before {
+  content: "";
+  position: absolute;
+  left: 0.4vw;
+  right: 0.4vw;
+  top: -0.9vw;
+  border-top: 1px solid var(--border);
+}
+.active {
+  background: linear-gradient(105deg, #51348a, #422d77);
+}
+.avatar {
+  background: #6936cb;
+  border-radius: 50%;
+  height: 2.25vw;
+  width: 2.25vw;
+  justify-content: center;
+  font-style: normal;
+}
+aside button:last-child svg {
+  margin-left: auto;
+}
+main {
+  margin-left: 15%;
+  padding: 1.15vw 1.25vw 1.5vw 1.5vw;
+  height: calc(100vh - 3.7vw);
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #414152 transparent;
+}
+h1,
+h2,
+h3 {
+  margin: 0 auto 0 0;
+  letter-spacing: -0.03em;
+}
+h1 {
+  font-size: 2.13vw;
+}
+h2 {
+  font-size: 1.8vw;
+}
+h3 {
+  font-size: 1.55vw;
+}
+.primary,
+.primary:hover {
+  background: linear-gradient(115deg, #6634bd, #7b41df);
+  box-shadow: inset 0 0 0 1px #9769ea;
+}
+.title {
+  margin-bottom: 1.15vw;
+  gap: 0.6vw;
+}
+.title .primary {
+  padding: 0.7vw 1.2vw;
+  font-size: 1.21vw;
+}
+section {
+  background: linear-gradient(112deg, #191a21, #16171e);
+  border: 1px solid var(--border);
+  border-radius: 0.7vw;
+  padding: 1.15vw;
+}
+.stats {
+  height: 7.15vw;
+  padding: 1vw 1.55vw;
+  justify-content: space-between;
+}
+.stats > div:not(.storage) {
+  display: flex;
+  gap: 1vw;
+  align-items: flex-start;
+  color: var(--muted);
+  font-size: 1.04vw;
+  padding-right: 2vw;
+  border-right: 1px solid var(--border);
+}
+.stats svg {
+  width: 2.2vw;
+  height: 2.2vw;
+  color: #b9a2ff;
+  margin-top: 0.35vw;
+}
+.stats > div:nth-child(2) svg,
+em,
+.status > svg {
+  color: #61ec92;
+}
+.stats > div:nth-child(3) svg {
+  color: #ac74fc;
+}
+strong {
+  display: block;
+  color: white;
+  font-size: 2.1vw;
+  margin-top: 0.24vw;
+}
+.storage {
+  width: 31%;
+}
+.bar {
+  height: 1.1vw;
+  border-radius: 0.3vw;
+  display: flex;
+  overflow: hidden;
+  background: #323340;
+}
+.storage b,
+.legend span:before {
+  background: #9262f5;
+}
+.storage b:nth-child(2),
+.legend span:nth-child(2):before {
+  background: #66b2ff;
+}
+.storage b:nth-child(3),
+.legend span:nth-child(3):before {
+  background: #66eb9a;
+}
+.storage b:nth-child(4),
+.legend span:nth-child(4):before {
+  background: #ffcf56;
+}
+.legend {
+  display: grid;
+  grid-template-rows: auto auto;
+  grid-auto-flow: column;
+  font-size: 0.8vw;
+  gap: 0.48vw 0.3vw;
+  margin-top: 0.68vw;
+}
+.legend span:before {
+  content: "";
+  width: 0.75vw;
+  height: 0.75vw;
+  border-radius: 50%;
+  margin-right: 0.45vw;
+}
+.toolbar {
+  margin: 1.35vw 0 1vw;
+}
+.toolbar button {
+  border: 1px solid var(--border);
+  border-radius: 0.4vw 0 0 0.4vw;
+  padding: 0.5vw 1vw;
+}
+.toolbar button:last-child {
+  border-radius: 0 0.4vw 0.4vw 0;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1vw;
+}
+.card {
+  padding: 0.85vw 1.1vw;
+}
+.top {
+  align-items: flex-start;
+}
+.top > i,
+.top > svg {
+  height: 4.25vw;
+  width: 4.25vw;
+  flex: none;
+  margin-right: 1.4vw;
+  justify-content: center;
+  font-style: normal;
+  border-radius: 100%;
+}
+.react {
+  color: #58daf9;
+  stroke-width: 1.45;
+  transform: rotate(15deg);
+}
+.fast {
+  background: #039d94;
+  transform: rotate(-12deg);
+}
+.fast svg {
+  height: 3vw;
+  width: 3vw;
+}
+.next {
+  background: white;
+  color: black;
+  font-size: 3vw;
+}
+.rust {
+  color: #ff7115;
+  font-size: 2.3vw;
+  font-weight: 900;
+  position: relative;
+}
+.rust svg {
+  position: absolute;
+  width: 4.6vw;
+  height: 4.6vw;
+  stroke-width: 2.8;
+}
+.generic {
+  background: #413075;
+  font-size: 1.6vw;
+}
+.info {
+  margin-right: auto;
+  min-width: 0;
+  color: var(--muted);
+  white-space: pre;
+}
+.info h3 {
+  color: white;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 0.3vw;
+  cursor: pointer;
+}
+.top button {
+  padding: 0.25vw 0.5vw;
+}
+.status {
+  gap: 1vw;
+  margin: 0.65vw 0 0.8vw;
+  font-size: 1.03vw;
+}
+.status span {
+  background: #22232e;
+  border: 1px solid #383946;
+  padding: 0.2vw 0.65vw;
+  border-radius: 0.42vw;
+  max-width: 43%;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.status svg,
+.actions svg {
+  width: 1.1vw;
+  height: 1.1vw;
+}
+.status span,
+em {
+  gap: 0.52vw;
+}
+em {
+  font-style: normal;
+}
+.yellow {
+  color: #ffd05c;
+}
+.blue {
+  color: #80c4ff;
+}
+code {
+  margin-left: auto;
+  color: #d5d5eb;
+}
+.actions {
+  border-top: 1px solid var(--border);
+  padding-top: 0.8vw;
+  gap: 1.4vw;
+}
+.actions button {
+  border: 1px solid #56596f;
+  padding: 0.43vw 1.5vw;
+  font-size: 1.03vw;
+}
+.actions button + button {
+  background: linear-gradient(125deg, #a480ff, #b199fa);
+  color: #110e21;
+  font-weight: 650;
+}
+.actions button + button svg {
+  width: 0.9vw;
+}
+.list {
+  grid-template-columns: 1fr;
+}
+.list .card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.list .top {
+  width: 35%;
+}
+.list .status {
+  width: 37%;
+}
+.list .actions {
+  border: 0;
+  padding: 0;
+}
+.heat {
+  margin-top: 1.6vw;
+  padding: 0.75vw 1.1vw 1vw;
+}
+.heat select {
+  font-size: 1.03vw;
+  margin-left: 0.7vw;
+}
+.heat option {
+  background: #191922;
+}
+.months {
+  display: flex;
+  justify-content: space-around;
+  margin: 1.1vw 0 0.7vw 3vw;
+  color: var(--muted);
+  font-size: 0.92vw;
+}
+.week {
+  width: 3vw;
+  font-size: 0.93vw;
+  line-height: 2.14vw;
+}
+.days {
+  flex: 1;
+  display: grid;
+  grid-template-rows: repeat(7, 0.85vw);
+  grid-auto-flow: column;
+  gap: 0.24vw;
+}
+.days b {
+  border-radius: 0.17vw;
+}
+.empty {
+  text-align: center;
+  padding: 5vw;
+}
+.empty svg {
+  width: 4vw;
+  height: 4vw;
+  color: #b597ff;
+  margin-bottom: 1vw;
+}
+.empty button {
+  margin: auto;
+}
+p {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.line {
+  justify-content: space-between;
+  margin-top: 1vw;
+}
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: #05050bc9;
+  display: grid;
+  place-items: center;
+}
+.overlay section {
+  width: 45vw;
+  overflow-wrap: anywhere;
+}
+.toast {
+  position: fixed;
+  bottom: 2vw;
+  right: 2vw;
+  padding: 1vw;
+  background: #4d336a;
+  max-width: 65vw;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #101116;
+  padding: 1vw;
+}
+@media (min-aspect-ratio: 17/10) {
+  .heat {
+    margin-top: 1vw;
+  }
+  .card {
+    padding-block: 0.6vw;
+  }
+  .toolbar {
+    margin: 0.75vw 0;
+  }
+  .title {
+    margin-bottom: 0.75vw;
+  }
+  .months {
+    margin-block: 0.45vw;
+  }
+  .status {
+    margin-block: 0.45vw;
+  }
+}
+.rust b {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  background: #191a21;
+  border-radius: 50%;
+  width: 3.1vw;
+  height: 3.1vw;
+  font: 900 2.45vw Georgia;
+}
+.card {
+  padding-block: 0.72vw;
+}
+.heat {
+  margin-top: 1.45vw;
+}
+.days {
+  grid-template-rows: repeat(7, 0.78vw);
+  gap: 0.21vw;
+}
+.heat {
+  padding-bottom: 0.8vw;
+}
+kbd {
+  font: 500 1vw "Inter Variable";
+}
+
+.hub {
+  display: grid;
+  gap: 1vw;
+}
+.hub .row {
+  gap: 1vw;
+  margin: 0.65vw 0;
+}
+.hub .repo {
+  border-top: 1px solid var(--border);
+  padding-top: 0.8vw;
+}
+.hub button,
+.hub input,
+.hub select {
+  border: 1px solid #52556c;
+  border-radius: 0.45vw;
+  padding: 0.55vw 0.8vw;
+}
+.hub button {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.hub select,
+.hub input:not([type="checkbox"]) {
+  background: #13141a;
+  min-width: 0;
+  flex: 1;
+}
+.hub select option {
+  background: #191a21;
+}
+.hub pre {
+  max-height: 14vw;
+  overflow: auto;
+}
+.hub p {
+  margin: 0.4vw 0;
+  font-size: 1vw;
+}
+.hub [role="status"] {
+  color: #ccbcff;
+  overflow-wrap: anywhere;
+}
+.hub input[type="checkbox"] {
+  width: 1.2vw;
+  height: 1.2vw;
+  accent-color: #8855ee;
+}
+
+aside {
+  overflow: auto;
+  scrollbar-width: thin;
+}
+aside button:last-child {
+  font-size: 1vw;
+  gap: 0.45vw;
+  padding-inline: 0.35vw;
+  white-space: nowrap;
+}
+aside button:last-child .avatar {
+  font-size: 0.92vw;
+  flex-shrink: 0;
+}
+aside button:nth-child(12) {
+  margin-top: auto;
+}
+aside button:nth-child(11) {
+  margin-bottom: 1.55vw;
+}
+kbd,
+summary {
+  cursor: pointer;
+}
+.overlay {
+  z-index: 5;
+}
+.overlay section {
+  width: min(62vw, 890px);
+  max-height: 87vh;
+  overflow: auto;
+  box-shadow: 0 12px 70px #0007;
+}
+.overlay .palette {
+  width: 45vw;
+  max-height: 62vh;
+}
+.palette .row {
+  position: sticky;
+  top: -1.2vw;
+  padding: 0.9vw;
+  background: #1e1e29;
+  border-radius: 0.5vw;
+  z-index: 1;
+}
+.palette input {
+  flex: 1;
+  padding-left: 1vw;
+}
+.palette button {
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 0.25vw;
+  text-align: left;
+}
+.palette button svg {
+  width: 1.05vw;
+}
+.panel {
+  margin-bottom: 1.15vw;
+}
+.panel .row {
+  gap: 0.65vw;
+  margin: 0.65vw 0;
+}
+.panel input,
+.panel select,
+.panel textarea,
+.panel button {
+  border: 1px solid #52556c;
+  border-radius: 0.45vw;
+  padding: 0.55vw 0.8vw;
+}
+.panel button {
+  white-space: nowrap;
+}
+.panel select,
+.panel input,
+.panel textarea {
+  flex: 1;
+  min-width: 0;
+  background: #13141a;
+  color: inherit;
+  font: inherit;
+}
+.panel textarea {
+  min-height: 6vw;
+}
+.panel textarea,
+.inspect details > input {
+  width: 100%;
+  margin-top: 0.5vw;
+}
+.panel details {
+  padding: 0.75vw 0;
+  border-top: 1px solid var(--border);
+}
+.panel summary {
+  font-weight: 600;
+}
+.panel pre {
+  max-height: 20vw;
+  overflow: auto;
+  font-size: 1vw;
+}
+.panel .metric {
+  padding: 0.8vw 0;
+  border-bottom: 1px solid var(--border);
+}
+.metric span {
+  min-width: 13vw;
+}
+.metric progress {
+  accent-color: #8953e9;
+  flex: 1;
+}
+.panel code {
+  margin-left: 0;
+  margin-right: auto;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.panel .console {
+  height: 39vh;
+  padding: 8px;
+  background: #101116;
+  border-radius: 8px;
+}
+.console span,
+.console i {
+  display: inline;
+}
+.console textarea {
+  min-height: 0;
+  padding: 0;
+}
+.toast {
+  z-index: 10;
+}
+body.light {
+  color-scheme: light;
+  --border: #dad8e8;
+  --muted: #5e6079;
+  color: #242239;
+  background: #f4f4fa;
+}
+.light header,
+.light aside,
+.light section,
+.light .palette .row {
+  background: #fff;
+}
+.light .info h3,
+.light strong,
+.light .status,
+.light code,
+.light .hub p {
+  color: #222239;
+}
+.light .primary,
+.light .active,
+.light .avatar,
+.light .toast {
+  color: white;
+}
+.light .status span,
+.light pre,
+.light label,
+.light kbd,
+.light .hub input,
+.light .hub select,
+.light .hub option,
+.light .panel input,
+.light .panel select,
+.light .panel textarea {
+  background: #f0eff7;
+  color: #29263e;
+}
+.light button:hover:not(.primary):not(.active) {
+  background: #e5def9;
+  color: #362376;
+}
+.light em {
+  color: #137d45;
+}
+.light .blue {
+  color: #1562aa;
+}
+.light .yellow {
+  color: #925309;
+}
+.light .months {
+  color: #52486c;
+}
+.light .panel button,
+.light .hub button,
+.light .panel input,
+.light .panel select,
+.light .actions button,
+.light .hub input,
+.light .hub select {
+  border-color: #c4bfd5;
+}
+
+.gitview .row select {
+  flex: none;
+}
+.gitview .gitline {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 2fr 1.4fr 1fr 0.8fr 0.8fr 1fr;
+  padding: 1vw 0.6vw;
+  text-align: left;
+  gap: 0.45vw;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  font-size: 1.04vw;
+}
+.gitline > * {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gitview div.gitline,
+.collectionInfo {
+  color: var(--muted);
+  font-size: 0.98vw;
+}
+.collectionInfo {
+  margin-right: 1vw;
+}
+.gitline .pending {
+  color: #f2b833;
+}
+.light .gitline .pending {
+  color: #915c00;
+}
+.panel .row {
+  flex-wrap: wrap;
+}
+.panel select {
+  max-width: 100%;
+}
+.panel .row input:not([type="checkbox"]) {
+  min-width: 8vw;
+}
+@media (min-aspect-ratio: 2/1) {
+  aside button {
+    padding-block: 0.42vw;
+  }
+}
+
+.gh-account div {
+  text-align: left;
+  overflow: hidden;
+  flex: 1;
+}
+.gh-account b,
+.gh-account small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gh-account small {
+  font-size: 0.82vw;
+  color: var(--muted);
+  margin-top: 0.18vw;
+}
+.gh-account {
+  gap: 0.65vw !important;
+}
+.gh-account i svg {
+  margin: auto !important;
+}
+
+.theme-toggle svg {
+  color: #eac562;
+  width: 1.55vw;
+  height: 1.55vw;
+}
+.light .theme-toggle svg {
+  color: #7240c8;
+}
+.connections {
+  border-block: 1px solid var(--border);
+  padding: 0.75vw 0;
+}
+.connections span {
+  color: #a990ff;
+  font-weight: 600;
+}
+.light .connections span {
+  color: #5935b0;
+}
+
+/* Desktop type scale and spacing. Keep labels independent of monitor width. */
+:root {
+  --nav-width: clamp(166px, 14.4vw, 194px);
+  --gutter: clamp(12px, 1.55vw, 24px);
+  --small: 12px;
+}
+body,
+#root {
+  font-size: 13px;
+  line-height: 1.45;
+}
+#root h1,
+#root h2,
+#root h3,
+#root h4 {
+  font-weight: 620;
+  line-height: 1.32;
+  letter-spacing: -0.018em;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+#root h1 {
+  font-size: clamp(18px, 1.55vw, 21px);
+}
+#root h2 {
+  font-size: 16px;
+}
+#root h3 {
+  font-size: 14px;
+}
+#root h4 {
+  font-size: 13px;
+}
+#root button {
+  border-radius: 6px;
+  gap: 6px;
+  line-height: 1.35;
+}
+#root button svg {
+  width: 15px;
+  height: 15px;
+}
+#root header {
+  height: 44px;
+  padding: 0 8px 0 18px;
+}
+#root header .brand {
+  font-size: 15px;
+  gap: 10px;
+  font-weight: 650;
+}
+#root .brand i {
+  width: 22px;
+  height: 20px;
+}
+#root header label {
+  padding: 4px 9px;
+  gap: 7px;
+  font-size: 12px;
+  border-radius: 6px;
+}
+#root header label svg {
+  width: 14px;
+  height: 14px;
+}
+#root header input {
+  min-width: 0;
+  flex: 1;
+}
+#root header kbd {
+  font-size: 11px;
+}
+#root header button:not(.sample) {
+  width: 38px;
+  height: 32px;
+}
+#root header button svg {
+  width: 14px;
+  height: 14px;
+}
+#root header .sample {
+  font-size: 11px;
+  white-space: nowrap;
+}
+#root aside {
+  top: 44px;
+  width: var(--nav-width);
+  padding: 12px 8px;
+  gap: 3px;
+}
+#root aside button {
+  font-size: 13px;
+  font-weight: 460;
+  gap: 10px;
+  padding: 8px 10px;
+  min-height: 33px;
+}
+#root aside button.active {
+  font-weight: 550;
+}
+#root aside button:nth-child(6) {
+  margin-top: 17px;
+}
+#root aside button:nth-child(11) {
+  margin-bottom: 16px;
+}
+#root aside button:before {
+  top: -10px;
+}
+#root aside .gh-account {
+  font-size: 12px;
+  padding: 6px 4px;
+  gap: 7px !important;
+}
+#root .gh-account .avatar {
+  height: 26px;
+  width: 26px;
+  font-size: 10px;
+}
+#root .gh-account small {
+  font-size: 11px;
+  line-height: 1.3;
+}
+#root main {
+  margin-left: var(--nav-width);
+  height: calc(100vh - 44px);
+  padding: 14px var(--gutter) 20px;
+}
+#root .title {
+  margin-bottom: 14px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#root .title button,
+#root .toolbar button,
+#root .toolbar select {
+  font-size: 12px;
+  height: 31px;
+  padding: 5px 10px;
+}
+#root .title button {
+  font-weight: 500;
+}
+#root .title button[title] {
+  color: var(--muted);
+}
+#root main section {
+  padding: 16px;
+  border-radius: 10px;
+  min-width: 0;
+}
+#root main .stats {
+  height: auto;
+  min-height: 78px;
+  gap: 12px;
+  padding: 14px 16px;
+  flex-wrap: wrap;
+}
+#root .stats > div:not(.storage) {
+  gap: 9px;
+  font-size: 12px;
+  padding-right: 1.6vw;
+  min-width: 0;
+}
+#root .stats svg {
+  width: 19px;
+  height: 19px;
+  margin-top: 2px;
+}
+#root .stats strong {
+  font-size: 19px;
+  line-height: 1.3;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+}
+#root .stats .bar {
+  height: 9px;
+  border-radius: 4px;
+}
+#root .stats .legend {
+  font-size: 11px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+  margin-top: 7px;
+}
+#root .legend span:before {
+  width: 7px;
+  height: 7px;
+}
+#root .toolbar {
+  margin: 16px 0 10px;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+#root .toolbar h2 {
+  font-size: 15px;
+}
+#root .collectionTools {
+  gap: 6px;
+  margin-right: 5px;
+}
+#root .cards {
+  gap: 12px;
+}
+#root main .card {
+  padding: 12px 14px;
+  border-radius: 9px;
+}
+#root .top {
+  align-items: center;
+  gap: 3px;
+}
+#root .top > i,
+#root .top > svg {
+  width: 36px;
+  height: 36px;
+  margin-right: 9px;
+  font-size: 15px;
+}
+#root .top i svg {
+  width: 28px;
+  height: 28px;
+}
+#root .top i b {
+  width: 26px;
+  height: 26px;
+  font-size: 20px;
+}
+#root .top .info {
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#root .info h3 {
+  font-size: 15px;
+  margin-bottom: 2px;
+  white-space: nowrap;
+}
+#root .top button {
+  padding: 5px;
+}
+#root .top .moveProject {
+  font-size: 11px;
+  padding: 4px 7px;
+  gap: 4px;
+}
+#root .status {
+  font-size: 12px;
+  margin: 9px 0;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#root .status button {
+  font-size: 12px;
+  padding: 3px 6px;
+  gap: 5px;
+}
+#root .status svg,
+#root .actions button svg,
+#root .moveProject svg {
+  width: 13px;
+  height: 13px;
+}
+#root .status code {
+  font-size: 11px;
+}
+#root .cards .card .actions {
+  gap: 6px;
+  padding-top: 9px;
+}
+#root .cards .card .actions button {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 4px;
+  gap: 5px;
+  min-height: 29px;
+}
+#root .list .card .top {
+  min-width: 0;
+}
+#root .heat {
+  margin-top: 14px;
+}
+#root .heat select,
+#root .heat .months,
+#root .heat .week {
+  font-size: 11px;
+}
+#root .heat select {
+  max-width: 45%;
+}
+#root .panel,
+#root .hub,
+#root .gitPanel {
+  font-size: 13px;
+}
+#root .panel .row,
+#root .hub .row {
+  gap: 8px;
+  margin: 8px 0;
+  flex-wrap: wrap;
+}
+#root .panel button,
+#root .panel select,
+#root .panel input:not([type="checkbox"]),
+#root .hub button,
+#root .hub input:not([type="checkbox"]),
+#root .hub select,
+#root .gitPanel button {
+  font-size: 12px;
+  padding: 6px 10px;
+  min-height: 30px;
+}
+#root .panel button,
+#root .hub button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#root .panel .row > *,
+#root .hub .row > *,
+#root .gcRow > * {
+  min-width: 0;
+}
+#root .hub .row,
+#root .connections span,
+#root .gcRow {
+  overflow-wrap: anywhere;
+}
+#root .gcRow:not(.gcFile) {
+  flex-wrap: wrap;
+}
+#root .gitPanel .gcFileName {
+  padding-inline: 4px;
+}
+#root main p,
+#root .panel p,
+#root .hub p,
+#root .gitPanel p {
+  font-size: 12.5px;
+  line-height: 1.55;
+  margin: 8px 0 12px;
+}
+#root .gitview .gitline,
+#root .panel pre,
+#root .hub pre {
+  font-size: 12px;
+}
+#root .panel select[aria-label="Refresh interval"] {
+  flex: 0 1 175px;
+}
+#root .workspaceRoot strong {
+  font-size: 13px;
+  font-weight: 500;
+}
+#root main .empty {
+  padding: 42px 18px;
+}
+#root .cards .card button:hover {
+  filter: brightness(1.12);
+}
+@media (min-width: 1121px) {
+  #root .cards.list .card .actions {
+    padding-top: 0;
+  }
+}
+@media (max-width: 1120px) {
+  :root {
+    --nav-width: 150px;
+  }
+  #root main .stats .storage {
+    width: 100%;
+    flex-basis: 100%;
+  }
+  #root .cards.list .card .actions {
+    border-top: 1px solid var(--border);
+  }
+  #root .cards .card .actions {
+    gap: 4px;
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --nav-width: 128px;
+  }
+  #root aside {
+    padding: 8px 5px;
+  }
+  #root aside button {
+    padding: 7px 5px;
+    gap: 7px;
+    font-size: 12px;
+  }
+  #root header button:not(.sample) {
+    width: 32px;
+  }
+  #root header .sample {
+    padding-inline: 4px;
+  }
+  #root .toolbar h2 {
+    font-size: 14px;
+  }
+  #root .toolbar button,
+  #root .toolbar select {
+    padding-inline: 7px;
+  }
+  #root main .stats {
+    gap: 8px;
+    padding: 12px;
+  }
+  #root .stats > div:not(.storage) {
+    gap: 5px;
+    font-size: 11px;
+    padding-right: 6px;
+  }
+  #root .stats strong {
+    font-size: 16px;
+  }
+  #root .stats svg {
+    width: 15px;
+    height: 15px;
+  }
+  #root .cards.list .card .top,
+  #root .cards.list .card .status {
+    width: 100%;
+  }
+  #root .cards.list .card .status {
+    margin: 0;
+  }
+}
+@media (max-height: 575px) {
+  #root aside button {
+    min-height: 27px;
+    padding-block: 4px;
+  }
+  #root aside {
+    gap: 1px;
+  }
+}
+@media (max-width: 590px) {
+  #root .actions,
+  #root .title,
+  #root .toolbar {
+    flex-wrap: wrap;
+  }
+  #root .collectionTools {
+    order: 3;
+    width: 100%;
+  }
+  #root header label {
+    display: none;
+  }
+  #root .cards .card .actions button {
+    flex-basis: 30%;
+  }
+}
+
+.resizeEdge {
+  touch-action: none;
+}
+#root:has(.resizeEdge) main {
+  margin-right: 8px;
+  padding-right: calc(var(--gutter) - 8px);
+}
+#root:has(.resizeEdge) aside {
+  padding-bottom: 10px;
+}
+@media (max-width: 760px) {
+  #root aside .gh-account i.avatar {
+    display: none;
+  }
+  #root aside .gh-account {
+    gap: 3px !important;
+    font-size: 11px;
+  }
+  #root aside .gh-account small {
+    white-space: nowrap;
+  }
+  #root aside .gh-account > svg {
+    width: 12px;
+  }
+}
+@media (max-width: 1120px) {
+  #root .card .top > svg.react {
+    width: 32px;
+    height: 32px;
+  }
+}
+.light #root .generic,
+.light #root .avatar,
+.light #root .fast {
+  color: #fff;
+}
+.light #root .top .react {
+  color: #007c9c;
+}
+.resizeEdge.SouthWest,
+.resizeEdge.SouthEast {
+  width: 18px;
+  height: 18px;
+}
+.resizeEdge.SouthEast:after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  right: 3px;
+  width: 9px;
+  height: 9px;
+  background: linear-gradient(
+    135deg,
+    transparent 40%,
+    var(--muted) 41% 49%,
+    transparent 50% 68%,
+    var(--muted) 69% 77%,
+    transparent 78%
+  );
+  opacity: 0.48;
+}
+@media (max-width: 1120px) {
+  #root aside .gh-account .avatar {
+    display: none;
+  }
+  #root aside .gh-account small {
+    white-space: normal;
+  }
+}

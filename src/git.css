@@ -1,0 +1,643 @@
+.cards .card .actions {
+  gap: 0.42vw;
+}
+.cards .card .actions button {
+  flex: 1 0 auto;
+  gap: 0.32vw;
+  font-size: clamp(11px, 1vw, 16px);
+  padding: 0.5vw 0.45vw;
+  white-space: nowrap;
+}
+.cards .card .actions button.gitQuick,
+.status .gcChip,
+.status .gcHash {
+  background: transparent;
+  color: inherit;
+  font-weight: 500;
+  border: 1px solid var(--border);
+}
+.status .gcChip,
+.status .gcHash {
+  padding: 0.25vw 0.55vw;
+  gap: 0.4vw;
+  min-width: 0;
+}
+.status .gcChip {
+  max-width: 40%;
+}
+.status .gcChip b,
+.gitPanel .gcFileName span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.status .gcHash {
+  margin-left: auto;
+  border-color: transparent;
+}
+.cards .card .actions button.gitQuick:hover,
+.status button:hover,
+.gitPanel button:not(.primary):hover,
+.gitPanel .gcTint,
+.gitPanel button.current {
+  background: #9371ff25;
+  border-color: #967cf0;
+}
+.cards.list .card .top {
+  width: 26%;
+}
+.cards.list .card .status {
+  width: 30%;
+  gap: 0.45vw;
+}
+.cards.list .card .actions {
+  width: 42%;
+}
+@media (max-width: 1120px) {
+  .cards .card .actions button svg {
+    display: none;
+  }
+  .cards.list .card .gcHash svg {
+    display: none;
+  }
+}
+.gitPanel {
+  margin: auto;
+  color: inherit;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #171820;
+  padding: 22px;
+  width: min(87vw, 1120px);
+  max-height: 90vh;
+  font-size: clamp(13px, 1.05vw, 16px);
+  box-shadow: 0 24px 96px #0006;
+  overflow-wrap: anywhere;
+  --good: #78e6a2;
+  --bad: #ffa59a;
+  --accent: #baa5ff;
+}
+.light .gitPanel {
+  background: white;
+  --good: #147746;
+  --bad: #bb3030;
+  --accent: #613bc3;
+}
+.gitPanel::backdrop {
+  background: #080916aa;
+  backdrop-filter: blur(4px);
+}
+.gitPanel fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+.gitPanel button {
+  padding: 8px 11px;
+  gap: 6px;
+  border: 1px solid var(--border);
+  font-size: inherit;
+}
+.gitPanel button:focus-visible {
+  outline: 2px solid var(--accent);
+}
+.gitPanel svg {
+  width: 16px;
+  height: 16px;
+}
+.gitPanel h2,
+.gitPanel h3,
+.gitPanel h4,
+.gitPanel .gcBranch b,
+.gitPanel .spacer {
+  margin: 0 auto 0 0;
+}
+.gitPanel p,
+.gcPath,
+.gcCommit small {
+  color: var(--muted);
+  line-height: 1.55;
+}
+.gcRow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.gcPath {
+  font-size: 0.9em;
+  margin: 0 0 16px;
+}
+.gcProgress,
+.gcAlert,
+.gcSuccess {
+  padding: 10px;
+  border-radius: 8px;
+  background: #9484fc18;
+  color: var(--accent);
+  white-space: pre-wrap;
+  margin: 8px 0;
+}
+.gcSuccess,
+.gcDiff .plus {
+  color: var(--good);
+  background: #22cc8612;
+}
+.gcAlert,
+.gcDiff .minus {
+  color: var(--bad);
+  background: #fe675911;
+}
+.gcTabs {
+  margin: 14px 0 18px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+}
+.gitPanel .gcTabs button:not(.current),
+.gitPanel .gcFileName {
+  border-color: transparent;
+}
+.gcColumns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.gcBox,
+.fileGroup {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #8787bd08;
+}
+.fileGroup {
+  margin-bottom: 12px;
+  font-size: 0.94em;
+}
+.gitPanel .fileGroup button {
+  padding: 6px;
+}
+.gcFiles {
+  overflow: auto;
+  max-height: 26vh;
+}
+.gcFile,
+.gcBranch {
+  padding: 7px 0;
+  margin-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.gcFileName,
+.gcNew input {
+  flex: 1;
+  min-width: 0;
+}
+.gcFileName span {
+  flex: 1;
+  text-align: left;
+}
+.gitPanel input[type="checkbox"] {
+  accent-color: #9271ff;
+  width: 16px;
+  height: 16px;
+}
+.gitPanel textarea,
+.gitPanel input:not([type="checkbox"]) {
+  background: #8580970f;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 10px;
+  color: inherit;
+  font: inherit;
+  outline-color: var(--accent);
+}
+.gitPanel textarea,
+.gitPanel .wide,
+.gitAuthor input {
+  display: block;
+  width: 100%;
+  margin: 9px 0;
+}
+.gitPanel button.wide {
+  display: flex;
+}
+.gitPanel textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+.multiline {
+  white-space: pre-wrap;
+}
+.gitPanel .gcDiff {
+  overflow: auto;
+  white-space: pre;
+  max-height: 52vh;
+  font:
+    13px/1.6 Consolas,
+    monospace;
+}
+.gcDiff .hunk,
+.gitPanel code {
+  color: var(--accent);
+}
+.gitPanel .gcCommit {
+  width: 100%;
+  justify-content: start;
+  text-align: left;
+  margin: 6px 0;
+  gap: 14px;
+}
+.gcCommit small {
+  display: block;
+}
+.gcCommit svg {
+  margin-left: auto;
+}
+.workspaceRoot {
+  gap: 12px;
+}
+
+.collectionTools {
+  margin-right: 1vw;
+  gap: 0.6vw;
+}
+.collectionTools select,
+.toolbar .collectionTools button {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 0.45vw;
+  padding: 0.46vw 0.7vw;
+  font-size: 1.04vw;
+  max-width: 20vw;
+}
+.collectionTools select option {
+  color: CanvasText;
+  background: Canvas;
+}
+.card .top .moveProject {
+  max-width: 30%;
+  color: #bbabff;
+  border: 1px solid var(--border);
+  font-size: 0.95vw;
+  gap: 0.32vw;
+}
+.light .card .top .moveProject {
+  color: #5634b2;
+}
+.moveProject span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.card .moveProject svg {
+  width: 1.12vw;
+}
+.cards.list .moveProject span {
+  display: none;
+}
+.cards.list .card .info {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gitPanel.collectionEditor {
+  width: min(520px, 82vw);
+}
+.collectionEditor .choices {
+  flex-wrap: wrap;
+  max-height: 35vh;
+  overflow: auto;
+}
+.collectionEditor input {
+  width: 100%;
+  margin: 16px 0;
+}
+.collectionEditor .choices button {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.resizeEdge {
+  position: fixed;
+  z-index: 9999;
+  user-select: none;
+  -webkit-app-region: no-drag;
+}
+.North,
+.South {
+  left: 13px;
+  right: 13px;
+  height: 8px;
+  cursor: ns-resize;
+}
+.West,
+.East {
+  top: 13px;
+  bottom: 13px;
+  width: 8px;
+  cursor: ew-resize;
+}
+.North,
+.NorthEast,
+.NorthWest {
+  top: 0;
+}
+.South,
+.SouthEast,
+.SouthWest {
+  bottom: 0;
+}
+.West,
+.SouthWest,
+.NorthWest {
+  left: 0;
+}
+.East,
+.SouthEast,
+.NorthEast {
+  right: 0;
+}
+.NorthEast,
+.SouthWest,
+.NorthWest,
+.SouthEast {
+  width: 14px;
+  height: 14px;
+  cursor: nwse-resize;
+}
+.NorthEast,
+.SouthWest {
+  cursor: nesw-resize;
+}
+.workspaceRoot strong {
+  font-size: inherit;
+  color: inherit;
+  min-width: 0;
+}
+.workspaceRoot button {
+  flex: none;
+}
+@media (max-width: 1120px) {
+  body #root {
+    font-size: 13px;
+  }
+  #root header {
+    height: 42px;
+  }
+  #root header button:not(.sample) {
+    width: 36px;
+    height: 32px;
+  }
+  #root header svg,
+  #root aside svg {
+    width: 16px;
+    height: 16px;
+  }
+  #root .brand {
+    font-size: 16px;
+  }
+  #root header label {
+    width: 36%;
+    left: 30%;
+  }
+  #root .sample {
+    font-size: 11px;
+  }
+  #root aside {
+    top: 42px;
+    width: 150px;
+    padding: 10px 6px;
+  }
+  #root aside button {
+    font-size: 13px;
+    padding: 7px;
+    gap: 8px;
+  }
+  #root aside .gh-account {
+    font-size: 12px;
+  }
+  #root .gh-account small {
+    font-size: 11px;
+  }
+  #root .avatar {
+    width: 23px;
+    height: 23px;
+    font-size: 10px;
+  }
+  #root main {
+    margin-left: 150px;
+    height: calc(100vh - 42px);
+  }
+  #root h1 {
+    font-size: 22px;
+  }
+  #root h2 {
+    font-size: 18px;
+  }
+  #root h3 {
+    font-size: 16px;
+  }
+  #root .status,
+  #root .info,
+  #root .collectionTools select,
+  #root .collectionTools button,
+  #root .gitline {
+    font-size: 12px;
+  }
+  #root .card .moveProject {
+    font-size: 11px;
+  }
+  #root .card .actions button {
+    padding-block: 7px;
+    font-size: 12px;
+  }
+  #root .top .info {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #root .cards.list .card {
+    flex-wrap: wrap;
+    row-gap: 7px;
+  }
+  #root .cards.list .card .top {
+    width: 48%;
+  }
+  #root .cards.list .card .status {
+    width: 49%;
+  }
+  #root .cards.list .card .actions {
+    width: 100%;
+  }
+  #root .stats {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+  #root .stats .storage {
+    width: 100%;
+  }
+  #root .stats .legend {
+    font-size: 11px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+  #root .stats strong {
+    font-size: 19px;
+  }
+  #root .panel .row {
+    flex-wrap: wrap;
+  }
+  #root .overlay section {
+    max-height: 88vh;
+    width: min(82vw, 740px);
+    overflow: auto;
+  }
+}
+@media (max-width: 980px) {
+  #root .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #root .card .actions button svg {
+    display: block;
+    width: 13px;
+    height: 13px;
+  }
+  #root .card .top i {
+    width: 36px;
+    height: 36px;
+  }
+  #root .card .top svg,
+  #root .toolbar svg,
+  #root .title svg {
+    width: 15px;
+    height: 15px;
+  }
+  #root .card .top i svg {
+    width: 28px;
+    height: 28px;
+  }
+  #root .toolbar {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  #root .gitPanel {
+    width: 94vw;
+    padding: 14px;
+  }
+  .gitPanel .gcColumns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gitPanel .gcRow:not(.gcFile) {
+    flex-wrap: wrap;
+  }
+  #root .stats > div {
+    font-size: 12px;
+  }
+  #root .heat {
+    overflow: auto;
+  }
+  #root .line,
+  #root .hub .row {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 760px) {
+  #root aside {
+    width: 127px;
+  }
+  #root main {
+    margin-left: 127px;
+  }
+  #root aside button {
+    font-size: 12px;
+    padding: 6px 3px;
+  }
+  #root header label {
+    left: 23%;
+    width: 35%;
+  }
+  #root header kbd {
+    display: none;
+  }
+  #root header input {
+    width: 90%;
+  }
+  #root .toolbar h2 {
+    font-size: 15px;
+  }
+  #root .card .actions button svg {
+    display: none;
+  }
+  #root .gitview .gitline {
+    font-size: 11px;
+  }
+  #root .stats > div {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 1120px) {
+  #root main .stats {
+    height: auto;
+    min-height: 84px;
+  }
+  #root .stats > .storage {
+    flex-basis: 100%;
+    min-width: 0;
+  }
+  #root .stats > div:not(.storage) {
+    padding-right: 1vw;
+  }
+  #root .top .info {
+    font-size: 12px;
+  }
+  #root main section {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  #root main .panel pre,
+  #root .gitview .row select,
+  #root main .hub input {
+    font-size: 12px;
+  }
+  #root .gitview .row {
+    flex-wrap: wrap;
+  }
+  #root .gitview .row select {
+    max-width: 100%;
+  }
+  #root .hub .row > * {
+    min-width: 0;
+  }
+  #root main .toolbar select {
+    min-width: 108px;
+  }
+  #root .title button {
+    min-height: 28px;
+  }
+}
+
+@media (max-width: 1120px) {
+  #root .title > button {
+    font-size: 12px;
+  }
+  #root aside .gh-account small {
+    white-space: normal;
+    font-size: 10px;
+  }
+  #root aside .gh-account div {
+    min-width: 0;
+  }
+  #root .gitPanel .gcFileName {
+    min-width: 40px;
+  }
+}
+@media (max-height: 550px) and (max-width: 1120px) {
+  #root aside button:not(.gh-account) {
+    padding-block: 5px;
+  }
+  #root aside button:nth-child(11) {
+    margin-bottom: 10px;
+  }
+}
