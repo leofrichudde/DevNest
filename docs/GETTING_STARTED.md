@@ -34,7 +34,18 @@ Run the checks in a new PowerShell window. Close and reopen DevNest after instal
 2. In **Projects**, click **Refresh**, then **Run**. Check the folder and command before confirming. DevNest prefers the dev script and falls back to start. npm can also run pre and post hooks.
 3. Read **Terminal → Process output** for the local URL or errors. Use **Stop** on the project card when finished. Closing DevNest stops managed services.
 
-## 5. Connect GitHub and sync
+## 5. Launch profiles
+
+In **Processes**, you can start several projects together. **Load profile** is empty until you save your first group. Local stack is the suggested name.
+
+1. Enter a profile name and select a stopped project. Review its PowerShell command.
+2. Choose **+ Add service** to add a different project and its command. Only one command is allowed per project.
+3. Select **Save**, then **Run profile**. Review the commands before confirming.
+4. Next time, choose your group in **Load profile** to fill the form. Use **Run profile**, **Restart profile** or **Stop profile** when ready.
+
+Saved groups stay on this device. Keep credentials out of commands.
+
+## 6. Connect GitHub and sync
 
 1. Open **Settings → GitHub account**. Select **Connect GitHub** for an existing CLI session or **Sign in with browser** and follow the prompts. Confirm the username in the sidebar.
 2. Open **GitHub** and choose **Clone** on a repository. For another accessible repository, enter `owner/repository` and select **Clone by name**. Choose a destination when prompted.
@@ -44,7 +55,7 @@ Run the checks in a new PowerShell window. Close and reopen DevNest after instal
 
 **Disconnect** stops automatic reconnection in DevNest. GitHub CLI stays signed in. Switching the active CLI account can affect other apps.
 
-## 6. Troubleshooting
+## 7. Troubleshooting
 
 - **Run is disabled** — Check that package.json contains a nonempty dev or start script. Save changes and select Refresh. Other project types can use a trusted launch profile in Processes.
 - **Project changed** — Refresh and review the new command before approving it.

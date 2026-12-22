@@ -2,9 +2,9 @@
 
 DevNest brings local projects, running services and Git changes into one Windows desktop app. Open a project, start its dev server and review a commit from the same card. Built by [Leofric Hudde](https://github.com/leofrichudde).
 
-**Windows x64 Â· Tauri 2 Â· Rust Â· React Â· TypeScript Â· MIT**
+**Windows x64 · Tauri 2 · Rust · React · TypeScript · MIT**
 
-**[Windows installer](https://github.com/leofrichudde/DevNest/releases/download/v1.0.0/DevNest-1.0.0-x64-setup.exe)** Â· [Portable executable](https://github.com/leofrichudde/DevNest/releases/download/v1.0.0/DevNest-1.0.0-x64-portable.exe) Â· [Getting started](https://github.com/leofrichudde/DevNest/blob/v1.0.0/docs/GETTING_STARTED.md) Â· [SHA-256 checksums](https://github.com/leofrichudde/DevNest/releases/download/v1.0.0/DevNest-1.0.0-SHA256.txt)
+**[Windows installer](https://github.com/leofrichudde/DevNest/releases/download/v1.0.0/DevNest-1.0.0-x64-setup.exe)** · [Portable executable](https://github.com/leofrichudde/DevNest/releases/download/v1.0.0/DevNest-1.0.0-x64-portable.exe) · [Getting started](https://github.com/leofrichudde/DevNest/blob/main/docs/GETTING_STARTED.md) · [SHA-256 checksums](https://github.com/leofrichudde/DevNest/releases/download/v1.0.0/DevNest-1.0.0-SHA256.txt)
 
 ![DevNest dashboard with sample projects, commit activity and storage usage](docs/dashboard.png)
 
@@ -19,7 +19,7 @@ DevNest brings local projects, running services and Git changes into one Windows
 
 ## Install on Windows
 
-**[Installation, first project and troubleshooting](docs/GETTING_STARTED.md)** Â· [Download the offline guide](https://github.com/leofrichudde/DevNest/releases/download/v1.0.0/DevNest-1.0.0-Getting-Started.html)
+**[Installation, first project and troubleshooting](docs/GETTING_STARTED.md)** · [Download the offline guide](https://github.com/leofrichudde/DevNest/releases/download/v1.0.0/DevNest-1.0.0-Getting-Started.html)
 
 Choose `DevNest-1.0.0-x64-setup.exe` for a per-user installation or `DevNest-1.0.0-x64-portable.exe` to run directly. Both need 64-bit Windows on x64 and the [WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/). These builds are unsigned. Verify the download against the release checksum file before running it.
 
@@ -112,15 +112,13 @@ npm run test:windows
 
 Find the installer under `src-tauri/target/release/bundle/nsis`. Local builds are unsigned. The Windows test needs an interactive desktop. It runs its own app process with an isolated WebView profile and `--workspace <absolute folder>` for in-memory settings. It uses generated fixtures and loopback servers. It does not publish to GitHub.
 
-[Contributing](CONTRIBUTING.md) Â· [Changes](CHANGELOG.md) Â· [MIT license](LICENSE)
+[Contributing](CONTRIBUTING.md) · [Changes](CHANGELOG.md) · [MIT license](LICENSE)
 
 Run `node tests/git-windows.cjs` to test workspace refresh and Git actions in a temporary repository. The test only allows file-based Git transport.
 
 After building the frontend, run `node tests/layout.cjs` with Edge installed to check both themes, navigation, the project list and compact layouts with offline fixtures. Run `node tests/window-windows.cjs` to check the initial bounds, maximize and restore, and narrow layouts. Run `node tests/account-label.cjs` to verify the disconnect label without a network connection.
 
 For an optional read-only live GitHub test, set DEVNEST_EXPECT_LOGIN to your active CLI username, then run `node tests/account-windows.cjs`. It checks account restoration, automatic loading, theme persistence and local disconnect/reconnect across three launches. It never switches the active CLI account. Add `DEVNEST_CLONE_PROFILE=1` to clone your username/username profile repository into a temporary test directory.
-
-
 
 ## License
 
