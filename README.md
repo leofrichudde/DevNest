@@ -6,10 +6,16 @@ DevNest brings local projects, running services and Git changes into one Windows
 
 **[Windows installer](https://github.com/leofrichudde/DevNest/releases/download/v1.0.0/DevNest-1.0.0-x64-setup.exe)** · [Portable executable](https://github.com/leofrichudde/DevNest/releases/download/v1.0.0/DevNest-1.0.0-x64-portable.exe) · [Getting started](https://github.com/leofrichudde/DevNest/blob/main/docs/GETTING_STARTED.md) · [SHA-256 checksums](https://github.com/leofrichudde/DevNest/releases/download/v1.0.0/DevNest-1.0.0-SHA256.txt)
 
-![DevNest dashboard with sample projects, commit activity and storage usage](docs/dashboard.png)
+## DevNest in action
+
+![DevNest demo showing the dashboard, project views, command palette, Git filters and theme switch](docs/devnest-demo.gif)
+
+The demo uses sample projects. Press **Ctrl+K** and search for **Git Center**, then choose **Uncommitted changes** to see which repositories need attention.
 
 <details>
-<summary>Light dashboard and project actions</summary>
+<summary>View still screenshots of the dashboard and project cards</summary>
+
+![DevNest dashboard with sample projects, commit activity and storage usage](docs/dashboard.png)
 
 ![DevNest dashboard in light mode](docs/light.png)
 
