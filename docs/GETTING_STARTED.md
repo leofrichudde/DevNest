@@ -12,6 +12,12 @@ Both executables target **64-bit Windows on x64** and require the [Microsoft Edg
 
 **Before opening the file** — Version 1.0.0 is unsigned. Windows may show an unknown publisher warning. Use a trusted download source. Compare the SHA-256 value with the matching entry in `DevNest-1.0.0-SHA256.txt`. In PowerShell opened in the download folder, run `Get-FileHash .\DevNest-1.0.0-x64-setup.exe -Algorithm SHA256`. For portable, substitute its filename. Stop if the values differ or you cannot verify the source.
 
+## Code signing policy
+
+DevNest 1.0.0 is unsigned. The project is seeking free signing through [SignPath Foundation](https://signpath.org/). The proposed policy covers future approved builds.
+
+[Code signing policy](https://github.com/leofrichudde/DevNest/blob/main/CODE_SIGNING.md) · [Privacy policy](https://github.com/leofrichudde/DevNest/blob/main/PRIVACY.md) · [Report a security issue](https://github.com/leofrichudde/DevNest/security/advisories/new)
+
 ## 2. Add your first project
 
 1. Select **Add project** or **Workspace → Add folder**. Choose a trusted folder containing a project file such as `package.json`, `Cargo.toml` or a Git repository.

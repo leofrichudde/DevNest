@@ -32,6 +32,12 @@ Both require Windows x64 and [Microsoft Edge WebView2 Runtime](https://developer
 
 Open **Workspace → Add folder**, select a trusted project and click its name in **Projects** to check the environment.
 
+## Code signing policy
+
+DevNest 1.0.0 is unsigned. The project is seeking free signing through [SignPath Foundation](https://signpath.org/). The proposed policy covers future approved builds.
+
+[Code signing policy](https://github.com/leofrichudde/DevNest/blob/main/CODE_SIGNING.md) · [Privacy policy](https://github.com/leofrichudde/DevNest/blob/main/PRIVACY.md) · [Report a security issue](https://github.com/leofrichudde/DevNest/security/advisories/new)
+
 ## Notes
 The user interface is English. No automatic updates are configured. Both executables are unsigned. Windows may display an unknown publisher warning. Verify the download before running it.
 

@@ -17,6 +17,12 @@ DevNest brings local projects, running services and Git changes into one Windows
 
 </details>
 
+## Code signing policy
+
+DevNest 1.0.0 is unsigned. The project is seeking free signing through [SignPath Foundation](https://signpath.org/). The proposed policy covers future approved builds.
+
+[Code signing policy](https://github.com/leofrichudde/DevNest/blob/main/CODE_SIGNING.md) · [Privacy policy](https://github.com/leofrichudde/DevNest/blob/main/PRIVACY.md) · [Report a security issue](https://github.com/leofrichudde/DevNest/security/advisories/new)
+
 ## Install on Windows
 
 **[Installation, first project and troubleshooting](docs/GETTING_STARTED.md)** · [Download the offline guide](https://github.com/leofrichudde/DevNest/releases/download/v1.0.0/DevNest-1.0.0-Getting-Started.html)
