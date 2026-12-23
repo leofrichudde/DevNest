@@ -4,6 +4,8 @@
 
 Ordinary CI builds two unsigned artifacts. The manual signing job is disabled by default. It has no release publishing permission and never signs a pull request. Signing has not been tested with a live certificate.
 
+The Foundation application was not approved. Keep the signing job disabled unless the project obtains signing access. The Tauri update signature is independent of this workflow.
+
 ## Setup after acceptance
 
 1. Complete the Foundation onboarding and enable MFA on both accounts. Authorize the SignPath GitHub integration for this repository only. Register GitHub Actions as the trusted build source.

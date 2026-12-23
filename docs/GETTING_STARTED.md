@@ -14,7 +14,7 @@ Both executables target **64-bit Windows on x64** and require the [Microsoft Edg
 
 ### Code signing policy
 
-DevNest 1.1.0 has no Windows publisher signature. The project is seeking free signing through [SignPath Foundation](https://signpath.org/). The proposed policy covers future approved builds.
+The installer and portable executable have no Windows publisher signature. DevNest verifies in-app installer updates with a separate Tauri signature. See the current signing policy for the status of Windows code signing.
 
 [Code signing policy](https://github.com/leofrichudde/DevNest/blob/main/CODE_SIGNING.md) · [Privacy policy](https://github.com/leofrichudde/DevNest/blob/main/PRIVACY.md) · [Report a security issue](https://github.com/leofrichudde/DevNest/security/advisories/new)
 
@@ -47,7 +47,7 @@ Run the checks in a new PowerShell window. Close and reopen DevNest after instal
 
 ## 5. Launch profiles
 
-In **Processes**, you can start several projects together. **Load profile** is empty until you save your first group. Local stack is the suggested name.
+In **Processes**, you can start several projects together. The list shows **No saved profiles** until you save your first group. **Load profile** then lets you select it. Local stack is the suggested name.
 
 1. Enter a profile name and select a stopped project. Review its PowerShell command.
 2. Choose **+ Add service** to add a different project and its command. Only one command is allowed per project.
@@ -67,6 +67,10 @@ Saved groups stay on this device. Keep credentials out of commands.
 **Disconnect** stops automatic reconnection in DevNest. GitHub CLI stays signed in. Switching the active CLI account can affect other apps.
 
 ## 7. Troubleshooting
+
+- **Terminal tabs stay open** — Switching pages keeps PowerShell sessions alive. End them before installing an update.
+- **Docker is empty** — Start your engine and check the active context. DevNest lists existing containers. Select **Processes → Docker → Refresh containers** after changing contexts.
+- **Settings backup** — Use **Settings → Settings backup → Export settings**. Keep this file private. Review [what is included](WORKBENCH.md#restore-and-updates) before moving to another computer.
 
 - **Run is disabled** — Check that package.json contains a nonempty dev or start script. Save changes and select Refresh. Other project types can use a trusted launch profile in Processes.
 - **Project changed** — Refresh and review the new command before approving it.

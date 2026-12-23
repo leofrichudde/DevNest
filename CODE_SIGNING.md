@@ -1,14 +1,14 @@
 # Code signing policy
 
-**Status** — DevNest 1.1.0 has no Windows publisher signature. The project is seeking admission to the SignPath Foundation program. Approval and certificate issuance are pending. This page describes the requirements for future signed builds.
+DevNest 1.1.0 ships without Windows Authenticode signatures. The SignPath Foundation application was not approved. The optional signing workflow remains disabled. The project may reapply in the future.
 
-## Provider and scope
+## What the updater verifies
 
-The following attribution applies only to future builds approved and signed through the program.
+The Windows updater checks the installer against the signature in `latest.json` using the public key embedded in DevNest. This verification does not establish a Windows publisher identity. Manual downloads include a separate SHA-256 checksum list. See the [verification steps](docs/GETTING_STARTED.md#1-choose-a-download).
 
-Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+## Future Windows signing
 
-The expected certificate publisher is SignPath Foundation. DevNest remains maintained by Leofric Hudde. Only DevNest binaries built from this public repository may be submitted. The project does not offer signing for third-party binaries, user projects or arbitrary uploads.
+The following controls describe the proposed process if the project obtains signing access. DevNest would submit only its own release artifacts from this public repository. User projects and third-party uploads are outside the scope of this process.
 
 ## Responsibilities
 

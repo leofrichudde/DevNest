@@ -22,7 +22,7 @@ This policy covers the DevNest Windows desktop app. You can manage local project
 - Git, Git hooks, development tools, npm scripts and PowerShell commands run with your Windows permissions and may access other services. Their network activity depends on the project, tools and commands you choose.
 - Installation may download WebView2 if missing. Windows and WebView2 may make their own update or diagnostic requests. Opening external links contacts the selected website. In version 1.1.0, manual checks and optional daily startup checks request release metadata from GitHub. Checks are disabled by default until you opt in or request one. Downloads and installation require user action.
 
-GitHub processes repository access, downloads, sign-in and reports under the [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). See the [Microsoft privacy statement](https://privacy.microsoft.com/en-us/privacystatement) for Windows and WebView2. SignPath is a proposed build-time provider. Running DevNest does not submit your projects or account details to SignPath.
+GitHub processes repository access, downloads, sign-in and reports under the [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). See the [Microsoft privacy statement](https://privacy.microsoft.com/en-us/privacystatement) for Windows and WebView2. SignPath is not used to sign the current Windows builds. Running DevNest does not submit your projects or account details to SignPath.
 
 ## Your controls
 

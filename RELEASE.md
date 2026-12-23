@@ -2,9 +2,9 @@
 
 A Windows desktop workspace by [Leofric Hudde](https://github.com/leofrichudde).
 
-**[Windows installer](https://github.com/leofrichudde/DevNest/releases/download/v1.1.0/DevNest-1.1.0-x64-setup.exe)** · [Portable executable](https://github.com/leofrichudde/DevNest/releases/download/v1.1.0/DevNest-1.1.0-x64-portable.exe) · [Getting started](https://github.com/leofrichudde/DevNest/blob/v1.1.0/docs/GETTING_STARTED.md) · [SHA-256 checksums](https://github.com/leofrichudde/DevNest/releases/download/v1.1.0/DevNest-1.1.0-SHA256.txt)
+**[Windows installer](https://github.com/leofrichudde/DevNest/releases/download/v1.1.0/DevNest-1.1.0-x64-setup.exe)** · [Portable executable](https://github.com/leofrichudde/DevNest/releases/download/v1.1.0/DevNest-1.1.0-x64-portable.exe) · [Getting started](https://github.com/leofrichudde/DevNest/blob/main/docs/GETTING_STARTED.md) · [SHA-256 checksums](https://github.com/leofrichudde/DevNest/releases/download/v1.1.0/DevNest-1.1.0-SHA256.txt)
 
-![DevNest main dashboard with sample data](https://raw.githubusercontent.com/leofrichudde/DevNest/v1.1.0/docs/dashboard.png)
+![DevNest main dashboard with sample data](https://raw.githubusercontent.com/leofrichudde/DevNest/main/docs/dashboard.png)
 
 ## What’s new in 1.1.0
 
@@ -13,19 +13,19 @@ A Windows desktop workspace by [Leofric Hudde](https://github.com/leofrichudde).
 - Split terminal sessions, save commands and restore selected workspace items.
 - Review GitHub activity and check for signed installer updates on request.
 
-[See all changes](https://github.com/leofrichudde/DevNest/blob/v1.1.0/CHANGELOG.md) · [Workspace guide](https://github.com/leofrichudde/DevNest/blob/v1.1.0/docs/WORKBENCH.md)
+[See all changes](https://github.com/leofrichudde/DevNest/blob/v1.1.0/CHANGELOG.md) · [Workspace guide](https://github.com/leofrichudde/DevNest/blob/main/docs/WORKBENCH.md)
 
-## Screenshots
+## Demo
 
-The demo workspace uses sample projects.
+The tour starts on the dashboard and follows a sample project through setup, service monitoring and Git review.
 
-![Light dashboard](https://raw.githubusercontent.com/leofrichudde/DevNest/v1.1.0/docs/light.png)
+![DevNest 1.1.0 walkthrough](https://raw.githubusercontent.com/leofrichudde/DevNest/main/docs/devnest-demo.gif)
 
-![Project cards and Git actions](https://raw.githubusercontent.com/leofrichudde/DevNest/v1.1.0/docs/projects.png)
+[Browse screenshots](https://github.com/leofrichudde/DevNest#demo) · [Frequently asked questions](https://github.com/leofrichudde/DevNest#faq)
 
 ## Start here
 
-Open the attached **DevNest-1.1.0-Getting-Started.html** in your browser for installation steps, optional tools, first-run instructions and troubleshooting. The same guide is in `docs/GETTING_STARTED.md` in the source archive.
+Open the [offline installation guide](https://github.com/leofrichudde/DevNest/releases/download/v1.1.0/DevNest-1.1.0-Getting-Started.html) in your browser for installation steps, optional tools, first-run instructions and troubleshooting. For updated troubleshooting and signing information, use the [online guide](https://github.com/leofrichudde/DevNest/blob/main/docs/GETTING_STARTED.md).
 
 ## Installation
 - **Installer** — `DevNest-1.1.0-x64-setup.exe` installs for the current user.
@@ -37,7 +37,7 @@ Open **Workspace → Add folder**, select a trusted project and click its name i
 
 ## Code signing policy
 
-DevNest 1.1.0 has no Windows publisher signature. The project is seeking free signing through [SignPath Foundation](https://signpath.org/). The proposed policy covers future approved builds.
+The installer and portable executable have no Windows publisher signature. DevNest verifies in-app installer updates with a separate Tauri signature. See the current signing policy for the status of Windows code signing.
 
 [Code signing policy](https://github.com/leofrichudde/DevNest/blob/main/CODE_SIGNING.md) · [Privacy policy](https://github.com/leofrichudde/DevNest/blob/main/PRIVACY.md) · [Report a security issue](https://github.com/leofrichudde/DevNest/security/advisories/new)
 

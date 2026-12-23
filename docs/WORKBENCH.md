@@ -4,6 +4,14 @@ Start with a trusted folder in **Workspace** or choose a template and a new fold
 
 ## Projects
 
+**Organizing a large workspace** — Create a group in **Projects → Collections**, then choose **Collection** on a project card. A project belongs to one collection at a time. Removing a collection leaves files on disk. Collapse the sidebar with the button beside the logo. Drag a window edge or corner to resize.
+
+**Refresh or Fetch?** Use **Refresh** to rescan local folders. **Settings → Auto-refresh** is off by default. Choose an interval from 30 seconds to one hour. Scans pause during project and Git review. Use **Fetch** in the Git panel to update remote branch information.
+
+Scans descend up to six levels and stop at the first project in each path. Add nested projects separately and avoid overlapping roots. Diff previews are limited to 60,000 characters and README previews to 40,000.
+
+### Project details
+
 Select a project name to check its health. After cloning, check runtime versions, missing environment keys and dependencies before starting it. Select **Editor** to override the editor in Settings. Custom editors receive the project folder as their first argument.
 
 **Dependencies** can contact your configured npm registry. Install and update may change the lockfile and run third-party scripts. Review the repository first. **Environment** supports .env, .env.local, .env.development and .env.production. Compare keys with .env.example and reveal values only when needed. Save edits before switching files. These files remain plaintext on disk. Check .gitignore and remove previously tracked secrets from Git separately.
@@ -16,6 +24,10 @@ Select a project name to check its health. After cloning, check runtime versions
 - **Terminal** keeps tabs active across pages. Split shows the active tab with another tab. End sessions before updating. Hide to system tray keeps the app running. Open or quit from the tray menu.
 - **Docker** requires a Docker CLI on PATH and an accessible engine. Check the active context before changing containers. Logs can contain sensitive data.
 - **GitHub → Repository activity** uses the connected GitHub CLI account. Choose a repository and view, then load activity. Some endpoints require additional permissions.
+
+## Git and GitHub
+
+Select a branch name to create, switch, rename or delete merged local branches. Select a commit hash to browse history. Use **GitHub → Clone** on an owned repository or **Clone by name** with `owner/repository` for another accessible project. Choose the parent folder and inspect the cloned code before running anything.
 
 ## Restore and updates
 

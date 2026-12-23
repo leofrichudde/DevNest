@@ -1,117 +1,154 @@
 # DevNest
 
-DevNest brings local projects, running services and Git changes into one Windows desktop app. Open a project, start its dev server and review a commit from the same card. Built by [Leofric Hudde](https://github.com/leofrichudde).
+**A Windows desktop workspace for local projects, development services and Git.**
 
-**Windows x64 · Tauri 2 · Rust · React · TypeScript · MIT**
+Find a project, start its dev server and review a commit from the same card. When your frontend needs an API, save both commands as a launch profile and start them in order.
 
-**[Windows installer](https://github.com/leofrichudde/DevNest/releases/download/v1.1.0/DevNest-1.1.0-x64-setup.exe)** · [Portable executable](https://github.com/leofrichudde/DevNest/releases/download/v1.1.0/DevNest-1.1.0-x64-portable.exe) · [Getting started](https://github.com/leofrichudde/DevNest/blob/main/docs/GETTING_STARTED.md) · [SHA-256 checksums](https://github.com/leofrichudde/DevNest/releases/download/v1.1.0/DevNest-1.1.0-SHA256.txt)
+**[Download the Windows x64 installer](https://github.com/leofrichudde/DevNest/releases/download/v1.1.0/DevNest-1.1.0-x64-setup.exe)** · [Portable EXE](https://github.com/leofrichudde/DevNest/releases/download/v1.1.0/DevNest-1.1.0-x64-portable.exe) · [Installation guide](docs/GETTING_STARTED.md) · [Verify SHA-256](https://github.com/leofrichudde/DevNest/releases/download/v1.1.0/DevNest-1.1.0-SHA256.txt)
 
-**What’s new in 1.1.0** · [Changelog](CHANGELOG.md) · [Workspace and update guide](docs/WORKBENCH.md)
+![DevNest 1.1.0 dashboard with recent projects, Git changes, commit activity and storage usage](docs/dashboard.png)
 
+[![Latest release](https://img.shields.io/github/v/release/leofrichudde/DevNest?color=0f766e)](https://github.com/leofrichudde/DevNest/releases/latest)
+[![Release asset downloads](https://img.shields.io/github/downloads/leofrichudde/DevNest/total?color=2563eb)](https://github.com/leofrichudde/DevNest/releases)
+[![Windows build](https://github.com/leofrichudde/DevNest/actions/workflows/windows.yml/badge.svg?branch=main)](https://github.com/leofrichudde/DevNest/actions/workflows/windows.yml)
+![Windows x64](https://img.shields.io/badge/Windows-x64-2563eb)
+[![MIT license](https://img.shields.io/badge/license-MIT-0f766e)](LICENSE)
 
-Create projects from templates, open them in your preferred editor and check dependencies before running them. Use **Processes** to monitor ports, inspect Docker logs or launch services in order. Use **Terminal** for split PowerShell sessions and **GitHub** to review repository activity.
+[Demo](#demo) · [Quick start](#quick-start) · [Features](#features) · [FAQ](#faq) · [Roadmap](#roadmap) · [Build and test](#build-and-test)
 
-## DevNest in action
+## Demo
 
-![DevNest demo showing the dashboard, project views, command palette, Git filters and theme switch](docs/devnest-demo.gif)
+Follow a sample storefront from the dashboard to its dependencies, API startup order, open ports, Docker logs and staged Git changes. The 24-second tour uses the 1.1.0 interface with sample data.
 
-The demo uses sample projects. Press **Ctrl+K** and search for **Git Center**, then choose **Uncommitted changes** to see which repositories need attention.
+![DevNest 1.1.0 tour starting on the dashboard and ending on the light dashboard](docs/devnest-demo.gif)
 
 <details>
-<summary>View still screenshots of the dashboard and project cards</summary>
+<summary>Browse still screenshots in workflow order</summary>
 
-![DevNest dashboard with sample projects, commit activity and storage usage](docs/dashboard.png)
+**1 · Dashboard** — Check recent work, activity and disk usage.
 
-![DevNest dashboard in light mode](docs/light.png)
+![Dashboard in dark mode](docs/dashboard.png)
 
-![Run, commit, push and pull from a project card](docs/projects.png)
+**2 · Projects** — Open a folder, run a script or sync a branch.
+
+![Six project cards with per-project Git actions](docs/projects.png)
+
+**3 · Project details** — Check installed runtimes and package versions.
+
+![Health checks for the storefront](docs/health.png)
+
+![Declared npm dependencies in the storefront](docs/dependencies.png)
+
+**4 · Launcher** — Wait for the API on port 8000 before starting the storefront.
+
+![Startup order and recovery for two services](docs/launcher.png)
+
+**5 · Ports and Docker** — Find the process listening on a port and inspect container logs.
+
+![TCP ports and process IDs](docs/ports.png)
+
+![Container status and API logs](docs/docker.png)
+
+**6 · Git Center** — Stage one test file and keep two edits local.
+
+![One staged file and two unstaged edits](docs/git.png)
+
+**7 · Light theme** — Return to the dashboard with two running services.
+
+![Dashboard in light mode](docs/light.png)
 
 </details>
 
-## Code signing policy
+## Quick start
 
-DevNest 1.1.0 has no Windows publisher signature. The project is seeking free signing through [SignPath Foundation](https://signpath.org/). The proposed policy covers future approved builds.
+1. **Install or run portable.** Both editions require Windows x64 and the [WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/). The installer runs per user. The portable edition runs directly. Both store preferences in your Windows profile.
+2. **Add a trusted folder.** Open **Workspace → Add folder** and select a project or its parent. To explore without adding files, try **Settings → Preview sample dashboard**.
+3. **Check the project.** In **Projects**, click its name and open **Health** to check runtimes, environment keys and a local port. Follow the project’s setup instructions before running it.
+4. **Start the server.** Select **Run** on the project card and review the command. DevNest prefers the npm `dev` script and falls back to `start`. Read **Terminal → Process output** for the URL or error. Choose **Stop** when finished.
 
-[Code signing policy](https://github.com/leofrichudde/DevNest/blob/main/CODE_SIGNING.md) · [Privacy policy](https://github.com/leofrichudde/DevNest/blob/main/PRIVACY.md) · [Report a security issue](https://github.com/leofrichudde/DevNest/security/advisories/new)
+> **Before installing** DevNest 1.1.0 has no Windows publisher signature. Windows may show an unknown publisher warning. Download from [GitHub Releases](https://github.com/leofrichudde/DevNest/releases/latest) and [check the file hash](docs/GETTING_STARTED.md#1-choose-a-download) before running it.
 
-## Install on Windows
+| To use | Install |
+| --- | --- |
+| Local browsing and collections | No additional development tools |
+| npm scripts and packages | [Node.js with npm](https://nodejs.org/en/download) at the version your project requires |
+| Commits and branches | [Git for Windows](https://git-scm.com/install/windows) |
+| GitHub browsing, cloning and publishing | Git and [GitHub CLI](https://cli.github.com/) |
+| Container controls | Docker CLI with a running engine and the intended context selected |
 
-**[Installation, first project and troubleshooting](docs/GETTING_STARTED.md)** · [Download the offline guide](https://github.com/leofrichudde/DevNest/releases/download/v1.1.0/DevNest-1.1.0-Getting-Started.html)
+Restart DevNest after installing tools. [Download the offline guide](https://github.com/leofrichudde/DevNest/releases/download/v1.1.0/DevNest-1.1.0-Getting-Started.html) or [read the troubleshooting steps](docs/GETTING_STARTED.md#7-troubleshooting).
 
-Choose `DevNest-1.1.0-x64-setup.exe` for a per-user installation or `DevNest-1.1.0-x64-portable.exe` to run directly. Both need 64-bit Windows on x64 and the [WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/). Windows may display an unknown publisher warning. Verify the download against the release checksum file before running it.
+## Features
 
-You can start with local folders. Add [Node.js and npm](https://nodejs.org/en/download) for npm projects, [Git](https://git-scm.com/install/windows) for version control and [GitHub CLI](https://cli.github.com/) for GitHub integration. Restart DevNest after installing tools. Rust and Visual Studio Build Tools are only needed to build from source.
+Press **Ctrl+K** to find a project or action. Use the arrow keys and Enter to open it.
 
-If you use DevNest 1.0.0, stop running services and quit DevNest from the system tray. Run the new installer manually or replace your portable executable. Both editions use the same Windows profile. Keep a private backup of your settings.
+| Where | What you can do |
+| --- | --- |
+| **Dashboard** | Open running services, Git changes or storage from the summary cards. Review commit activity over time. |
+| **Workspace** | Add scan folders, create Node.js, Python or Rust projects from templates and opt in to restoring a previous session. |
+| **Projects · Favorites · Recent** | Switch between cards and lists, star projects, create collections and keep local notes and links. |
+| **Project details** | Read the README, check npm dependencies, install packages, compare environment keys with `.env.example` and override the default editor. |
+| **Processes → Launcher** | Save commands, order services, wait for ports, retry once on failure and open a local page. |
+| **Processes → Resources / Ports** | Inspect CPU, memory, uptime and TCP listeners. Stop services managed by DevNest. |
+| **Processes → Docker** | List existing containers in the active context, read logs, start, restart or stop a container. |
+| **Terminal** | Keep PowerShell tabs active across pages, split panes and review npm output. Hiding DevNest in the tray keeps services running. |
+| **Git Center** | Compare branch status across repositories, inspect diffs, stage individual files, manage local branches and browse commit history. |
+| **GitHub** | Clone or publish repositories and review issues, pull requests, Actions, releases and notifications. |
+| **Storage · Analytics** | Compare disk usage and project activity. Move selected generated folders to the Recycle Bin after checking that you can rebuild them. |
+| **Settings** | Choose a theme and editor, schedule local scans, export settings, manage GitHub access and check for updates. |
 
-In 1.1.0, go to **Settings → Updates** to check for a newer installer. Daily checks are optional. Installation requires confirmation. The updater verifies a Tauri signature. Windows publisher verification uses a separate certificate. Portable users should download the new portable executable manually.
+[Changes in 1.1.0](CHANGELOG.md) · [Detailed workspace guide](docs/WORKBENCH.md)
 
-## Your first project
+### Run an API and frontend together
 
-1. Choose **Workspace → Add folder** and select a trusted project or a parent directory. To explore first, use **Settings → Preview sample dashboard**. Select **Demo · Exit** to return to your own files.
-2. In **Projects**, click the project name and open **Environment checker**. Check runtime versions, missing environment keys and whether the port you need is available.
-3. Follow the project's setup instructions. For a trusted npm project with an up-to-date lockfile, you can run `npm.cmd ci` in its directory. This replaces `node_modules` and can run installation scripts.
-4. Click **Refresh**, choose **Run** and review the command. DevNest prefers `dev` and falls back to `start`. Find the server URL or error in **Terminal → Process output**. Use **Stop** when finished.
+1. Open **Processes → Launcher** and name a profile `Local stack`.
+2. Choose your API project first. Enter its startup command and set **Startup order & recovery → Wait for port** to its actual port, for example `8000`.
+3. Choose **+ Add service**, select the frontend and enter `npm.cmd run dev` if the project defines that script.
+4. Select **Save**, then **Run profile**. Review each command before confirming. A listening port lets the next service start. It does not guarantee that the API is healthy.
 
-## What you can do
+Use **Load profile** to refill the form next time. The list shows **No saved profiles** until you save one. Use **Restart profile** or **Stop profile** to manage active services.
 
-| Task | Where to go | What you can do there |
-| --- | --- | --- |
-| Check your workspace | Dashboard | Open the project list, running processes, Git changes or storage from the summary cards. Review commit activity and disk usage. |
-| Organize projects | Projects, Favorites, Recent | Switch between cards and a list, star projects, filter by collection and open folders in Explorer or VS Code. |
-| Inspect a project | Click its name | Read the README, browse scripts and dependencies, check a local port and keep personal notes and links. |
-| Find an action | **Ctrl+K** | Search for a project or type an action such as History, Commit or Pull. Use the arrow keys and Enter to open the corresponding panel. |
-| Review repositories | Git Center | Compare branches, changes and ahead/behind counts. Open a repository to review diffs, stage files or browse history. |
-| Work with GitHub | GitHub | Browse owned repositories, clone by name, open a local copy or review a project for publication. |
-| Run several services | Processes | Save a group of commands for different projects and start, restart or stop the group. |
-| Read logs or use a shell | Terminal | View managed process output or open an interactive PowerShell session in a project directory. |
-| Recover disk space | Storage | Compare project sizes and move selected generated folders to the Recycle Bin. Check that you can rebuild everything in a folder first. |
-| Review activity | Analytics | Compare projects by technology and activity. Optional timing measures running services while DevNest is open. |
-| Manage scan locations | Workspace | Add or remove folders. Removing a scan location leaves your files on disk. |
-| Customize the app | Settings | Change the theme, schedule local refreshes and manage your GitHub connection. |
+### Review and sync a project
 
-**Organizing a large workspace** — Create a group in **Projects → Collections**, then choose **Collection** on a project card. A project belongs to one collection at a time. Removing a collection leaves files on disk. Collapse the sidebar with the button beside the logo. Drag a window edge or corner to resize.
+- **Commit** opens the staging view. Inspect the diff and everything already staged, including changes staged by other tools. A commit stays local until you push.
+- **Push** sends committed history to the displayed destination. **Commit & Push** combines both steps. A rejected push leaves your local commit available.
+- **Fetch** updates remote tracking information. **Pull** requires a clean working tree and a fast-forward. Reconcile diverged branches with your usual Git tools.
+- **GitHub → Publish or push → Review** lets you check the account, destination and visibility. New repositories default to private. Check outgoing history for secrets, including files deleted in later commits.
 
-**Refresh or Fetch?** Use **Refresh** to rescan local folders. **Settings → Auto-refresh** is off by default. Choose an interval from 30 seconds to one hour. Scans pause during project and Git review. Use **Fetch** in the Git panel to update remote branch information.
+## FAQ
 
-## Run a frontend and API together
+### Can I use DevNest without a GitHub account?
 
-A launch profile saves one PowerShell command per project on this device. **Load profile** is empty until you save your first group. **Local stack** is the suggested name.
+Yes. Add a local folder to get started. For GitHub features, use **Settings → GitHub account**. Choose **Connect GitHub** for an existing CLI session or **Sign in with browser**. Check the username in the sidebar. **Disconnect** leaves GitHub CLI signed in. Switching the CLI account can affect other tools.
 
-1. Open **Processes** and name the profile `Storefront`.
-2. Select your frontend and check its command, for example `npm.cmd run dev`.
-3. Choose **+ Add service**, select a separate API project and enter its command, for example `npm.cmd run start`. Both examples assume the corresponding scripts exist.
-4. Click **Save**. Select **Run profile**, review the commands and confirm. Each project must be stopped before starting the group.
-5. Next time, choose **Load profile → Storefront**. Loading fills in the form. Run it when ready, or use **Restart profile** or **Stop profile** to manage active services.
+### Why does Windows show an unknown publisher?
 
-Keep passwords and tokens out of saved commands. Review suggested commands against each project's README, especially for Python, Go, Rust and .NET projects.
+The installer and portable executable lack a Windows Authenticode signature. The in-app updater verifies a separate Tauri signature before installation. See the [signing policy](CODE_SIGNING.md).
 
-## Git and GitHub
+### How do I upgrade?
 
-### Commit and sync
+From 1.0.0, stop services, quit DevNest and install 1.1.0 manually. From 1.1.0, use **Settings → Updates → Check now**. Daily checks are optional and installation requires confirmation. Portable users should replace the executable manually. Keep a private backup of your settings.
 
-- **Commit** opens a diff and staging view. Review everything staged, including files staged by other tools. Enter a message to create a local commit.
-- **Push** sends committed history. **Commit & Push** combines both steps with a destination review. A rejected push leaves the local commit available. Fetch and inspect history before retrying.
-- **Pull** needs a clean working tree and a fast-forward. If histories diverge, reconcile them with your usual Git tools.
-- Select the branch name to create, switch, rename or delete merged local branches. Select the commit hash to browse history.
+### Why is Run disabled or Docker empty?
 
-### Connect an account
+**Run** needs a nonempty npm `dev` or `start` script. For other commands, use a launch profile. Docker lists containers in the active context. Check `docker context show` and `docker version`, then select **Refresh containers**.
 
-DevNest checks the active GitHub CLI account at startup. Choose **Settings → GitHub account → Sign in with browser** and complete authorization. Verify the username at the bottom of the sidebar.
+### What stays on my computer?
 
-**Disconnect** stops automatic reconnection in DevNest and leaves GitHub CLI signed in. Switching the CLI account can affect other apps. Choose **Connect GitHub** to use the current CLI session again.
+Workspace paths, favorites and recent folders live in SQLite. Notes, profiles and preferences use local WebView storage. Removing a scan folder leaves the files on disk. Settings exports include local paths. Keep exports private and avoid putting credentials into commands or notes.
 
-### Clone or publish
+Environment values remain plaintext on disk even when masked on screen. Review project scripts and Git hooks before running them. They run with your Windows permissions. [Privacy policy](PRIVACY.md) · [Report a security issue privately](SECURITY.md)
 
-- **Clone** — Open **GitHub** to load up to 500 owned repositories. Choose **Clone** and select a parent folder. For another accessible repository, enter `owner/repository` and use **Clone by name**.
-- **Publish** — Select a project under **GitHub → Publish or push** and choose **Review**. Initialize Git if prompted. Confirm the account, destination and visibility. New repositories default to private.
-- **Check before sending** — For a first commit, inspect every proposed file. For an existing repository, review the full outgoing history, including previously deleted files. Keep secrets out of both. If repository creation succeeds but the push fails, review the configured origin before retrying.
+## Roadmap
 
-## Local data and boundaries
+These are ideas for feedback. There are no scheduled release dates.
 
-Workspace paths, favorites and recent folders live in SQLite under the app data directory for `com.devnest.desktop`. On first launch DevNest can import the previous workspace.json. Notes, themes, profiles and optional runtime totals use local WebView storage. Keep credentials out of commands and notes. GitHub CLI manages authentication. No GitHub account is needed for local features.
+- **Startup diagnostics** — Show which service blocked a launch and link directly to its logs.
+- **Docker Compose** — Group containers by Compose project and show service health together.
+- **Workspace portability** — Preview folder mappings before importing settings on another computer.
 
-Scans descend up to six levels and stop at each first project. Add nested projects separately. Avoid overlapping roots, which can count storage twice. Git status reflects the last fetch. Diff previews are limited to 60,000 characters, README previews to 40,000. The environment checker reads key names from .env.example and .env. Node dependencies are checked by folder presence. Only run trusted projects. Git hooks and repository configuration can execute commands. npm hooks and PowerShell commands execute as your Windows user. Leaving Terminal ends its interactive session. Closing the window stops managed processes.
+[Suggest a use case or report a bug](https://github.com/leofrichudde/DevNest/issues/new/choose) · [Contributing](CONTRIBUTING.md)
+
 
 ## Build and test
 
@@ -133,7 +170,8 @@ npm run test:windows
 
 Find the installer under `src-tauri/target/release/bundle/nsis`. Local builds are unsigned. The Windows test needs an interactive desktop. It runs its own app process with an isolated WebView profile and `--workspace <absolute folder>` for in-memory settings. It uses generated fixtures and loopback servers. It does not publish to GitHub.
 
-[Contributing](CONTRIBUTING.md) · [Changes](CHANGELOG.md) · [MIT license](LICENSE)
+<details>
+<summary>Additional Windows and GitHub tests</summary>
 
 Run `node tests/git-windows.cjs` to test workspace refresh and Git actions in a temporary repository. The test only allows file-based Git transport.
 
@@ -141,6 +179,10 @@ After building the frontend, run `node tests/layout.cjs` with Edge installed to 
 
 For an optional read-only live GitHub test, set DEVNEST_EXPECT_LOGIN to your active CLI username, then run `node tests/account-windows.cjs`. It checks account restoration, automatic loading, theme persistence and local disconnect/reconnect across three launches. It never switches the active CLI account. Add `DEVNEST_CLONE_PROFILE=1` to clone your username/username profile repository into a temporary test directory.
 
+</details>
+
 ## License
 
 DevNest is licensed under the [MIT License](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.txt) for dependency licenses.
+
+Built by [Leofric Hudde](https://github.com/leofrichudde) with Rust, Tauri 2, React and TypeScript.
