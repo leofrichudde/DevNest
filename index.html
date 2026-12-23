@@ -1,0 +1,1256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>DevNest — Your local dev workspace for Windows</title>
+    <meta
+      name="description"
+      content="Run local projects, launch services, inspect Docker logs and manage Git in one open-source Windows desktop app. Built with Rust and Tauri."
+    />
+    <meta property="og:title" content="DevNest — Your local dev workspace" />
+    <meta
+      property="og:description"
+      content="Start your frontend and API together, monitor ports and review Git changes. Free and open source for Windows."
+    />
+    <meta
+      property="og:image"
+      content="https://leofrichudde.github.io/DevNest/assets/dashboard.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/mark.svg" />
+    <link
+      rel="preload"
+      href="assets/inter.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="site.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#top"
+          ><svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="lucide lucide-layers"
+            aria-hidden="true"
+          >
+            <path
+              d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
+            ></path>
+            <path
+              d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"
+            ></path>
+            <path
+              d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"
+            ></path></svg
+          >DevNest</a
+        >
+        <nav id="nav" aria-label="Main">
+          <a href="#features">Features</a><a href="#demo">Demo</a
+          ><a href="#docs">Docs</a><a href="#changelog">Changelog</a
+          ><a href="#roadmap">Roadmap</a><a href="#faq">FAQ</a>
+        </nav>
+        <div class="actions">
+          <button id="theme" aria-label="Switch to light theme">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-sun"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path></svg
+            ><svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-moon"
+              aria-hidden="true"
+            >
+              <path
+                d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
+              ></path>
+            </svg></button
+          ><a href="https://github.com/leofrichudde/DevNest" class="gh"
+            ><svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-github"
+              aria-hidden="true"
+            >
+              <path
+                d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
+              ></path>
+              <path d="M9 18c-4.51 2-5-2-7-2"></path></svg
+            ><span>GitHub</span
+            ><b
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-star"
+                aria-hidden="true"
+              >
+                <path
+                  d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"
+                ></path></svg
+              ><span id="stars">136</span></b
+            ></a
+          ><button
+            id="menu"
+            aria-label="Menu"
+            aria-expanded="false"
+            aria-controls="nav"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-menu"
+              aria-hidden="true"
+            >
+              <path d="M4 5h16"></path>
+              <path d="M4 12h16"></path>
+              <path d="M4 19h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero">
+        <div class="haze"></div>
+        <canvas aria-hidden="true" id="waves"></canvas>
+        <div class="wrap intro">
+          <a
+            class="pill"
+            href="https://github.com/leofrichudde/DevNest/releases/latest"
+            ><i></i><strong data-version>v1.1.0</strong>
+            <span>See what’s new</span
+            ><svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-chevron-right"
+              aria-hidden="true"
+            >
+              <path d="m9 18 6-6-6-6"></path></svg
+          ></a>
+          <h1>Your local dev <em>workspace.</em></h1>
+          <p>
+            Run projects, manage Docker containers, and review Git changes<br
+              class="wide"
+            />
+            from one open-source desktop app for Windows.
+          </p>
+          <div class="buttons">
+            <a
+              class="btn primary"
+              data-file="x64-setup.exe"
+              href="https://github.com/leofrichudde/DevNest/releases/download/v1.1.0/DevNest-1.1.0-x64-setup.exe"
+              ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M1 1h10v10H1zM13 1h10v10H13zM1 13h10v10H1zM13 13h10v10H13z"
+                />
+              </svg>
+              Download for Windows</a
+            ><a class="btn" id="watch" href="assets/tour.mp4"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-circle-play"
+                aria-hidden="true"
+              >
+                <path
+                  d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"
+                ></path>
+                <circle cx="12" cy="12" r="10"></circle>
+              </svg>
+              Watch demo</a
+            >
+          </div>
+          <div class="meta">
+            <span>Windows x64</span><i></i
+            ><a
+              data-file="x64-portable.exe"
+              href="https://github.com/leofrichudde/DevNest/releases/download/v1.1.0/DevNest-1.1.0-x64-portable.exe"
+              >Portable version
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-arrow-down-to-line"
+                aria-hidden="true"
+              >
+                <path d="M12 17V3"></path>
+                <path d="m6 11 6 6 6-6"></path>
+                <path d="M19 21H5"></path></svg></a
+            ><i></i
+            ><a href="https://github.com/leofrichudde/DevNest/blob/main/LICENSE"
+              >MIT license</a
+            >
+          </div>
+          <div class="frame">
+            <img
+              id="heroImage"
+              width="1192"
+              height="820"
+              fetchpriority="high"
+              alt="DevNest dashboard with recent projects, running services, Git changes and storage breakdown"
+              src="assets/dashboard.png"
+            />
+          </div>
+        </div>
+      </section>
+      <div class="stats wrap">
+        <a href="https://github.com/leofrichudde/DevNest/stargazers"
+          ><svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="lucide lucide-star"
+            aria-hidden="true"
+          >
+            <path
+              d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"
+            ></path>
+          </svg>
+          <strong id="starCount">136</strong> GitHub stars</a
+        ><a
+          href="https://github.com/leofrichudde/DevNest/releases"
+          title="Installer and portable downloads across releases, including test downloads"
+          ><svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="lucide lucide-download"
+            aria-hidden="true"
+          >
+            <path d="M12 15V3"></path>
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <path d="m7 10 5 5 5-5"></path>
+          </svg>
+          <strong id="downloads">11</strong> EXE downloads</a
+        ><a href="https://github.com/leofrichudde/DevNest/blob/main/LICENSE"
+          ><svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="lucide lucide-scale"
+            aria-hidden="true"
+          >
+            <path d="M12 3v18"></path>
+            <path d="m19 8 3 8a5 5 0 0 1-6 0zV7"></path>
+            <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"></path>
+            <path d="m5 8 3 8a5 5 0 0 1-6 0zV7"></path>
+            <path d="M7 21h10"></path>
+          </svg>
+          <strong>MIT</strong> license</a
+        ><small id="fresh">GitHub snapshot · Dec 23, 2026</small>
+      </div>
+      <section class="wrap block" id="features">
+        <div class="eyebrow">Features</div>
+        <h2>From first run to final commit.</h2>
+        <div class="features">
+          <article>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-folder-git2 lucide-folder-git-2"
+              aria-hidden="true"
+            >
+              <path d="M18 19a5 5 0 0 1-5-5v8"></path>
+              <path
+                d="M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v5"
+              ></path>
+              <circle cx="13" cy="12" r="2"></circle>
+              <circle cx="20" cy="19" r="2"></circle>
+            </svg>
+            <h3>Organize your projects</h3>
+            <p>
+              Scan a folder for repositories, group them into collections and
+              open each project in its preferred editor.
+            </p>
+          </article>
+          <article>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-layers"
+              aria-hidden="true"
+            >
+              <path
+                d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
+              ></path>
+              <path
+                d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"
+              ></path>
+              <path
+                d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"
+              ></path>
+            </svg>
+            <h3>Start services in order</h3>
+            <p>
+              Save a launch profile that starts your API, waits for its port and
+              then runs your frontend.
+            </p>
+          </article>
+          <article>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-activity"
+              aria-hidden="true"
+            >
+              <path
+                d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"
+              ></path>
+            </svg>
+            <h3>Find busy ports</h3>
+            <p>
+              See which process owns a port, check CPU and memory usage, and
+              stop services you started in DevNest.
+            </p>
+          </article>
+          <article>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-container"
+              aria-hidden="true"
+            >
+              <path
+                d="M22 7.7c0-.6-.4-1.2-.8-1.5l-6.3-3.9a1.72 1.72 0 0 0-1.7 0l-10.3 6c-.5.2-.9.8-.9 1.4v6.6c0 .5.4 1.2.8 1.5l6.3 3.9a1.72 1.72 0 0 0 1.7 0l10.3-6c.5-.3.9-1 .9-1.5Z"
+              ></path>
+              <path d="M10 21.9V14L2.1 9.1"></path>
+              <path d="m10 14 11.9-6.9"></path>
+              <path d="M14 19.8v-8.1"></path>
+              <path d="M18 17.5V9.4"></path>
+            </svg>
+            <h3>Manage Docker containers</h3>
+            <p>
+              Check recent logs, start, stop or restart existing containers in
+              your active Docker context.
+            </p>
+          </article>
+          <article>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-git-branch"
+              aria-hidden="true"
+            >
+              <line x1="6" x2="6" y1="3" y2="15"></line>
+              <circle cx="18" cy="6" r="3"></circle>
+              <circle cx="6" cy="18" r="3"></circle>
+              <path d="M18 9a9 9 0 0 1-9 9"></path>
+            </svg>
+            <h3>Review before you push</h3>
+            <p>
+              Inspect diffs, stage individual files and browse history. Clone
+              repositories and review GitHub activity.
+            </p>
+          </article>
+          <article>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-square-terminal"
+              aria-hidden="true"
+            >
+              <path d="m7 11 2-2-2-2"></path>
+              <path d="M11 13h4"></path>
+              <rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect>
+            </svg>
+            <h3>Keep terminals together</h3>
+            <p>
+              Split PowerShell sessions, switch between projects and return to
+              running tabs without losing your place.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section class="wrap block centered" id="demo">
+        <div class="eyebrow">Product tour</div>
+        <h2>Explore DevNest.</h2>
+        <p>Take a closer look at the sample workspace in version 1.1.0.</p>
+        <div class="tabs" role="group" aria-label="Choose a screenshot">
+          <button aria-pressed="true" data-image="dashboard">Dashboard</button
+          ><button aria-pressed="false" data-image="projects">Projects</button
+          ><button aria-pressed="false" data-image="dependencies">
+            Dependencies</button
+          ><button aria-pressed="false" data-image="launcher">Launcher</button
+          ><button aria-pressed="false" data-image="docker">Docker</button
+          ><button aria-pressed="false" data-image="git">Git Center</button
+          ><button aria-pressed="false" data-image="light">Light theme</button>
+        </div>
+        <button
+          class="frame"
+          id="zoom"
+          aria-label="Enlarge the selected screenshot"
+        >
+          <img
+            loading="lazy"
+            id="gallery"
+            src="assets/dashboard.png"
+            alt="Dashboard"
+            width="1192"
+            height="820"
+          /><span
+            ><svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-maximize2 lucide-maximize-2"
+              aria-hidden="true"
+            >
+              <path d="M15 3h6v6"></path>
+              <path d="m21 3-7 7"></path>
+              <path d="m3 21 7-7"></path>
+              <path d="M9 21H3v-6"></path></svg
+          ></span>
+        </button>
+        <div class="tourlinks">
+          <button class="link" id="replay">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-circle-play"
+              aria-hidden="true"
+            >
+              <path
+                d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"
+              ></path>
+              <circle cx="12" cy="12" r="10"></circle>
+            </svg>
+            Watch the 24-second tour</button
+          ><a href="https://github.com/leofrichudde/DevNest#demo"
+            >All screenshots
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-arrow-up-right"
+              aria-hidden="true"
+            >
+              <path d="M7 7h10v10"></path>
+              <path d="M7 17 17 7"></path></svg
+          ></a>
+        </div>
+      </section>
+      <section class="wrap block" id="docs">
+        <div class="eyebrow">Documentation</div>
+        <h2>Run your first project.</h2>
+        <div class="steps">
+          <ol>
+            <li>
+              <h3>Install DevNest</h3>
+              <p>
+                Choose the installer or portable EXE for Windows x64. Both need
+                the
+                <a
+                  href="https://developer.microsoft.com/en-us/microsoft-edge/webview2/"
+                  >WebView2 Runtime</a
+                >. Check the file hash before opening it.
+              </p>
+            </li>
+            <li>
+              <h3>Add a trusted folder</h3>
+              <p>
+                Choose <b>Workspace → Add folder</b>. Open a project’s Health
+                tab to check runtimes, dependencies and available ports.
+              </p>
+            </li>
+            <li>
+              <h3>Start the server</h3>
+              <p>
+                Install the project’s dependencies, then select <b>Run</b>.
+                DevNest tries the npm <code>dev</code> script first, then
+                <code>start</code>. Find the server URL in
+                <b>Terminal → Process output</b>.
+              </p>
+            </li>
+          </ol>
+          <div class="guides">
+            <a
+              href="https://github.com/leofrichudde/DevNest/blob/main/docs/GETTING_STARTED.md"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-book-open"
+                aria-hidden="true"
+              >
+                <path d="M12 7v14"></path>
+                <path
+                  d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
+                ></path>
+              </svg>
+              Installation and troubleshooting
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-arrow-up-right"
+                aria-hidden="true"
+              >
+                <path d="M7 7h10v10"></path>
+                <path d="M7 17 17 7"></path></svg></a
+            ><a
+              href="https://github.com/leofrichudde/DevNest/blob/main/docs/WORKBENCH.md"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-workflow"
+                aria-hidden="true"
+              >
+                <rect width="8" height="8" x="3" y="3" rx="2"></rect>
+                <path d="M7 11v4a2 2 0 0 0 2 2h4"></path>
+                <rect width="8" height="8" x="13" y="13" rx="2"></rect>
+              </svg>
+              Workspace and service profiles
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-arrow-up-right"
+                aria-hidden="true"
+              >
+                <path d="M7 7h10v10"></path>
+                <path d="M7 17 17 7"></path></svg></a
+            ><a
+              href="https://github.com/leofrichudde/DevNest/blob/main/docs/GETTING_STARTED.md#6-connect-github-and-sync"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-github"
+                aria-hidden="true"
+              >
+                <path
+                  d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
+                ></path>
+                <path d="M9 18c-4.51 2-5-2-7-2"></path>
+              </svg>
+              Connect GitHub and sync
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-arrow-up-right"
+                aria-hidden="true"
+              >
+                <path d="M7 7h10v10"></path>
+                <path d="M7 17 17 7"></path></svg></a
+            ><a
+              href="https://github.com/leofrichudde/DevNest/releases/download/v1.1.0/DevNest-1.1.0-Getting-Started.html"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-file-down"
+                aria-hidden="true"
+              >
+                <path
+                  d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
+                ></path>
+                <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+                <path d="M12 18v-6"></path>
+                <path d="m9 15 3 3 3-3"></path>
+              </svg>
+              Offline guide for 1.1.0
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-arrow-up-right"
+                aria-hidden="true"
+              >
+                <path d="M7 7h10v10"></path>
+                <path d="M7 17 17 7"></path></svg></a
+            ><a href="https://github.com/leofrichudde/DevNest#build-and-test"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-code-xml"
+                aria-hidden="true"
+              >
+                <path d="m18 16 4-4-4-4"></path>
+                <path d="m6 8-4 4 4 4"></path>
+                <path d="m14.5 4-5 16"></path>
+              </svg>
+              Build from source
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-arrow-up-right"
+                aria-hidden="true"
+              >
+                <path d="M7 7h10v10"></path>
+                <path d="M7 17 17 7"></path></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+      <div class="wrap plans">
+        <section id="changelog" class="block">
+          <div class="eyebrow">Changelog</div>
+          <h2>What’s shipped</h2>
+          <h3>
+            <a
+              href="https://github.com/leofrichudde/DevNest/releases/tag/v1.1.0"
+              >v1.1.0
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-arrow-up-right"
+                aria-hidden="true"
+              >
+                <path d="M7 7h10v10"></path>
+                <path d="M7 17 17 7"></path></svg
+            ></a>
+            <time>Dec 23, 2026</time>
+          </h3>
+          <p>
+            Docker controls, port monitoring, ordered launch profiles, split
+            terminals and signed installer updates.
+          </p>
+          <h3>
+            <a
+              href="https://github.com/leofrichudde/DevNest/releases/tag/v1.0.0"
+              >v1.0.0
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-arrow-up-right"
+                aria-hidden="true"
+              >
+                <path d="M7 7h10v10"></path>
+                <path d="M7 17 17 7"></path></svg
+            ></a>
+            <time>Dec 22, 2026</time>
+          </h3>
+          <p>
+            Project discovery, npm scripts, Git Center, GitHub integration,
+            storage tools and activity charts.
+          </p>
+          <a
+            class="link"
+            href="https://github.com/leofrichudde/DevNest/releases"
+            >All releases
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-arrow-right"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path></svg
+          ></a>
+        </section>
+        <section id="roadmap" class="block">
+          <div class="eyebrow">Roadmap</div>
+          <h2>Ideas under review</h2>
+          <p>Help decide which workflows to improve next.</p>
+          <ul>
+            <li>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-circle-dashed"
+                aria-hidden="true"
+              >
+                <path d="M10.1 2.182a10 10 0 0 1 3.8 0"></path>
+                <path d="M13.9 21.818a10 10 0 0 1-3.8 0"></path>
+                <path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"></path>
+                <path d="M2.182 13.9a10 10 0 0 1 0-3.8"></path>
+                <path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"></path>
+                <path d="M21.818 10.1a10 10 0 0 1 0 3.8"></path>
+                <path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"></path>
+                <path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"></path>
+              </svg>
+              Startup diagnostics with links to logs
+            </li>
+            <li>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-circle-dashed"
+                aria-hidden="true"
+              >
+                <path d="M10.1 2.182a10 10 0 0 1 3.8 0"></path>
+                <path d="M13.9 21.818a10 10 0 0 1-3.8 0"></path>
+                <path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"></path>
+                <path d="M2.182 13.9a10 10 0 0 1 0-3.8"></path>
+                <path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"></path>
+                <path d="M21.818 10.1a10 10 0 0 1 0 3.8"></path>
+                <path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"></path>
+                <path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"></path>
+              </svg>
+              Docker Compose groups and health checks
+            </li>
+            <li>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-circle-dashed"
+                aria-hidden="true"
+              >
+                <path d="M10.1 2.182a10 10 0 0 1 3.8 0"></path>
+                <path d="M13.9 21.818a10 10 0 0 1-3.8 0"></path>
+                <path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"></path>
+                <path d="M2.182 13.9a10 10 0 0 1 0-3.8"></path>
+                <path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"></path>
+                <path d="M21.818 10.1a10 10 0 0 1 0 3.8"></path>
+                <path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"></path>
+                <path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"></path>
+              </svg>
+              Folder previews when importing settings
+            </li>
+          </ul>
+          <a
+            class="link"
+            href="https://github.com/leofrichudde/DevNest/issues/new?template=feature.md"
+            >Suggest a feature
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-arrow-right"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path></svg
+          ></a>
+        </section>
+      </div>
+      <section class="wrap block" id="faq">
+        <div class="eyebrow">FAQ</div>
+        <h2>Common questions</h2>
+        <details>
+          <summary>
+            Is DevNest free?<svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-plus"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14"></path>
+              <path d="M12 5v14"></path>
+            </svg>
+          </summary>
+          <p>
+            Yes. DevNest is open source under the MIT license. You can use your
+            local projects without creating an account.
+          </p>
+        </details>
+        <details>
+          <summary>
+            Which tools do I need?<svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-plus"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14"></path>
+              <path d="M12 5v14"></path>
+            </svg>
+          </summary>
+          <p>
+            Install Node.js with npm for npm projects, Git for version control
+            and GitHub CLI to connect an account. Docker controls need a Docker
+            CLI and a running engine. Restart DevNest after installing tools.
+          </p>
+        </details>
+        <details>
+          <summary>
+            How do I connect GitHub?<svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-plus"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14"></path>
+              <path d="M12 5v14"></path>
+            </svg>
+          </summary>
+          <p>
+            Open <b>Settings → GitHub account</b>. Select Connect GitHub for an
+            existing CLI session or Sign in with browser. Check the username in
+            the sidebar. Disconnect leaves GitHub CLI signed in.
+          </p>
+        </details>
+        <details>
+          <summary>
+            Why does Windows show an unknown publisher?<svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-plus"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14"></path>
+              <path d="M12 5v14"></path>
+            </svg>
+          </summary>
+          <p>
+            Version 1.1.0 has no Windows Authenticode signature. Download only
+            from GitHub Releases and compare the SHA-256 hash with the matching
+            checksum. The in-app updater verifies a separate Tauri signature.
+            <a
+              href="https://github.com/leofrichudde/DevNest/blob/main/CODE_SIGNING.md"
+              >Read the signing policy</a
+            >.
+          </p>
+        </details>
+        <details>
+          <summary>
+            How do updates work?<svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-plus"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14"></path>
+              <path d="M12 5v14"></path>
+            </svg>
+          </summary>
+          <p>
+            Upgrade from 1.0.0 manually. From 1.1.0, open
+            <b>Settings → Updates → Check now</b>. Daily checks are optional.
+            Stop services and end terminal sessions before confirming
+            installation. Portable users should replace the executable manually.
+          </p>
+        </details>
+        <details>
+          <summary>
+            Where does DevNest store my data?<svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-plus"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14"></path>
+              <path d="M12 5v14"></path>
+            </svg>
+          </summary>
+          <p>
+            Both editions keep settings and workspace data in your Windows
+            profile. Removing a scan folder leaves your files on disk. Keep
+            exported settings private.
+            <a
+              href="https://github.com/leofrichudde/DevNest/blob/main/PRIVACY.md"
+              >Read the privacy policy</a
+            >.
+          </p>
+        </details>
+      </section>
+      <section class="end centered" id="download">
+        <div class="wrap">
+          <div class="eyebrow">
+            Windows x64 · <span data-version>v1.1.0</span>
+          </div>
+          <h2>Get DevNest for Windows.</h2>
+          <div class="buttons">
+            <a
+              class="btn primary"
+              data-file="x64-setup.exe"
+              href="https://github.com/leofrichudde/DevNest/releases/download/v1.1.0/DevNest-1.1.0-x64-setup.exe"
+              ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M1 1h10v10H1zM13 1h10v10H13zM1 13h10v10H1zM13 13h10v10H13z"
+                />
+              </svg>
+              Download for Windows</a
+            ><a
+              class="btn"
+              data-file="x64-portable.exe"
+              href="https://github.com/leofrichudde/DevNest/releases/download/v1.1.0/DevNest-1.1.0-x64-portable.exe"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-download"
+                aria-hidden="true"
+              >
+                <path d="M12 15V3"></path>
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <path d="m7 10 5 5 5-5"></path>
+              </svg>
+              Portable EXE</a
+            >
+          </div>
+          <p>
+            <a
+              data-file="SHA256.txt"
+              href="https://github.com/leofrichudde/DevNest/releases/download/v1.1.0/DevNest-1.1.0-SHA256.txt"
+              >SHA-256 checksums</a
+            >
+            · <a href="#faq">Windows signing information</a>
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a class="brand" href="#top"
+          ><svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="lucide lucide-layers"
+            aria-hidden="true"
+          >
+            <path
+              d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
+            ></path>
+            <path
+              d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"
+            ></path>
+            <path
+              d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"
+            ></path></svg
+          >DevNest</a
+        ><span
+          >Built by
+          <a href="https://github.com/leofrichudde">Leofric Hudde</a></span
+        ><a href="https://github.com/leofrichudde/DevNest">GitHub</a
+        ><a
+          href="https://github.com/leofrichudde/DevNest/blob/main/CONTRIBUTING.md"
+          >Contribute</a
+        ><a href="https://github.com/leofrichudde/DevNest/issues">Issues</a
+        ><a href="https://github.com/leofrichudde/DevNest/blob/main/PRIVACY.md"
+          >Privacy</a
+        ><a href="https://github.com/leofrichudde/DevNest/blob/main/SECURITY.md"
+          >Security</a
+        >
+      </div>
+    </footer>
+    <dialog aria-label="DevNest preview">
+      <button id="close" aria-label="Close preview">%X%</button
+      ><video
+        controls
+        playsinline
+        preload="none"
+        poster="assets/dashboard.png"
+        src="assets/tour.mp4"
+        aria-label="Silent DevNest tour with sample data"
+      ></video
+      ><img hidden alt="Enlarged screenshot" />
+    </dialog>
+  </body>
+</html>
