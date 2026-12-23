@@ -61,7 +61,29 @@ export function GitHub({
       if (dest) {
         await refresh();
         await load();
-        notify("Cloned to " + dest);
+        const health = await invoke<{
+          missing: string[];
+          dependencies: string[];
+          installed: boolean;
+          tools: Record<string, string>;
+        }>("tool", { op: "info", dir: dest, param: "3000" }).catch(() => null);
+        const checks = health
+          ? [
+              ...Object.entries(health.tools)
+                .filter(([, v]) => !v)
+                .map(([k]) => "Install " + k),
+              ...(health.dependencies.length && !health.installed
+                ? ["Install dependencies"]
+                : []),
+              ...health.missing.map((k) => "Set " + k),
+            ]
+          : [];
+        notify(
+          "Cloned to " +
+            dest +
+            " · " +
+            (checks.join(" · ") || "Open the project to review health checks."),
+        );
       }
     });
   const target =
@@ -69,7 +91,7 @@ export function GitHub({
   return (
     <div className="hub">
       <section>
-        <div className="row">
+        <div className="row connection">
           <Github />
           <h3>
             {login
@@ -78,33 +100,35 @@ export function GitHub({
                 ? "Checking GitHub…"
                 : "Connect to GitHub"}
           </h3>
-          {!login && !checking && (
+          <div className="connection-actions">
+            {!login && !checking && (
+              <button
+                disabled={busy}
+                onClick={() =>
+                  perform(async () => {
+                    await signIn();
+                    notify(
+                      "Finish signing in through GitHub CLI. Your repositories will load automatically.",
+                    );
+                  })
+                }
+              >
+                Sign in with browser
+              </button>
+            )}
             <button
+              className="primary"
               disabled={busy}
-              onClick={() =>
-                perform(async () => {
-                  await signIn();
-                  notify(
-                    "Finish signing in through GitHub CLI. Your repositories will load automatically.",
-                  );
-                })
-              }
+              onClick={() => perform(disconnected ? connectAccount : load)}
             >
-              Sign in with browser
+              <RefreshCw />
+              {disconnected
+                ? "Connect GitHub"
+                : login
+                  ? "Refresh"
+                  : "Load repositories"}
             </button>
-          )}
-          <button
-            className="primary"
-            disabled={busy}
-            onClick={() => perform(disconnected ? connectAccount : load)}
-          >
-            <RefreshCw />
-            {disconnected
-              ? "Connect GitHub"
-              : login
-                ? "Refresh"
-                : "Load repositories"}
-          </button>
+          </div>
         </div>
         {!login && !checking && (
           <p>

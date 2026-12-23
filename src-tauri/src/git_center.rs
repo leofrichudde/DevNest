@@ -258,6 +258,10 @@ fn history(d: &Path, skip: u64) -> Result<Value> {
             .collect(),
     ))
 }
+fn env_path(name: &str) -> bool {
+    let name = name.rsplit('/').next().unwrap_or("").to_ascii_lowercase();
+    name == ".env" || (name.starts_with(".env.") && name != ".env.example")
+}
 fn stageable(f: &Value, staged: bool) -> bool {
     if staged {
         f["x"] != " " && f["x"] != "?" && f["conflict"] != true
@@ -307,6 +311,9 @@ fn execute(d: &Path, op: &str, data: &Value) -> Result<Value> {
     let staged = data["staged"] == true;
     if op == "diff" {
         let path = arg("path");
+        if env_path(path) {
+            return Err("Open environment files in the Environment tab.".into());
+        }
         let f = files
             .iter()
             .find(|f| f["path"] == path && stageable(f, staged))
@@ -382,6 +389,12 @@ fn execute(d: &Path, op: &str, data: &Value) -> Result<Value> {
                 {
                     return Err("File list changed. Refresh first.".into());
                 }
+                if op == "stage" && env_path(path) {
+                    return Err(
+                        "Environment files stay local. Stage a sanitized .env.example instead."
+                            .into(),
+                    );
+                }
                 bytes.extend_from_slice(path.as_bytes());
                 bytes.push(0);
             }
@@ -454,6 +467,13 @@ fn execute(d: &Path, op: &str, data: &Value) -> Result<Value> {
                 return Err("Configure a single push destination.".into());
             }
             if op != "push" {
+                if files.iter().any(|f| {
+                    stageable(f, true)
+                        && f["x"] != "D"
+                        && env_path(f["path"].as_str().unwrap_or(""))
+                }) {
+                    return Err("Unstage environment files before committing.".into());
+                }
                 let msg = arg("message").trim();
                 if msg.is_empty() {
                     return Err("Write a commit message.".into());
@@ -670,4 +690,12 @@ mod tests {
         act(&d, "switch", json!({"name":"main"})).unwrap();
         assert!(act(&d, "delete", json!({"name":"unmerged"})).is_err());
     }
+}
+
+#[test]
+fn private_environment_paths() {
+    for name in [".env", "src/.ENV.local", "api/.env.production"] {
+        assert!(env_path(name))
+    }
+    assert!(!env_path(".env.example"));
 }

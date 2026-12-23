@@ -1,0 +1,280 @@
+[hidden] {
+  display: none !important;
+}
+.bench {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  margin-block: 8px;
+}
+.bench .row,
+.row.bench,
+.panes .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+  margin-block: 7px;
+}
+.bench .row > *,
+.panes > *,
+.panes select,
+.bench select,
+.bench input,
+.bench button {
+  min-width: 0;
+  max-width: 100%;
+}
+#root .bench button[aria-pressed="true"],
+#root .panel .bench button[aria-pressed="true"] {
+  background: var(--tint);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.bench summary {
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  padding: 8px 0;
+}
+.bench details {
+  border-top: 1px solid var(--line);
+  margin-top: 10px;
+}
+.bench textarea {
+  display: block;
+  width: 100%;
+  height: 150px;
+  background: var(--canvas);
+  color: var(--ink);
+  font:
+    12px Consolas,
+    monospace;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.bench .entry {
+  border-top: 1px solid var(--line);
+  padding-top: 7px;
+  color: var(--muted);
+}
+.bench code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  flex: 1 1 145px;
+}
+.bench pre {
+  max-height: 270px;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
+.bench .editorCaption {
+  color: var(--ink);
+  font-weight: 600;
+}
+.bench .formChoice {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  max-width: 100%;
+  cursor: pointer;
+  line-height: 1.4;
+  color: var(--ink);
+}
+#root .bench .formChoice input[type="checkbox"] {
+  appearance: none;
+  display: grid;
+  place-content: center;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--soft);
+  border-radius: 5px;
+  background: var(--lift);
+  cursor: pointer;
+}
+#root .bench .formChoice:hover input {
+  border-color: var(--accent);
+}
+#root .bench .formChoice input:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.bench .formChoice input:checked::before {
+  content: "";
+  width: 5px;
+  height: 9px;
+  border: solid var(--on);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+#root .bench .formChoice input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (forced-colors: active) {
+  #root .bench .formChoice input[type="checkbox"] {
+    appearance: auto;
+  }
+  .bench .formChoice input:checked::before {
+    content: none;
+  }
+}
+#root .bench .updateControls,
+#root .bench .recoveryControls {
+  column-gap: 16px;
+}
+#root .bench .updateControls h3 {
+  margin: 0;
+}
+.bench .updateActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+#root .bench .recoveryControls input[type="number"] {
+  flex: 0 1 180px;
+  min-width: 0;
+}
+@media (max-width: 840px) {
+  .bench .updateActions {
+    margin-inline-start: 0;
+    width: 100%;
+  }
+}
+.bench button {
+  height: auto;
+  min-height: 29px;
+  white-space: normal;
+}
+.bench input[type="number"] {
+  width: 162px;
+}
+.panes {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(335px, 100%), 1fr));
+}
+.panes .console {
+  min-width: 0;
+}
+
+.hub .row.connection {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.hub .connection h3 {
+  margin: 0;
+  flex: 0 1 auto;
+}
+.hub .connection .connection-actions {
+  margin-inline-start: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+}
+.hub .connection .connection-actions button {
+  margin: 0;
+  flex: 0 0 auto;
+  min-height: 32px;
+}
+@media (max-width: 800px) {
+  .hub .connection .connection-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+#root .gitPanel .gcCommit {
+  display: grid;
+  grid-template-columns: 9ch minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+#root .gitPanel .gcCommit > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#root .gitPanel .gcCommit code,
+#root .gitPanel .gcBar code {
+  white-space: nowrap;
+  margin: 0;
+}
+#root .gitPanel .gcBar {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+#root .gitPanel .gcBar .spacer {
+  flex: 1;
+}
+#root .gitPanel .gcProgress {
+  background: var(--tint);
+}
+#root .terminalTabs button:not([aria-pressed="true"]) {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+#root .terminalTabs button {
+  padding: 6px 10px;
+  overflow-wrap: anywhere;
+}
+#root .terminalTabs button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+#root .terminalTabs button[aria-pressed="true"] {
+  border: 1px solid var(--accent);
+}
+#root .activityFeed {
+  padding: 6px 15px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+#root .activityFeed button {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+#root .dependencyList {
+  padding: 0;
+  margin: 10px 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 0 18px;
+  max-height: clamp(130px, 28vh, 260px);
+  overflow: auto;
+}
+#root .dependencyList li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 3px;
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+#root .dependencyList li code {
+  flex: 0 0 auto;
+  color: var(--muted);
+  max-width: 48%;
+}
+#root .dependencyList li span {
+  overflow-wrap: anywhere;
+}
+#root main {
+  scrollbar-gutter: stable;
+}

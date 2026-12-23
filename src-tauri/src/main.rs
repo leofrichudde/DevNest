@@ -1,7 +1,9 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 mod db;
+mod desk;
 mod git_center;
 mod github;
+mod integrations;
 mod jobs;
 mod scanner;
 mod shell;
@@ -75,6 +77,7 @@ fn execute(
                     Command::new("explorer.exe").arg(&dir).spawn()?;
                     db.set("recent", &dir, true)?
                 }
+                "recent" => db.set("recent", &dir, true)?,
                 "code" => {
                     let code = ["LOCALAPPDATA", "ProgramFiles"]
                         .iter()
@@ -135,10 +138,13 @@ fn fits_scaled_work_area() {
 }
 fn main() {
     tauri::Builder::default()
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        .manage(desk::Monitor::default())
         .manage(jobs::Jobs::default())
         .manage(git_center::Operations::default())
         .manage(shell::Shell::default())
         .setup(|app| {
+            desk::tray(app)?;
             let folder = app.path().app_data_dir()?;
             std::fs::create_dir_all(&folder)?;
             let legacy = app.path().config_dir()?.join("devnest/workspace.json");
@@ -185,6 +191,9 @@ fn main() {
         })
         .invoke_handler(tauri::generate_handler![
             action,
+            desk::desk,
+            integrations::integrate,
+            integrations::updates,
             github::github,
             git_center::git_center,
             tools::tool,

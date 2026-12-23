@@ -15,14 +15,25 @@ impl Drop for Session {
     }
 }
 #[derive(Default)]
-pub struct Shell(Mutex<Option<Session>>);
+pub struct Shell(Mutex<std::collections::HashMap<String, Session>>);
 impl Shell {
-    pub fn close(&self) {
-        self.0.lock().unwrap().take();
+    pub fn busy(&self) -> bool {
+        !self.0.lock().unwrap().is_empty()
     }
-    pub fn start(&self, app: AppHandle, dir: &str) -> Result<(), String> {
+    pub fn close(&self) {
+        self.0.lock().unwrap().clear();
+    }
+    pub fn end(&self, id: &str) {
+        self.0.lock().unwrap().remove(id);
+    }
+    pub fn start(&self, app: AppHandle, dir: &str, id: String) -> Result<(), String> {
         let mut guard = self.0.lock().unwrap();
-        guard.take();
+        if guard.len() >= 12
+            || id.len() > 64
+            || !id.bytes().all(|b| b.is_ascii_alphanumeric() || b == 45)
+        {
+            return Err("Invalid session or too many tabs".into());
+        }
         let pair = native_pty_system()
             .openpty(PtySize {
                 rows: 24,
@@ -41,18 +52,21 @@ impl Shell {
         drop(pair.slave);
         let mut reader = pair.master.try_clone_reader().map_err(|e| e.to_string())?;
         let writer = pair.master.take_writer().map_err(|e| e.to_string())?;
-        *guard = Some(Session {
-            master: pair.master,
-            writer,
-            child,
-        });
+        guard.insert(
+            id.clone(),
+            Session {
+                master: pair.master,
+                writer,
+                child,
+            },
+        );
         std::thread::spawn(move || {
             let mut buf = [0; 8192];
             while let Ok(n) = reader.read(&mut buf) {
                 if n == 0 {
                     break;
                 }
-                if app.emit("shell-output", &buf[..n]).is_err() {
+                if app.emit(&format!("shell-output-{id}"), &buf[..n]).is_err() {
                     break;
                 }
             }
@@ -63,12 +77,13 @@ impl Shell {
 #[tauri::command]
 pub fn terminal(
     shell: tauri::State<Shell>,
+    id: String,
     input: String,
     cols: u16,
     rows: u16,
 ) -> Result<(), String> {
     let mut guard = shell.0.lock().unwrap();
-    if let Some(s) = guard.as_mut() {
+    if let Some(s) = guard.get_mut(&id) {
         if cols > 0 && rows > 0 {
             s.master
                 .resize(PtySize {

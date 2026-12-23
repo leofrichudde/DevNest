@@ -92,7 +92,7 @@ header button svg {
     0 100%
   );
 }
-label {
+header label {
   position: absolute;
   left: 34%;
   width: 32%;
@@ -786,7 +786,7 @@ body.light {
 }
 .light .status span,
 .light pre,
-.light label,
+.light header label,
 .light kbd,
 .light .hub input,
 .light .hub select,

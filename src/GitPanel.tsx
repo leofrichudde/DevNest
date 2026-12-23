@@ -152,6 +152,7 @@ export function GitPanel({
         throw e;
       }
       dirty.current = true;
+      if (op === "push" || op === "pull") page("Changes");
       if (result.commit) write("");
       if (op === "create" || op === "rename") rename("");
       if (result.pushError) {

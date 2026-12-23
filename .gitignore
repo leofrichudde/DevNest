@@ -12,3 +12,10 @@ src-tauri/gen/
 src-tauri/icons/*
 !src-tauri/icons/icon.ico
 !src-tauri/icons/icon.png
+
+# Local signing material
+*.dpapi
+*.key
+*.pfx
+*.p12
+*.log.sig

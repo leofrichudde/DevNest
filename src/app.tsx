@@ -1,6 +1,6 @@
 import { resizeCorner } from "./resize";
 import { getCurrentWindow } from "@tauri-apps/api/window";
-import { Copy } from "lucide-react";
+import { Copy, PanelBottomClose } from "lucide-react";
 import { useCollections, collection } from "./Collections";
 import { GitPanel, type GitPage } from "./GitPanel";
 import { GitCommitHorizontal, ArrowDown, History } from "lucide-react";
@@ -67,6 +67,16 @@ import {
 import "@fontsource-variable/inter/index.css";
 import "./style.css";
 import "./studio.css";
+import "./bench.css";
+import {
+  ActivityFeed,
+  Startup,
+  ProcessTools,
+  WorkspaceTools,
+  Preferences,
+  desk,
+  editor,
+} from "./Workbench";
 import {
   ArrowUpRight,
   Layers,
@@ -421,6 +431,11 @@ function App() {
     )
       wait(true);
     try {
+      if (a === "code" && dir)
+        return await editor(dir, async (op) => {
+          const updated = await action(op, dir);
+          if (updated) setData(updated);
+        });
       const r = await action(a, dir);
       if (r) {
         setData(r);
@@ -443,7 +458,11 @@ function App() {
     act("scan");
     window.onkeydown = (e) => {
       if (document.querySelector("dialog[open]")) return;
-      if (e.ctrlKey && e.key.toLowerCase() === "k") {
+      if (
+        e.ctrlKey &&
+        !e.altKey &&
+        (e.code === "KeyK" || e.key.toLowerCase() === "k")
+      ) {
         e.preventDefault();
         pop(true);
       }
@@ -572,6 +591,16 @@ function App() {
             Ctrl K
           </button>
         </label>
+        {!demo && (
+          <button
+            className="tray-toggle"
+            title="Hide to system tray"
+            aria-label="Hide to system tray"
+            onClick={() => desk("hide").catch((e) => warn(String(e)))}
+          >
+            <PanelBottomClose />
+          </button>
+        )}
         {demo && (
           <button
             className="sample"
@@ -696,6 +725,32 @@ function App() {
             </Button>
           )}
         </div>
+        <div hidden={page !== "Terminal" || demo}>
+          <Shell all={data.projects} visible={page === "Terminal" && !demo} />
+        </div>
+        {!demo && page === "Dashboard" && <Startup />}
+        {!demo && !busy && page === "Dashboard" && !data.roots.length && (
+          <section className="panel bench">
+            <h3>Set up your workspace</h3>
+            <p>
+              Add a trusted folder or create a project from a template. Click a
+              project name to review requirements. Press Ctrl K to find actions.
+            </p>
+            <div className="row">
+              <button onClick={() => change("Workspace")}>
+                Browse templates
+              </button>
+              <button onClick={() => change("Settings")}>
+                Setup guide & preferences
+              </button>
+            </div>
+          </section>
+        )}
+        {!demo && page === "Settings" && <Preferences />}
+        {!demo && page === "Workspace" && (
+          <WorkspaceTools act={act} go={change} all={all} />
+        )}
+        {!demo && page === "GitHub" && <ActivityFeed key={login} />}
         {busy ? (
           <section className="empty">Scanning workspace…</section>
         ) : page === "GitHub" ? (
@@ -798,7 +853,7 @@ function App() {
             {!demo && <AccountSettings />}
             <div className="about">
               <h3>About DevNest</h3>
-              <p>Version 1.0.0 · MIT License · © 2026 Leofric Hudde</p>
+              <p>Version 1.1.0 · MIT License · © 2026 Leofric Hudde</p>
               <button className="primary" onClick={() => act("profile")}>
                 github.com/leofrichudde ↗
               </button>
@@ -827,7 +882,6 @@ function App() {
           </>
         ) : page === "Terminal" ? (
           <>
-            {!demo && <Shell all={all} />}
             <section>
               <h3>Process output</h3>
               {Object.keys(jobs.logs).length === 0 && (
@@ -844,7 +898,9 @@ function App() {
         ) : (
           <>
             {page === "Processes" && !demo && (
-              <Services all={all} act={act} running={running} />
+              <ProcessTools all={all} act={act}>
+                <Services all={all} act={act} running={running} />
+              </ProcessTools>
             )}
             {page === "Storage" && !demo && <Cleanup all={all} act={act} />}
 
@@ -933,50 +989,64 @@ function App() {
                 </ResponsiveContainer>
               </section>
             )}
-            <div className="row toolbar">
-              <h2>
-                {query
-                  ? "Search results"
-                  : dashboard
-                    ? "Recent projects"
-                    : filtered.length +
-                      (filtered.length === 1 ? " project" : " projects")}
-              </h2>
-              {dashboard && all.length > 0 && (
+            {!(page === "Processes" && !filtered.length) && (
+              <div className="row toolbar">
+                <h2>
+                  {query
+                    ? "Search results"
+                    : dashboard
+                      ? demo ||
+                        (filtered.length > 0 &&
+                          filtered
+                            .slice(0, 4)
+                            .every((p) => data.recent.includes(p.dir)))
+                        ? "Recent projects"
+                        : "Workspace projects"
+                      : filtered.length +
+                        (filtered.length === 1 ? " project" : " projects")}
+                </h2>
+                {dashboard && all.length > 0 && (
+                  <button
+                    className="viewAll"
+                    onClick={() => {
+                      groups.clear();
+                      change("Projects");
+                    }}
+                  >
+                    View all <ChevronRight />
+                  </button>
+                )}
+                {page === "Projects" && !demo && groups.controls}
                 <button
-                  className="viewAll"
-                  onClick={() => {
-                    groups.clear();
-                    change("Projects");
-                  }}
+                  aria-pressed={!list}
+                  title="Grid"
+                  className={!list ? "primary" : ""}
+                  onClick={() => toggle(false)}
                 >
-                  View all <ChevronRight />
+                  <LayoutGrid />
                 </button>
-              )}
-              {page === "Projects" && !demo && groups.controls}
-              <button
-                aria-pressed={!list}
-                title="Grid"
-                className={!list ? "primary" : ""}
-                onClick={() => toggle(false)}
-              >
-                <LayoutGrid />
-              </button>
-              <button
-                aria-pressed={list}
-                title="List"
-                className={list ? "primary" : ""}
-                onClick={() => toggle(true)}
-              >
-                <List />
-              </button>
-            </div>
-            {!filtered.length && (
+                <button
+                  aria-pressed={list}
+                  title="List"
+                  className={list ? "primary" : ""}
+                  onClick={() => toggle(true)}
+                >
+                  <List />
+                </button>
+              </div>
+            )}
+            {!filtered.length && page !== "Processes" && (
               <section className="empty">
                 <FolderOpen />
                 <h3>
                   {all.length
-                    ? "No matching projects"
+                    ? query
+                      ? "No matching projects"
+                      : page === "Recent"
+                        ? "Open a project in your editor or Explorer to see it here."
+                        : page === "Favorites"
+                          ? "Star a project to add it to Favorites."
+                          : "No matching projects"
                     : data.roots.length
                       ? "No supported projects found"
                       : "Add your first project"}
@@ -1231,7 +1301,7 @@ function App() {
             </p>
             <p>{detail.invalid ? "Invalid package.json" : detail.command}</p>
             <button className="primary" onClick={() => act("code", detail.dir)}>
-              Open in VS Code
+              Open in editor
             </button>
             {!demo && <Inspect p={detail} act={act} close={() => show(null)} />}
           </section>

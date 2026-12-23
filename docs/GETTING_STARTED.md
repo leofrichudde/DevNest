@@ -1,22 +1,26 @@
-# DevNest 1.0.0 for Windows
+# DevNest 1.1.0 for Windows
 
 Install DevNest, add your first project and run it locally. You can use the workspace without a GitHub account.
 
 ## 1. Choose a download
 
-- **Recommended for most users** — Run `DevNest-1.0.0-x64-setup.exe` and follow the installer. It installs for your Windows account. Open DevNest from Start.
-- **Portable** — Save `DevNest-1.0.0-x64-portable.exe` in a folder you control and open it directly. Preferences and workspace data still use your Windows profile.
+- **Recommended for most users** — Run `DevNest-1.1.0-x64-setup.exe` and follow the installer. It installs for your Windows account. Open DevNest from Start.
+- **Portable** — Save `DevNest-1.1.0-x64-portable.exe` in a folder you control and open it directly. Preferences and workspace data still use your Windows profile.
 - **Source code** — Choose this only if you plan to build the app. The README lists the developer tools. Running either executable requires no Rust compiler or build tools.
 
 Both executables target **64-bit Windows on x64** and require the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/). If Windows reports a missing runtime, install the Evergreen Runtime for x64 and reopen DevNest. For offline installation, download the Evergreen Standalone Installer in advance.
 
-**Before opening the file** — Version 1.0.0 is unsigned. Windows may show an unknown publisher warning. Use a trusted download source. Compare the SHA-256 value with the matching entry in `DevNest-1.0.0-SHA256.txt`. In PowerShell opened in the download folder, run `Get-FileHash .\DevNest-1.0.0-x64-setup.exe -Algorithm SHA256`. For portable, substitute its filename. Stop if the values differ or you cannot verify the source.
+**Before opening the file** — Version 1.1.0 has no Windows publisher signature. Windows may show an unknown publisher warning. Use a trusted download source. Compare the SHA-256 value with the matching entry in `DevNest-1.1.0-SHA256.txt`. In PowerShell opened in the download folder, run `Get-FileHash .\DevNest-1.1.0-x64-setup.exe -Algorithm SHA256`. For portable, substitute its filename. Stop if the values differ or you cannot verify the source.
 
-## Code signing policy
+### Code signing policy
 
-DevNest 1.0.0 is unsigned. The project is seeking free signing through [SignPath Foundation](https://signpath.org/). The proposed policy covers future approved builds.
+DevNest 1.1.0 has no Windows publisher signature. The project is seeking free signing through [SignPath Foundation](https://signpath.org/). The proposed policy covers future approved builds.
 
 [Code signing policy](https://github.com/leofrichudde/DevNest/blob/main/CODE_SIGNING.md) · [Privacy policy](https://github.com/leofrichudde/DevNest/blob/main/PRIVACY.md) · [Report a security issue](https://github.com/leofrichudde/DevNest/security/advisories/new)
+
+If you use DevNest 1.0.0, stop running services and quit DevNest from the system tray. Run the new installer manually or replace your portable executable. Both editions use the same Windows profile. Keep a private backup of your settings.
+
+In 1.1.0, go to **Settings → Updates** to check for a newer installer. Daily checks are optional. Installation requires confirmation. The updater verifies a Tauri signature. Windows publisher verification uses a separate certificate. Portable users should download the new portable executable manually.
 
 ## 2. Add your first project
 
@@ -31,6 +35,7 @@ If a project is missing, add its own folder directly. The scanner stops at the f
 - **Run npm projects** — Install [Node.js with npm](https://nodejs.org/en/download). Use the version your project specifies. Check `node -v` and `npm.cmd -v`.
 - **Commit and sync** — Install [Git for Windows](https://git-scm.com/install/windows). Check `git --version`. Set your Git author name and email before your first commit.
 - **Browse GitHub and clone projects** — Install Git and [GitHub CLI](https://cli.github.com/). Check `gh --version`. You need internet access and a GitHub account for these features.
+- **Manage containers** — Install the Docker CLI and start a Docker engine. Check the active context with `docker context show` and confirm `docker version` reports a server. Open **Processes → Docker** to refresh the list and inspect logs.
 
 Run the checks in a new PowerShell window. Close and reopen DevNest after installing tools so it picks up your updated PATH.
 
@@ -38,7 +43,7 @@ Run the checks in a new PowerShell window. Close and reopen DevNest after instal
 
 1. Read the project's README and check its scripts. For a trusted npm project with a current `package-lock.json`, run [npm.cmd ci](https://docs.npmjs.com/cli/v11/commands/npm-ci/) in the project folder. This replaces existing node_modules and may run installation scripts. Follow the project's own instructions for other package managers.
 2. In **Projects**, click **Refresh**, then **Run**. Check the folder and command before confirming. DevNest prefers the dev script and falls back to start. npm can also run pre and post hooks.
-3. Read **Terminal → Process output** for the local URL or errors. Use **Stop** on the project card when finished. Closing DevNest stops managed services.
+3. Read **Terminal → Process output** for the local URL or errors. Use **Stop** on the project card when finished. Quitting DevNest stops managed services. Hiding it in the system tray keeps services running.
 
 ## 5. Launch profiles
 

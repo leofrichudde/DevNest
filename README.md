@@ -4,7 +4,12 @@ DevNest brings local projects, running services and Git changes into one Windows
 
 **Windows x64 · Tauri 2 · Rust · React · TypeScript · MIT**
 
-**[Windows installer](https://github.com/leofrichudde/DevNest/releases/download/v1.0.0/DevNest-1.0.0-x64-setup.exe)** · [Portable executable](https://github.com/leofrichudde/DevNest/releases/download/v1.0.0/DevNest-1.0.0-x64-portable.exe) · [Getting started](https://github.com/leofrichudde/DevNest/blob/main/docs/GETTING_STARTED.md) · [SHA-256 checksums](https://github.com/leofrichudde/DevNest/releases/download/v1.0.0/DevNest-1.0.0-SHA256.txt)
+**[Windows installer](https://github.com/leofrichudde/DevNest/releases/download/v1.1.0/DevNest-1.1.0-x64-setup.exe)** · [Portable executable](https://github.com/leofrichudde/DevNest/releases/download/v1.1.0/DevNest-1.1.0-x64-portable.exe) · [Getting started](https://github.com/leofrichudde/DevNest/blob/main/docs/GETTING_STARTED.md) · [SHA-256 checksums](https://github.com/leofrichudde/DevNest/releases/download/v1.1.0/DevNest-1.1.0-SHA256.txt)
+
+**What’s new in 1.1.0** · [Changelog](CHANGELOG.md) · [Workspace and update guide](docs/WORKBENCH.md)
+
+
+Create projects from templates, open them in your preferred editor and check dependencies before running them. Use **Processes** to monitor ports, inspect Docker logs or launch services in order. Use **Terminal** for split PowerShell sessions and **GitHub** to review repository activity.
 
 ## DevNest in action
 
@@ -25,17 +30,21 @@ The demo uses sample projects. Press **Ctrl+K** and search for **Git Center**, t
 
 ## Code signing policy
 
-DevNest 1.0.0 is unsigned. The project is seeking free signing through [SignPath Foundation](https://signpath.org/). The proposed policy covers future approved builds.
+DevNest 1.1.0 has no Windows publisher signature. The project is seeking free signing through [SignPath Foundation](https://signpath.org/). The proposed policy covers future approved builds.
 
 [Code signing policy](https://github.com/leofrichudde/DevNest/blob/main/CODE_SIGNING.md) · [Privacy policy](https://github.com/leofrichudde/DevNest/blob/main/PRIVACY.md) · [Report a security issue](https://github.com/leofrichudde/DevNest/security/advisories/new)
 
 ## Install on Windows
 
-**[Installation, first project and troubleshooting](docs/GETTING_STARTED.md)** · [Download the offline guide](https://github.com/leofrichudde/DevNest/releases/download/v1.0.0/DevNest-1.0.0-Getting-Started.html)
+**[Installation, first project and troubleshooting](docs/GETTING_STARTED.md)** · [Download the offline guide](https://github.com/leofrichudde/DevNest/releases/download/v1.1.0/DevNest-1.1.0-Getting-Started.html)
 
-Choose `DevNest-1.0.0-x64-setup.exe` for a per-user installation or `DevNest-1.0.0-x64-portable.exe` to run directly. Both need 64-bit Windows on x64 and the [WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/). These builds are unsigned. Verify the download against the release checksum file before running it.
+Choose `DevNest-1.1.0-x64-setup.exe` for a per-user installation or `DevNest-1.1.0-x64-portable.exe` to run directly. Both need 64-bit Windows on x64 and the [WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/). Windows may display an unknown publisher warning. Verify the download against the release checksum file before running it.
 
 You can start with local folders. Add [Node.js and npm](https://nodejs.org/en/download) for npm projects, [Git](https://git-scm.com/install/windows) for version control and [GitHub CLI](https://cli.github.com/) for GitHub integration. Restart DevNest after installing tools. Rust and Visual Studio Build Tools are only needed to build from source.
+
+If you use DevNest 1.0.0, stop running services and quit DevNest from the system tray. Run the new installer manually or replace your portable executable. Both editions use the same Windows profile. Keep a private backup of your settings.
+
+In 1.1.0, go to **Settings → Updates** to check for a newer installer. Daily checks are optional. Installation requires confirmation. The updater verifies a Tauri signature. Windows publisher verification uses a separate certificate. Portable users should download the new portable executable manually.
 
 ## Your first project
 

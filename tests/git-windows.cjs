@@ -186,6 +186,9 @@ async function test() {
   assert.equal(git(project, "ls-tree", "--name-only", "HEAD"), "alpha.txt");
   await btn(c, "Push").click();
   await press("Confirm push");
+  await ready();
+  assert.equal(await d.getByRole("button", { name: "Confirm push", exact: true }).count(), 0);
+  await d.getByText("Commit changes", { exact: true }).waitFor();
   await close();
   assert.equal(git(remote, "log", "-1", "--format=%s"), "First");
   console.log("PASS diff, stage, unstage, selective commit and push");
@@ -253,6 +256,9 @@ async function test() {
   await press("Fetch");
   await ready();
   await press("Confirm pull");
+  await ready();
+  assert.equal(await d.getByRole("button", { name: "Confirm pull", exact: true }).count(), 0);
+  await d.getByText("Commit changes", { exact: true }).waitFor();
   await close();
   assert.equal(git(project, "log", "-1", "--format=%s"), "Peer");
   console.log("PASS fetch and fast-forward pull");

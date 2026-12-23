@@ -129,10 +129,10 @@ fn info(d: &Path, port: u16) -> Value {
             }
         }
     }
-    json!({"tools":tools,"node":pkg["engines"]["node"],"dependencies":deps,"installed":d.join("node_modules").is_dir(),"missing":missing,"env":d.join(".env").exists(),"scripts":pkg["scripts"],"languages":languages,"port":std::net::TcpListener::bind(("127.0.0.1",port)).is_ok(),"readme":read(d,"README.md").chars().take(40000).collect::<String>(),"history":scanner::git(d,&["log","-25","--oneline","--decorate"]),"status":scanner::git(d,&["status","--short"]),"diff":scanner::git(d,&["diff","--no-ext-diff","--no-textconv","HEAD"]).unwrap_or_default().chars().take(60000).collect::<String>()})
+    json!({"tools":tools,"node":pkg["engines"]["node"],"dependencies":deps,"installed":d.join("node_modules").is_dir(),"missing":missing,"env":d.join(".env").exists(),"scripts":pkg["scripts"],"languages":languages,"port":std::net::TcpListener::bind(("127.0.0.1",port)).is_ok(),"readme":read(d,"README.md").chars().take(40000).collect::<String>(),"history":scanner::git(d,&["log","-25","--oneline","--decorate"]),"status":scanner::git(d,&["status","--short"]),"diff":scanner::git(d,&["diff","--no-ext-diff","--no-textconv","HEAD","--",".",":(exclude,icase,glob)**/.env",":(exclude,icase,glob)**/.env.*"]).unwrap_or_default().chars().take(60000).collect::<String>()})
 }
 
-fn confirmed(title: &str, body: &str) -> bool {
+pub(crate) fn confirmed(title: &str, body: &str) -> bool {
     rfd::MessageDialog::new()
         .set_title(title)
         .set_description(body)
@@ -144,7 +144,7 @@ fn confirmed(title: &str, body: &str) -> bool {
 fn perform(app: AppHandle, op: String, dir: String, param: String) -> R<Value> {
     let shell = app.state::<Shell>();
     if op == "close" {
-        shell.close();
+        shell.end(&param);
         return Ok(Value::Null);
     }
     let state = app.state::<Mutex<Backend>>();
@@ -155,7 +155,7 @@ fn perform(app: AppHandle, op: String, dir: String, param: String) -> R<Value> {
     let d = Path::new(&dir);
     let jobs = app.state::<Jobs>();
     match op.as_str() {
-        "shell" => shell.start(app.clone(), &dir)?,
+        "shell" => shell.start(app.clone(), &dir, param.clone())?,
         "info" => return Ok(info(d, param.parse().unwrap_or(3000))),
         "folders" => return Ok(json!(candidates(d))),
         "recycle" => {
@@ -201,8 +201,11 @@ fn perform(app: AppHandle, op: String, dir: String, param: String) -> R<Value> {
             }
         }
         "services" | "restart" => {
+            let opts: Value = serde_json::from_str(&param).map_err(|_| "Invalid settings")?;
+            let retry = opts["retry"] == true;
             let entries: Vec<(String, String)> =
-                serde_json::from_str(&param).map_err(|_| "Invalid service list")?;
+                serde_json::from_value(opts.get("rows").unwrap_or(&opts).clone())
+                    .map_err(|_| "Invalid service list")?;
             if entries.is_empty()
                 || entries.iter().any(|(path, line)| {
                     !projects.iter().any(|p| p.dir == *path)
@@ -212,6 +215,21 @@ fn perform(app: AppHandle, op: String, dir: String, param: String) -> R<Value> {
                 })
             {
                 return Err("Choose valid projects and commands.".into());
+            }
+            for value in entries
+                .iter()
+                .map(|(path, _)| &opts["ports"][path])
+                .chain(std::iter::once(&opts["browser"]))
+            {
+                if !value.is_null()
+                    && value != ""
+                    && !value
+                        .as_str()
+                        .and_then(|s| s.parse::<u16>().ok())
+                        .is_some_and(|p| p > 0)
+                {
+                    return Err("Use a port from 1 to 65535 or leave it blank.".into());
+                }
             }
             let mut seen = std::collections::HashSet::new();
             if entries
@@ -245,14 +263,56 @@ fn perform(app: AppHandle, op: String, dir: String, param: String) -> R<Value> {
                 }
                 let mut started: Vec<String> = vec![];
                 for (path, line) in entries {
-                    if let Err(e) = jobs.custom(app.clone(), path.clone(), &line) {
+                    let port = opts["ports"][&path]
+                        .as_str()
+                        .unwrap_or("")
+                        .parse::<u16>()
+                        .unwrap_or_default();
+                    let ready = || {
+                        std::net::TcpStream::connect_timeout(
+                            &([127, 0, 0, 1], port).into(),
+                            std::time::Duration::from_millis(150),
+                        )
+                        .is_ok()
+                    };
+                    if port > 0 && ready() {
+                        for p in started {
+                            jobs.stop(Some(&p))
+                        }
+                        return Err(format!("Port {port} is already in use."));
+                    }
+                    if let Err(e) = jobs.custom(app.clone(), path.clone(), &line, retry) {
                         for p in started {
                             jobs.stop(Some(&p))
                         }
                         return Err(e);
                     }
-                    started.push(path)
+                    started.push(path.clone());
+                    if port > 0 {
+                        for _ in 0..60 {
+                            if ready() || !jobs.active(&path) {
+                                break;
+                            }
+                            std::thread::sleep(std::time::Duration::from_millis(200))
+                        }
+                        if !jobs.active(&path) || !ready() {
+                            for p in started {
+                                jobs.stop(Some(&p))
+                            }
+                            return Err(format!("Service failed to listen on port {port}."));
+                        }
+                    }
                 }
+                if let Some(port) = opts["browser"]
+                    .as_str()
+                    .and_then(|x| x.parse::<u16>().ok())
+                    .filter(|p| *p > 0)
+                {
+                    let _ = std::process::Command::new("explorer.exe")
+                        .arg(format!("http://127.0.0.1:{port}"))
+                        .spawn();
+                }
+                return Ok(json!(true));
             }
         }
         _ => return Err("Unknown tool".into()),

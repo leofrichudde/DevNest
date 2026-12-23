@@ -76,13 +76,11 @@
   overflow-wrap: anywhere;
   --good: #78e6a2;
   --bad: #ffa59a;
-  --accent: #baa5ff;
 }
 .light .gitPanel {
   background: white;
   --good: #147746;
   --bad: #bb3030;
-  --accent: #613bc3;
 }
 .gitPanel::backdrop {
   background: #080916aa;
@@ -134,7 +132,7 @@
 .gcSuccess {
   padding: 10px;
   border-radius: 8px;
-  background: #9484fc18;
+  background: var(--tint);
   color: var(--accent);
   white-space: pre-wrap;
   margin: 8px 0;
@@ -198,7 +196,7 @@
   text-align: left;
 }
 .gitPanel input[type="checkbox"] {
-  accent-color: #9271ff;
+  accent-color: var(--accent);
   width: 16px;
   height: 16px;
 }

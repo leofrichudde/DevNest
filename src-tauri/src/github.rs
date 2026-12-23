@@ -58,7 +58,7 @@ fn run(mut cmd: Command, args: &[&str], input: Option<Vec<u8>>) -> R<String> {
         .trim_end_matches(['\n', '\r'])
         .to_string())
 }
-fn gh(args: &[&str]) -> R<String> {
+pub(crate) fn gh(args: &[&str]) -> R<String> {
     let mut c = Command::new(gh_path());
     c.env("GH_HOST", "github.com");
     run(c, args, None)

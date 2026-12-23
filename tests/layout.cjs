@@ -128,6 +128,73 @@ const fs = require("node:fs"),
             .getByRole("button", { name, exact: true })
             .first()
             .click();
+          const summary = {
+            Settings: "Settings backup",
+            Workspace: "Restore workspace",
+            Processes: "Startup order & recovery",
+          }[name];
+          if (summary) {
+            const title = page.getByText(summary, { exact: true });
+            await title.click();
+            const check = page.locator("main .formChoice input").first();
+            await check.check();
+            const issues = await page
+              .locator("main .bench label")
+              .evaluateAll((nodes) =>
+                nodes
+                  .filter((e) => {
+                    const r = e.getBoundingClientRect(),
+                      p = e.parentElement.getBoundingClientRect();
+                    return (
+                      getComputedStyle(e).position !== "static" ||
+                      r.top < p.top - 1 ||
+                      r.bottom > p.bottom + 1 ||
+                      r.left < p.left - 1 ||
+                      r.right > p.right + 1 ||
+                      [...e.parentElement.children].some((child) => {
+                        if (child === e) return false;
+                        const b = child.getBoundingClientRect();
+                        return (
+                          Math.min(r.right, b.right) >
+                            Math.max(r.left, b.left) + 1 &&
+                          Math.min(r.bottom, b.bottom) >
+                            Math.max(r.top, b.top) + 1
+                        );
+                      })
+                    );
+                  })
+                  .map((x) => x.innerText),
+              );
+            if (issues.length)
+              throw Error(
+                "Detached labels in " + name + " " + width + " " + issues,
+              );
+            if (process.env.QA_DIR && width === 680)
+              await title.locator("xpath=ancestor::section[1]").screenshot({
+                path: path.join(
+                  process.env.QA_DIR,
+                  name + "-680-" + mode + ".png",
+                ),
+              });
+            await check.uncheck();
+            await title.click();
+          }
+          if (name === "Processes") {
+            const panel = page.locator("main .bench").first();
+            await panel.getByText("Commands", { exact: true }).click();
+            await page.mouse.move(2, 2);
+            await page.waitForTimeout(180);
+            const visible = await panel.evaluate((el) => {
+              const bg = (pressed) =>
+                getComputedStyle(
+                  el.querySelector('button[aria-pressed="' + pressed + '"]'),
+                ).backgroundColor;
+              return bg("true") !== bg("false");
+            });
+            if (!visible || (await page.locator("main .empty").count()))
+              throw Error("Process tab or empty state " + mode + " " + width);
+            await panel.getByText("Launcher", { exact: true }).click();
+          }
           const issues = await page.evaluate(() =>
             Array.from(
               document.querySelectorAll(
@@ -247,6 +314,43 @@ const fs = require("node:fs"),
       await page.screenshot({
         path: path.join(process.env.QA_DIR, "new-light.png"),
       });
+    await page.evaluate(() => localStorage.setItem("gh-off", "true"));
+    await page.reload();
+    await page
+      .locator("aside")
+      .getByText("GitHub", { exact: true })
+      .first()
+      .click();
+    for (const width of [680, 840, 980, 1368, 1920]) {
+      await page.setViewportSize({ width, height: 630 });
+      await page
+        .locator(".connection-actions button")
+        .nth(1)
+        .waitFor({ timeout: 6000 });
+      const [a, b] = await page
+        .locator(".connection-actions button")
+        .evaluateAll((nodes) =>
+          nodes.map((n) => n.getBoundingClientRect().toJSON()),
+        );
+      if (
+        !a ||
+        !b ||
+        Math.abs(b.left - a.right - 8) > 1 ||
+        Math.abs(a.top - b.top) > 2 ||
+        b.right > width
+      )
+        throw Error(
+          "GitHub spacing at " + width + " " + JSON.stringify([a, b]),
+        );
+      if (process.env.QA_DIR)
+        await page
+          .locator(".hub section")
+          .first()
+          .screenshot({
+            path: path.join(process.env.QA_DIR, "github-" + width + ".png"),
+          });
+    }
+    console.log("PASS 8px GitHub button gap at five widths");
     if (failures) throw Error(failures + " layout cases with overflow");
   } finally {
     await browser.close();

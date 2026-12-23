@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.1.0 — 2026-12-23
+
+This version combines the productivity, project management and integration milestones into one update from 1.0.0.
+
+### Productivity
+
+- Choose a default editor or override it per project. Browse for a custom executable.
+- Launch services in order, wait for local ports, retry failed commands once and open a local browser page.
+- Monitor service CPU, memory, uptime and TCP listeners. Stop processes launched by DevNest.
+- Save reusable PowerShell commands and keep services running in the system tray.
+- Optionally check for signed installer updates at startup, at most once per day. Installation requires confirmation.
+
+### Project management
+
+- Create Node.js, Python and Rust projects from Workspace.
+- Inspect runtime requirements, compare environment keys and edit masked dotenv files. Git Center blocks staging sensitive dotenv files.
+- Check npm dependencies, install packages and update individual dependencies within their declared ranges.
+- Remember launch profiles, editor projects and terminal folders on request. Export and import selected local settings.
+
+### Integrations
+
+- Open multiple PowerShell terminals, split panes and keep sessions active across pages.
+- List Docker containers and inspect logs, start, stop or restart them on the active Docker context.
+- Review GitHub repository stats, open issues, pull requests, Actions, releases and unread notifications. Group the two connection actions together at every window size.
+
 ## 1.0.0 — 2026-12-22
 
 First Windows x64 release by Leofric Hudde.

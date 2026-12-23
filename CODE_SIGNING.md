@@ -1,6 +1,6 @@
 # Code signing policy
 
-**Status** — DevNest 1.0.0 is unsigned. The project is seeking admission to the SignPath Foundation program. Approval and certificate issuance are pending. This page describes the requirements for future signed builds.
+**Status** — DevNest 1.1.0 has no Windows publisher signature. The project is seeking admission to the SignPath Foundation program. Approval and certificate issuance are pending. This page describes the requirements for future signed builds.
 
 ## Provider and scope
 

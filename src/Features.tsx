@@ -1,3 +1,4 @@
+import { ProjectTools } from "./Workbench";
 import React, { useEffect, useState, useRef } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
@@ -72,7 +73,7 @@ export function Palette({
   for (const p of all) {
     commands.push(
       ["Inspect " + p.name, () => select(p)],
-      ["Open " + p.name + " in VS Code", () => act("code", p.dir)],
+      ["Open " + p.name + " in editor", () => act("code", p.dir)],
       ["Show " + p.name + " in Explorer", () => act("open", p.dir)],
       ["Copy path · " + p.name, () => navigator.clipboard.writeText(p.dir)],
     );
@@ -179,9 +180,113 @@ function Picker({
     </select>
   );
 }
-export function Shell({ all }: { all: Project[] }) {
-  const [dir, set] = useState(all[0]?.dir || ""),
-    [live, start] = useState(false),
+export function Shell({ all, visible }: { all: Project[]; visible: boolean }) {
+  const [tabs, list] = useState<{ id: string; dir: string }[]>([]),
+    [active, select] = useState(""),
+    [split, toggle] = useState(false);
+  function add(dirs: string[]) {
+    const next = dirs
+      .slice(0, 12 - tabs.length)
+      .map((dir) => ({ dir, id: crypto.randomUUID() }));
+    if (next.length) {
+      list([...tabs, ...next]);
+      select(next[0].id);
+    }
+  }
+  useEffect(() => {
+    const restore = (e: Event) => add((e as CustomEvent).detail);
+    window.addEventListener("restoreTabs", restore);
+    return () => window.removeEventListener("restoreTabs", restore);
+  }, [tabs]);
+  useEffect(() => {
+    if (localStorage.getItem("restore") === "yes" && tabs.length)
+      localStorage.setItem("shellDirs", JSON.stringify(tabs.map((t) => t.dir)));
+  }, [tabs]);
+  const second = tabs.find((t) => t.id !== active)?.id;
+  return (
+    <>
+      {visible && (
+        <div className="row bench terminalTabs">
+          {tabs.map((t, i) => (
+            <React.Fragment key={t.id}>
+              <button
+                aria-pressed={active === t.id}
+                onClick={() => select(t.id)}
+              >
+                {i + 1} · {t.dir.split(/[\\/]/).pop()}
+              </button>
+              <button
+                title="Close tab"
+                onClick={() => {
+                  list(tabs.filter((x) => x !== t));
+                  if (t.id === active) select(second || "");
+                }}
+              >
+                ×
+              </button>
+            </React.Fragment>
+          ))}
+          <button
+            disabled={!all.length || tabs.length >= 12}
+            onClick={() => add([all[0].dir])}
+          >
+            + New tab
+          </button>
+          <button disabled={tabs.length < 2} onClick={() => toggle(!split)}>
+            {split ? "Single pane" : "Split"}
+          </button>
+        </div>
+      )}
+      {visible && !tabs.length && (
+        <Pane
+          all={all}
+          id="initial"
+          initial=""
+          onOpen={(d) => {
+            list([{ id: "initial", dir: d }]);
+            select("initial");
+          }}
+        />
+      )}
+      <div className={split && tabs.length > 1 ? "panes" : ""}>
+        {tabs.map((t) => (
+          <div
+            hidden={active !== t.id && (!split || t.id !== second)}
+            key={t.id}
+          >
+            <Pane
+              all={all}
+              id={t.id}
+              initial={t.dir}
+              onFolder={(dir) =>
+                list(
+                  tabs.map((item) =>
+                    item.id === t.id ? { ...item, dir } : item,
+                  ),
+                )
+              }
+            />
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
+function Pane({
+  all,
+  id,
+  initial,
+  onOpen,
+  onFolder,
+}: {
+  all: Project[];
+  id: string;
+  initial: string;
+  onOpen?: (d: string) => void;
+  onFolder?: (d: string) => void;
+}) {
+  const [dir, set] = useState(initial || all[0]?.dir || ""),
+    [live, start] = useState(id === "initial" && !onOpen),
     [error, warn] = useState("");
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -203,14 +308,16 @@ export function Shell({ all }: { all: Project[] }) {
     let gone = false;
     const send = (input = "") =>
       invoke("terminal", {
+        id,
         input,
         cols: input ? 0 : c.cols,
         rows: input ? 0 : c.rows,
       }).catch((e) => warn(String(e)));
-    const sub = listen<number[]>("shell-output", (e) => {
+    const sub = listen<number[]>("shell-output-" + id, (e) => {
       if (!gone) c.write(new Uint8Array(e.payload));
     });
     const ob = new ResizeObserver(() => {
+      if (!ref.current?.offsetWidth) return;
       fit.fit();
       send();
     });
@@ -219,7 +326,8 @@ export function Shell({ all }: { all: Project[] }) {
     sub
       .then(async () => {
         if (!gone) {
-          await tool("shell", dir);
+          await tool("shell", dir, id);
+          if (gone) await tool("close", "", id);
           if (!gone) {
             send();
             c.focus();
@@ -235,20 +343,30 @@ export function Shell({ all }: { all: Project[] }) {
       ob.disconnect();
       void sub.then((off) => off());
       c.dispose();
-      void tool("close", "");
+      void tool("close", "", id);
     };
   }, [live]);
   return (
     <section className="panel">
       <div className="row">
         <h3>PowerShell</h3>
-        {!live && <Picker all={all} value={dir} onChange={set} />}
+        {!live && (
+          <Picker
+            all={all}
+            value={dir}
+            onChange={(d) => {
+              set(d);
+              onFolder?.(d);
+            }}
+          />
+        )}
         <button
           disabled={!dir}
           className="primary"
           onClick={() => {
             warn("");
-            start(!live);
+            if (onOpen) onOpen(dir);
+            else start(!live);
           }}
         >
           {live ? "End session" : "Open shell"}
@@ -256,7 +374,7 @@ export function Shell({ all }: { all: Project[] }) {
       </div>
       {live && (
         <>
-          <p>{dir} · Leaving this page ends the shell session.</p>
+          <p>{dir} · Session stays open across pages.</p>
           <div className="console" ref={ref} />
         </>
       )}
@@ -335,6 +453,13 @@ export function Services({ all, act, running }: Props & { running: string[] }) {
   const [name, set] = useState("Local stack"),
     [rows, edit] = useState<Line[]>(profiles["Local stack"] || [["", ""]]),
     [msg, notify] = useState("");
+  const [configs, store] = stored<Record<string, any>>("launchOptions", {}),
+    [options, configure] = useState<any>(configs["Local stack"] || {});
+  const payload = { ...options, rows };
+  function remember(ok: unknown) {
+    if (ok && localStorage.getItem("restore") === "yes")
+      localStorage.setItem("lastLaunch", JSON.stringify(payload));
+  }
   const update = (i: number, row: Line) =>
     edit(rows.map((v, k) => (i === k ? row : v)));
   return (
@@ -347,10 +472,15 @@ export function Services({ all, act, running }: Props & { running: string[] }) {
             if (e.target.value) {
               set(e.target.value);
               edit(profiles[e.target.value]);
+              configure(configs[e.target.value] || {});
             }
           }}
         >
-          <option value="">Load profile…</option>
+          <option value="">
+            {Object.keys(profiles).length
+              ? "Load profile…"
+              : "No saved profiles"}
+          </option>
           {Object.keys(profiles).map((n) => (
             <option key={n}>{n}</option>
           ))}
@@ -361,9 +491,14 @@ export function Services({ all, act, running }: Props & { running: string[] }) {
           onChange={(e) => set(e.target.value)}
         />
         <button
-          disabled={!name.trim()}
+          disabled={
+            !name.trim() ||
+            !rows.length ||
+            rows.some(([d, c]) => !d || !c.trim())
+          }
           onClick={() => {
             save({ ...profiles, [name]: rows });
+            store({ ...configs, [name]: options });
             notify("Saved on this device.");
           }}
         >
@@ -374,6 +509,57 @@ export function Services({ all, act, running }: Props & { running: string[] }) {
         Choose one PowerShell command per project. Keep credentials out of saved
         commands.
       </p>
+      <details className="bench">
+        <summary>Startup order & recovery</summary>
+        <p>
+          Services start from top to bottom. A port pauses startup until it
+          listens on localhost. A timeout stops this launch.
+        </p>
+        {rows.map(
+          ([d], i) =>
+            d && (
+              <div className="row" key={i}>
+                <code>
+                  {i + 1} · {d}
+                </code>
+                <input
+                  type="number"
+                  min="1"
+                  max="65535"
+                  placeholder="Wait for port"
+                  value={options.ports?.[d] || ""}
+                  onChange={(e) =>
+                    configure({
+                      ...options,
+                      ports: { ...options.ports, [d]: e.target.value },
+                    })
+                  }
+                />
+              </div>
+            ),
+        )}
+        <div className="row recoveryControls">
+          <label className="formChoice">
+            <input
+              type="checkbox"
+              checked={!!options.retry}
+              onChange={(e) =>
+                configure({ ...options, retry: e.target.checked })
+              }
+            />{" "}
+            Retry once on failure
+          </label>
+          <input
+            type="number"
+            min="1"
+            max="65535"
+            aria-label="Open browser port"
+            placeholder="Open browser port"
+            value={options.browser || ""}
+            onChange={(e) => configure({ ...options, browser: e.target.value })}
+          />
+        </div>
+      </details>
       {rows.map(([d, c], i) => (
         <div className="row" key={i}>
           <Picker
@@ -404,15 +590,16 @@ export function Services({ all, act, running }: Props & { running: string[] }) {
           className="primary"
           onClick={() => {
             notify("");
-            tool("services", rows[0][0], JSON.stringify(rows)).catch((e) =>
-              notify(String(e)),
-            );
+            tool("services", rows[0][0], JSON.stringify(payload))
+              .then(remember)
+              .catch((e) => notify(String(e)));
           }}
         >
           <Play />
           Run profile
         </button>
         <button
+          disabled={!rows.some(([d]) => running.includes(d))}
           onClick={() =>
             rows.forEach(([d]) => running.includes(d) && act("stop", d))
           }
@@ -424,9 +611,9 @@ export function Services({ all, act, running }: Props & { running: string[] }) {
           disabled={!rows.some(([d]) => running.includes(d))}
           onClick={() => {
             notify("");
-            tool("restart", rows[0][0], JSON.stringify(rows)).catch((e) =>
-              notify(String(e)),
-            );
+            tool("restart", rows[0][0], JSON.stringify(payload))
+              .then(remember)
+              .catch((e) => notify(String(e)));
           }}
         >
           Restart profile
@@ -575,6 +762,12 @@ export function Inspect({
         <p>Checking project…</p>
       ) : (
         <>
+          <ProjectTools
+            key={p.dir}
+            p={p}
+            deps={info.dependencies}
+            refresh={read}
+          />
           <details open>
             <summary>Environment checker</summary>
             {Object.entries(info.tools).map(([k, v]) => (

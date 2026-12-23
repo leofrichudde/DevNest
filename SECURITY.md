@@ -1,6 +1,6 @@
 # Security policy
 
-The latest stable Windows release is the maintenance target. The initial 1.0.0 builds are unsigned. See the [code signing policy](CODE_SIGNING.md) and [privacy policy](PRIVACY.md).
+The latest stable Windows release is the maintenance target. The 1.0.0 and 1.1.0 builds have no Windows publisher signature. See the [code signing policy](CODE_SIGNING.md) and [privacy policy](PRIVACY.md).
 
 ## Report a security issue privately
 
