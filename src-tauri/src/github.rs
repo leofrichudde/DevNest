@@ -231,7 +231,7 @@ fn execute(app: AppHandle, op: String, data: Value) -> R<Value> {
                     "https",
                 ])
                 .spawn()
-                .map_err(|_| "Install GitHub CLI and restart DevNest.")?;
+                .map_err(|_| "Install GitHub CLI and restart Devroft.")?;
             std::thread::spawn(move || {
                 use tauri::Emitter;
                 let _ = child.wait();
@@ -410,7 +410,7 @@ fn validate() {
 
 #[test]
 fn preview_local_repository() {
-    let d = std::env::temp_dir().join(format!("devnest-git-{}", std::process::id()));
+    let d = std::env::temp_dir().join(format!("devroft-git-{}", std::process::id()));
     std::fs::create_dir(&d).unwrap();
     assert_eq!(plan(&d).unwrap()["mode"], "init");
     git(&d, &["init", "-b", "main"]).unwrap();

@@ -1,4 +1,4 @@
-DevNest 1.1.0 | Third-party notices
+Devroft 1.2.0 | Third-party notices
 
 Libraries retain their respective licenses. This inventory includes build and platform-specific dependencies.
 

@@ -1,3 +1,5 @@
+import { gt, valid } from "semver";
+import { version as appVersion } from "../package.json";
 import React, { useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import type { Project } from "./workspace";
@@ -383,7 +385,7 @@ function Live({ tab, act }: { tab: string; act: Act }) {
           value={filter}
           onChange={(e) => q(e.target.value)}
         />
-        <small>Live · Only DevNest services can be stopped</small>
+        <small>Live · Only Devroft services can be stopped</small>
       </div>
       {err || (!rows.length && <p>No active entries.</p>)}
       {rows
@@ -687,9 +689,18 @@ const allowed = (k: string) =>
     "compactSidebar",
     "collections",
   ].includes(k) || k.startsWith("tag:");
+// The 1.1 installer exits before the previous WebView can clear this value.
+function pendingUpdate() {
+  const cached = get("newVersion");
+  if (!cached || !valid(cached) || !gt(cached, appVersion)) {
+    if (cached) localStorage.removeItem("newVersion");
+    return "";
+  }
+  return cached;
+}
 export function Preferences() {
   const [auto, enable] = useState(get("checkUpdates") === "yes"),
-    [version, set] = useState(get("newVersion")),
+    [version, set] = useState(pendingUpdate),
     { run, status, tell, busy } = useTask();
   function check(install = "") {
     return run(async () => {
@@ -738,7 +749,7 @@ export function Preferences() {
                 for (const [k, x] of Object.entries(v))
                   if (allowed(k) && typeof x === "string")
                     localStorage.setItem(k, x);
-                tell("Imported. Restart DevNest to apply changes.");
+                tell("Imported. Restart Devroft to apply changes.");
               })
             }
           >
@@ -801,7 +812,7 @@ export function Preferences() {
   );
 }
 export function Startup() {
-  const [v, set] = useState(get("newVersion"));
+  const [v, set] = useState(pendingUpdate);
   useEffect(() => {
     if (
       get("checkUpdates") === "yes" &&

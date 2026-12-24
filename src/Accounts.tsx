@@ -23,7 +23,7 @@ export function AccountSettings() {
     task(async () => {
       await signIn();
       notify(
-        "Follow the terminal and browser prompts. DevNest will check your account automatically.",
+        "Follow the terminal and browser prompts. Devroft will check your account automatically.",
       );
       show(null);
     });

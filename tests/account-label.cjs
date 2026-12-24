@@ -24,7 +24,7 @@ for (const login of ["example-one", "example-two", ""]) {
   const markup = renderToStaticMarkup(
     React.createElement(components.AccountSettings),
   );
-  assert(!markup.includes("Disconnect DevNest"));
+  assert(!markup.includes("Disconnect Devroft"));
   assert.equal(markup.includes("Disconnect @" + login), !!login);
 }
 console.log("PASS account labels for two test users and signed-out state");

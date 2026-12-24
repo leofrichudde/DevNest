@@ -12,6 +12,7 @@ src-tauri/gen/
 src-tauri/icons/*
 !src-tauri/icons/icon.ico
 !src-tauri/icons/icon.png
+!src-tauri/icons/orbit.svg
 
 # Local signing material
 *.dpapi

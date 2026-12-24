@@ -133,8 +133,8 @@ export function GitHub({
         {!login && !checking && (
           <p>
             {disconnected
-              ? "Disconnected in DevNest. Choose Connect GitHub to use your current CLI account."
-              : "DevNest uses your active GitHub CLI account. Sign in once to restore it automatically on startup."}
+              ? "Disconnected in Devroft. Choose Connect GitHub to use your current CLI account."
+              : "Devroft uses your active GitHub CLI account. Sign in once to restore it automatically on startup."}
           </p>
         )}
         {issue && <p role="status">{issue}</p>}

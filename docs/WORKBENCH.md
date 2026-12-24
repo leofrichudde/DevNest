@@ -1,4 +1,4 @@
-# DevNest 1.1.0 guide
+# Devroft 1.2.0 guide
 
 Start with a trusted folder in **Workspace** or choose a template and a new folder name. Templates create local files only. Install Node.js with npm, Python or Rust for the corresponding template. Use **Processes → Launcher** to run a suggested command. The Node.js template listens on 127.0.0.1:3000 unless PORT is set.
 
@@ -38,9 +38,9 @@ Update checks are optional. They contact the latest GitHub release and require a
 
 ## Docker checks
 
-Open **Processes → Docker**. DevNest uses the active Windows Docker CLI context. Check it with `docker context show` and verify that `docker version` reports a server. Start your engine first. Select **Refresh containers** after changing contexts. An empty list is normal when no containers exist. Create a container with Docker CLI or Compose, then use DevNest to read the latest 120 log lines or confirm a start, restart or stop. Confirm the target context before changing state, especially with a remote engine.
+Open **Processes → Docker**. Devroft uses the active Windows Docker CLI context. Check it with `docker context show` and verify that `docker version` reports a server. Start your engine first. Select **Refresh containers** after changing contexts. An empty list is normal when no containers exist. Create a container with Docker CLI or Compose, then use Devroft to read the latest 120 log lines or confirm a start, restart or stop. Confirm the target context before changing state, especially with a remote engine.
 
-The optional end-to-end test requires the packaged 1.1.0 portable executable in the local release folder, a working Linux Docker context and a locally available Alpine image. It creates a temporary container with networking disabled and removes it after the test.
+The optional end-to-end test requires the packaged 1.2.0 portable executable in the local release folder, a working Linux Docker context and a locally available Alpine image. It creates a temporary container with networking disabled and removes it after the test.
 
 ```powershell
 docker pull alpine:3.25.1

@@ -4,10 +4,10 @@ const fs = require("fs"),
   assert = require("assert/strict"),
   { spawn } = require("child_process");
 const dir = fs.mkdtempSync(
-  path.join(require("os").tmpdir(), "DevNest Login QA "),
+  path.join(require("os").tmpdir(), "Devroft Login QA "),
 );
 const exe = path.resolve(
-  process.argv[2] || "src-tauri/target/release/devnest.exe",
+  process.argv[2] || "src-tauri/target/release/devroft.exe",
 );
 const user = process.env.DEVNEST_EXPECT_LOGIN;
 assert.ok(

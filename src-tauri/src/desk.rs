@@ -20,13 +20,13 @@ pub fn tray(app: &mut tauri::App) -> tauri::Result<()> {
         menu::{Menu, MenuItem},
         tray::TrayIconBuilder,
     };
-    let show = MenuItem::with_id(app, "show", "Open DevNest", true, None::<&str>)?;
+    let show = MenuItem::with_id(app, "show", "Open Devroft", true, None::<&str>)?;
     let exit = MenuItem::with_id(app, "exit", "Quit and stop services", true, None::<&str>)?;
     let menu = Menu::with_items(app, &[&show, &exit])?;
     if let Some(icon) = app.default_window_icon() {
-        TrayIconBuilder::with_id("devnest")
+        TrayIconBuilder::with_id("devroft")
             .icon(icon.clone())
-            .tooltip("DevNest")
+            .tooltip("Devroft")
             .menu(&menu)
             .on_menu_event(|app, event| match event.id.as_ref() {
                 "show" => {
@@ -172,9 +172,9 @@ fn template(parent: &Path, name: &str, kind: &str) -> R<PathBuf> {
         return Err("Use letters, numbers, hyphens or underscores.".into());
     }
     let files:Vec<(&str,String)>=match kind{
- "node"=>vec![("package.json",json!({"name":name.to_lowercase(),"private":true,"scripts":{"dev":"node server.cjs"}}).to_string()),("server.cjs","const http = require('node:http');\nconst port = Number(process.env.PORT || 3000);\nhttp.createServer((req,res)=>res.end('Hello from DevNest')).listen(port,'127.0.0.1',()=>console.log('http://localhost:'+port));\n".into())],
- "python"=>vec![("requirements.txt","".into()),("main.py","print('Hello from DevNest')\n".into())],
- "rust"=>vec![("Cargo.toml",format!("[package]\nname = \"app_{}\"\nversion = \"0.1.0\"\nedition = \"2021\"\n",name.to_lowercase())),("src/main.rs","fn main() { println!(\"Hello from DevNest\"); }\n".into())],
+ "node"=>vec![("package.json",json!({"name":name.to_lowercase(),"private":true,"scripts":{"dev":"node server.cjs"}}).to_string()),("server.cjs","const http = require('node:http');\nconst port = Number(process.env.PORT || 3000);\nhttp.createServer((req,res)=>res.end('Hello from Devroft')).listen(port,'127.0.0.1',()=>console.log('http://localhost:'+port));\n".into())],
+ "python"=>vec![("requirements.txt","".into()),("main.py","print('Hello from Devroft')\n".into())],
+ "rust"=>vec![("Cargo.toml",format!("[package]\nname = \"app_{}\"\nversion = \"0.1.0\"\nedition = \"2021\"\n",name.to_lowercase())),("src/main.rs","fn main() { println!(\"Hello from Devroft\"); }\n".into())],
  _=>return Err("Unknown template".into())};
     let path = parent.join(name);
     fs::create_dir(&path).map_err(|e| e.to_string())?;
@@ -317,7 +317,7 @@ fn perform(app: AppHandle, op: String, dir: String, data: Value) -> R<Value> {
     match op.as_str() {
         "ports" | "resources" => return monitor(&app, op == "ports"),
         "hide" => {
-            if app.tray_by_id("devnest").is_none() {
+            if app.tray_by_id("devroft").is_none() {
                 return Err("Tray unavailable".into());
             }
             app.get_webview_window("main")
@@ -345,11 +345,11 @@ fn perform(app: AppHandle, op: String, dir: String, data: Value) -> R<Value> {
         }
         "backup" => {
             if let Some(path) = rfd::FileDialog::new()
-                .set_file_name("DevNest-settings.json")
+                .set_file_name("Devroft-settings.json")
                 .save_file()
             {
                 let s = state.lock().unwrap();
-                let v = json!({"format":"DevNest-1","roots":s.workspace.roots,"stars":s.workspace.stars,"preferences":data});
+                let v = json!({"format":"Devroft-1","roots":s.workspace.roots,"stars":s.workspace.stars,"preferences":data});
                 fs::write(path, serde_json::to_vec_pretty(&v).unwrap())
                     .map_err(|e| e.to_string())?;
                 return Ok(json!(true));
@@ -365,7 +365,7 @@ fn perform(app: AppHandle, op: String, dir: String, data: Value) -> R<Value> {
                 }
                 let v: Value = serde_json::from_slice(&fs::read(path).map_err(|e| e.to_string())?)
                     .map_err(|_| "Invalid backup")?;
-                if v["format"] != "DevNest-1" {
+                if v["format"] != "Devroft-1" && v["format"] != "DevNest-1" {
                     return Err("Unknown backup format".into());
                 }
                 let mut list = vec![];

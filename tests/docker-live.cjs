@@ -7,11 +7,11 @@ const assert = require("node:assert/strict");
 const { randomUUID } = require("node:crypto");
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 const folder = fs.mkdtempSync(
-  path.join(require("node:os").tmpdir(), "DevNestDocker-"),
+  path.join(require("node:os").tmpdir(), "DevroftDocker-"),
 );
 const root = path.join(folder, "empty");
 fs.mkdirSync(root);
-const label = "devnest-qa-" + randomUUID().slice(0, 12);
+const label = "devroft-qa-" + randomUUID().slice(0, 12);
 const marker = "Started-" + label;
 const image = process.env.DEVNEST_DOCKER_IMAGE || "alpine:latest";
 function docker(...args) {
@@ -49,7 +49,7 @@ async function test() {
   assert.equal(state().Status, "created");
   console.log("PASS created", label);
   app = spawn(
-    path.resolve("release/DevNest-1.1.0-x64-portable.exe"),
+    path.resolve("release/Devroft-1.2.0-x64-portable.exe"),
     ["--workspace", root],
     {
       windowsHide: true,

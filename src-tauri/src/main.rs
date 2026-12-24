@@ -200,7 +200,7 @@ fn main() {
             shell::terminal
         ])
         .run(tauri::generate_context!())
-        .expect("Failed to start DevNest");
+        .expect("Failed to start Devroft");
 }
 #[cfg(test)]
 mod tests;

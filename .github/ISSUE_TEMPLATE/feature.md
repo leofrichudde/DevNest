@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Describe a workflow that DevNest could improve
+about: Describe a workflow that Devroft could improve
 title: "[Feature] "
 ---
 

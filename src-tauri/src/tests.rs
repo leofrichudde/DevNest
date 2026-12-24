@@ -1,7 +1,7 @@
 use super::*;
 #[test]
 fn scan_git_and_migrate() {
-    let root = std::env::temp_dir().join(format!("devnest-fixture-{}", std::process::id()));
+    let root = std::env::temp_dir().join(format!("devroft-fixture-{}", std::process::id()));
     std::fs::create_dir(&root).unwrap();
     let dir = root.join("My Project ★");
     std::fs::create_dir_all(dir.join("node_modules/lib")).unwrap();

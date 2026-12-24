@@ -558,7 +558,7 @@ mod tests {
     }
     fn lab(name: &str) -> Lab {
         let dir = std::env::temp_dir().join(format!(
-            "devnest-center-{}-{}-{}",
+            "devroft-center-{}-{}-{}",
             name,
             std::process::id(),
             std::time::SystemTime::now()
@@ -573,7 +573,7 @@ mod tests {
         fs::create_dir(d).unwrap();
         git(d, &["init", "-b", "main"]).unwrap();
         for (k, v) in [
-            ("user.name", "DevNest QA"),
+            ("user.name", "Devroft QA"),
             ("user.email", "qa@example.invalid"),
             ("commit.gpgSign", "false"),
             ("core.autocrlf", "false"),

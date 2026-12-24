@@ -1,32 +1,32 @@
-/* DevNest workspace surfaces */
+/* Devroft workspace surfaces */
 body,
 body.light {
-  --canvas: #0b1017;
-  --chrome: #10161f;
-  --surface: #141c27;
-  --lift: #1a2532;
-  --line: #263342;
+  --canvas: #080e17;
+  --chrome: #0c131e;
+  --surface: #111b29;
+  --lift: #182435;
+  --line: #29394c;
   --border: var(--line);
   --ink: #edf4fa;
   --muted: #a1b0c2;
   --soft: #91a4ba;
-  --accent: #56e4c1;
+  --accent: #50f59c;
   --on: #08281f;
-  --tint: #15372f;
-  --aqua: #57dfbe;
+  --tint: #103927;
+  --aqua: #55efaa;
   --blue: #82b5ff;
   --amber: #ffc376;
   --lilac: #b8a2ff;
   --danger: #ff969c;
-  --slice0: #50d9b8;
+  --slice0: #4ee69b;
   --slice1: #709ffa;
   --slice2: #b29af7;
   --slice3: #ffb574;
   --c0: #233041;
-  --c1: #1a514b;
-  --c2: #1c8374;
-  --c3: #26b796;
-  --c4: #66f3c9;
+  --c1: #134d38;
+  --c2: #188257;
+  --c3: #2db87d;
+  --c4: #56f59e;
   --mono: "Cascadia Mono", Consolas, monospace;
   --nav-width: clamp(178px, 15.4vw, 220px);
   --gutter: clamp(16px, 2vw, 34px);
@@ -42,10 +42,10 @@ body.light {
   --ink: #162338;
   --muted: #52637a;
   --soft: #5b6c82;
-  --accent: #00755e;
+  --accent: #007044;
   --on: #fff;
-  --tint: #ddf6ee;
-  --aqua: #00745e;
+  --tint: #e0faeb;
+  --aqua: #007448;
   --blue: #295fc1;
   --amber: #965203;
   --lilac: #7352b7;
@@ -150,20 +150,19 @@ body.light {
   padding: 0 8px 0 19px;
   gap: 2px;
 }
-#root .brand {
-  font-size: 16px;
-  font-weight: 700;
+#root header .brand {
+  font-size: 19px;
+  font-weight: 750;
+  line-height: 20px;
+  align-items: center;
   letter-spacing: -0.035em;
-  gap: 9px;
+  gap: 7px;
   width: calc(var(--nav-width) - 60px);
   margin: 0;
 }
-#root .brand svg {
-  width: 25px;
-  height: 25px;
-  color: var(--accent);
-  stroke-width: 2.25;
-  fill: color-mix(in srgb, var(--accent) 17%, transparent);
+#root .brand img {
+  width: 19px;
+  height: 20px;
   pointer-events: none;
 }
 #root header .railToggle {
@@ -1060,12 +1059,13 @@ body.light {
     padding-left: 10px;
   }
   #root header .brand {
-    width: 91px;
-    font-size: 14px;
+    width: 94px;
+    font-size: 17px;
     gap: 5px;
   }
-  #root header .brand svg {
-    width: 19px;
+  #root header .brand img {
+    width: 17px;
+    height: 18px;
   }
   #root header .railToggle {
     padding: 4px;
@@ -1154,7 +1154,7 @@ body.light {
 #root .card .actions button.gitQuick:hover {
   border-color: var(--accent);
 }
-#root .brand svg {
+#root .brand img {
   flex-shrink: 0;
 }
 #root aside button.gh-account i {
@@ -1203,3 +1203,5 @@ body.light {
     padding: 4px;
   }
 }
+
+body.light #root .brand img { background: #080e18; padding: 3px; border-radius: 6px; }

@@ -32,7 +32,7 @@ const issue = (e: unknown) => {
   )
     ? "Sign in with GitHub CLI to connect."
     : /Cannot start/.test(s)
-      ? "Install GitHub CLI and restart DevNest."
+      ? "Install GitHub CLI and restart Devroft."
       : "Could not reach GitHub. Check your connection and retry.";
 };
 export async function identity(force = false) {

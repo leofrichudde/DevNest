@@ -1,3 +1,4 @@
+import orbit from "../logo.svg";
 import { resizeCorner } from "./resize";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { Copy, PanelBottomClose } from "lucide-react";
@@ -79,7 +80,6 @@ import {
 } from "./Workbench";
 import {
   ArrowUpRight,
-  Layers,
   HardDrive,
   LayoutDashboard,
   FolderGit2,
@@ -550,8 +550,8 @@ function App() {
         ))}
       <header data-tauri-drag-region className="row">
         <div data-tauri-drag-region className="brand row">
-          <Layers aria-hidden="true" />
-          DevNest
+          <img src={orbit} draggable={false} alt="" />
+          Devroft
         </div>
         <button
           title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
@@ -845,15 +845,15 @@ function App() {
                 </button>
               </div>
               <p>
-                Checks local projects while DevNest is open. Pauses in demo mode
+                Checks local projects while Devroft is open. Pauses in demo mode
                 and during Git or project review. {last && "Last scan " + last}
               </p>
             </div>
             <br />
             {!demo && <AccountSettings />}
             <div className="about">
-              <h3>About DevNest</h3>
-              <p>Version 1.1.0 · MIT License · © 2026 Leofric Hudde</p>
+              <h3>About Devroft</h3>
+              <p>Version 1.2.0 · MIT License · © 2026 Leofric Hudde</p>
               <button className="primary" onClick={() => act("profile")}>
                 github.com/leofrichudde ↗
               </button>

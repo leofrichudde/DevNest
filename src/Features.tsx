@@ -884,7 +884,7 @@ export function Analytics({ all }: { all: Project[] }) {
         </button>
       </div>
       <p>
-        Time counts running services while DevNest is open, not editor activity.
+        Time counts running services while Devroft is open, not editor activity.
         Commits cover the last year.
       </p>
       {tech.map((t) => {

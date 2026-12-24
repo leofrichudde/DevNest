@@ -4,15 +4,17 @@ Set-Location (Split-Path -Parent $PSScriptRoot)
 $v = (Get-Content package.json -Raw | ConvertFrom-Json).version
 $config = Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json
 if ($v -ne $config.version) {throw 'Version mismatch'}
-$prefix = "DevNest-$v"
+New-Item -ItemType Directory -Force -Path release | Out-Null
+$prefix = "Devroft-$v"
 $setup = "$prefix-x64-setup.exe"
 $portable = "$prefix-x64-portable.exe"
-$source = "src-tauri/target/release/bundle/nsis/DevNest_$($v)_x64-setup.exe"
+$source = "src-tauri/target/release/bundle/nsis/Devroft_$($v)_x64-setup.exe"
 if (!(Test-Path $source)) {throw 'Run npm run package first.'}
+# Keep the original signing identity and asset path for the 1.1.0 updater.
 $keys = Join-Path $env:LOCALAPPDATA DevNestSigning/v1
 if ((Get-Content "$keys/updater.pub" -Raw).Trim() -cne $config.plugins.updater.pubkey) {throw 'Wrong key'}
 Copy-Item $source "release/$setup"
-Copy-Item src-tauri/target/release/devnest.exe "release/$portable"
+Copy-Item src-tauri/target/release/devroft.exe "release/$portable"
 $protected = (Get-Content "$keys/updater.dpapi" -Raw).Trim() | ConvertTo-SecureString
 try {
   $env:TAURI_SIGNING_PRIVATE_KEY = [System.Net.NetworkCredential]::new('', $protected).Password
@@ -30,7 +32,7 @@ node scripts/verify-update.cjs "release/$setup"
 if ($LASTEXITCODE) {throw 'Verification failed'}
 @{
   version=$v
-  notes='Workspace tools, launcher, service monitoring, Docker, terminal tabs and GitHub activity.'
+  notes='DevNest is now Devroft. Your workspace and preferences are preserved.'
   pub_date=[datetime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ssZ')
   platforms=@{'windows-x86_64'=@{
     signature=(Get-Content "release/$setup.sig" -Raw).Trim()

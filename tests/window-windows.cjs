@@ -3,7 +3,7 @@ const { spawn } = require("node:child_process");
 const path = require("node:path");
 const fs = require("node:fs");
 const assert = require("node:assert/strict");
-const folder = fs.mkdtempSync(path.join(require("os").tmpdir(), "DevNest QA "));
+const folder = fs.mkdtempSync(path.join(require("os").tmpdir(), "Devroft QA "));
 const root = path.join(folder, "workspace");
 const project = path.join(root, "Sample"),
   remote = path.join(folder, "remote.git"),
@@ -38,7 +38,7 @@ fs.writeFileSync(path.join(project, "alpha.txt"), "first line");
 let page;
 const app = spawn(
   process.env.DEVNEST_TEST_EXE ||
-    path.resolve("src-tauri/target/release/devnest.exe"),
+    path.resolve("src-tauri/target/release/devroft.exe"),
   ["--workspace", root],
   {
     env: {

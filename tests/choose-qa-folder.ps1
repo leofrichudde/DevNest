@@ -27,4 +27,4 @@ for($attempt=0;$attempt -lt 80;$attempt++){
  }
  Start-Sleep -Milliseconds 200
 }
-throw 'DevNest folder picker not found'
+throw 'Devroft folder picker not found'

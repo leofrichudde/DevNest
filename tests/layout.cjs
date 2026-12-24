@@ -21,6 +21,7 @@ const fs = require("node:fs"),
     });
     page.on("pageerror", (e) => console.log(e.message));
     await page.addInitScript(() => {
+      localStorage.setItem("newVersion", "1.2.0");
       const names = [
         "storefront-web",
         "payment-api",
@@ -79,6 +80,10 @@ const fs = require("node:fs"),
     await page.goto("https://layout.invalid/");
     await page.locator(".card").first().waitFor({ timeout: 10000 });
     await page.evaluate(() => document.fonts.ready);
+    await page.waitForFunction(() => !localStorage.getItem("newVersion"), null, {
+      timeout: 10000,
+    });
+    console.log("PASS upgrade clears stale version notice");
     let failures = 0;
     await page.setViewportSize({ width: 1200, height: 750 });
     for (const [x, y, u, v, expectedW, expectedH] of [
@@ -109,6 +114,21 @@ const fs = require("node:fs"),
       if (mode === "light") await page.locator(".theme-toggle").click();
       for (const width of [680, 840, 980, 981, 1120, 1121, 1368, 1920]) {
         await page.setViewportSize({ width, height: width < 1000 ? 510 : 850 });
+        const balanced = await page.locator("header .brand").evaluate((brand) => {
+          const icon = brand.querySelector("img");
+          const size = parseFloat(getComputedStyle(brand).fontSize);
+          const height = icon?.getBoundingClientRect().height || 0;
+          return (
+            brand.textContent.trim() === "Devroft" &&
+            icon?.naturalWidth > 0 &&
+            size >= 17 &&
+            Math.abs(height - size) <= 2 &&
+            height <= 20 &&
+            brand.getBoundingClientRect().right <=
+              document.querySelector(".railToggle").getBoundingClientRect().left + 1
+          );
+        });
+        if (!balanced) throw Error("Title bar layout at " + width + " in " + mode);
         for (const name of [
           "Dashboard",
           "Projects",

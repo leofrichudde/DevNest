@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0 — 2026-12-24
+
+- DevNest is now Devroft, with the Orbit icon and a refreshed workspace.
+- Keep existing projects, preferences, GitHub CLI sessions and legacy settings backups.
+
 ## 1.1.0 — 2026-12-23
 
 This version combines the productivity, project management and integration milestones into one update from 1.0.0.

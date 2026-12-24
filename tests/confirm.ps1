@@ -5,7 +5,7 @@ Add-Type -AssemblyName UIAutomationTypes
 Add-Type @"
 using System;
 using System.Runtime.InteropServices;
-public class DevNestTestDialog {
+public class DevroftTestDialog {
 [DllImport("user32.dll")] public static extern IntPtr GetDlgItem(IntPtr h, int id);
 [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h, uint msg, IntPtr w, IntPtr l);
 }
@@ -18,9 +18,9 @@ for($attempt=0;$attempt -lt 50;$attempt++){
  foreach($window in $ui::RootElement.FindAll($tree::Children,$byId)){
  if($window.Current.Name -ne $Dialog){continue}
  $handle=[IntPtr]$window.Current.NativeWindowHandle
- $button=[DevNestTestDialog]::GetDlgItem($handle,[int]$buttonId)
- if($button -ne [IntPtr]::Zero -and [DevNestTestDialog]::PostMessage($button,245,[IntPtr]::Zero,[IntPtr]::Zero)){exit 0}
+ $button=[DevroftTestDialog]::GetDlgItem($handle,[int]$buttonId)
+ if($button -ne [IntPtr]::Zero -and [DevroftTestDialog]::PostMessage($button,245,[IntPtr]::Zero,[IntPtr]::Zero)){exit 0}
  }
  Start-Sleep -Milliseconds 150
 }
-throw 'Expected DevNest confirmation dialog was not found'
+throw 'Expected Devroft confirmation dialog was not found'

@@ -327,7 +327,7 @@ pub async fn tool(app: AppHandle, op: String, dir: String, param: String) -> R<V
 }
 #[test]
 fn diagnostics() {
-    let dir = std::env::temp_dir().join(format!("devnest-check-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("devroft-check-{}", std::process::id()));
     fs::create_dir(&dir).unwrap();
     fs::write(dir.join(".env.example"), "ONE=\nTWO=").unwrap();
     fs::write(dir.join(".env"), "ONE=hidden_test_value").unwrap();

@@ -1,26 +1,28 @@
-# DevNest
+# Devroft
+
+DevNest is now Devroft. Stop services and close terminals first. Install over DevNest 1.1.0 or replace the portable EXE. Keep the existing Windows profile and app data to retain your workspace, preferences and GitHub connection. Do not run both versions at once.
 
 **A Windows desktop workspace for local projects, development services and Git.**
 
 Find a project, start its dev server and review a commit from the same card. When your frontend needs an API, save both commands as a launch profile and start them in order.
 
-**[Download the Windows x64 installer](https://github.com/leofrichudde/DevNest/releases/download/v1.1.0/DevNest-1.1.0-x64-setup.exe)** · [Portable EXE](https://github.com/leofrichudde/DevNest/releases/download/v1.1.0/DevNest-1.1.0-x64-portable.exe) · [Installation guide](docs/GETTING_STARTED.md) · [Verify SHA-256](https://github.com/leofrichudde/DevNest/releases/download/v1.1.0/DevNest-1.1.0-SHA256.txt)
+**[Download the Windows x64 installer](https://github.com/leofrichudde/Devroft/releases/download/v1.2.0/Devroft-1.2.0-x64-setup.exe)** · [Portable EXE](https://github.com/leofrichudde/Devroft/releases/download/v1.2.0/Devroft-1.2.0-x64-portable.exe) · [Installation guide](docs/GETTING_STARTED.md) · [Verify SHA-256](https://github.com/leofrichudde/Devroft/releases/download/v1.2.0/Devroft-1.2.0-SHA256.txt)
 
-![DevNest 1.1.0 dashboard with recent projects, Git changes, commit activity and storage usage](docs/dashboard.png)
+![Devroft 1.2.0 dashboard with recent projects, Git changes, commit activity and storage usage](docs/dashboard.png)
 
-[![Latest release](https://img.shields.io/github/v/release/leofrichudde/DevNest?color=0f766e)](https://github.com/leofrichudde/DevNest/releases/latest)
-[![Release asset downloads](https://img.shields.io/github/downloads/leofrichudde/DevNest/total?color=2563eb)](https://github.com/leofrichudde/DevNest/releases)
-[![Windows build](https://github.com/leofrichudde/DevNest/actions/workflows/windows.yml/badge.svg?branch=main)](https://github.com/leofrichudde/DevNest/actions/workflows/windows.yml)
+[![Latest release](https://img.shields.io/github/v/release/leofrichudde/Devroft?color=0f766e)](https://github.com/leofrichudde/Devroft/releases/latest)
+[![Release asset downloads](https://img.shields.io/github/downloads/leofrichudde/Devroft/total?color=2563eb)](https://github.com/leofrichudde/Devroft/releases)
+[![Windows build](https://github.com/leofrichudde/Devroft/actions/workflows/windows.yml/badge.svg?branch=main)](https://github.com/leofrichudde/Devroft/actions/workflows/windows.yml)
 ![Windows x64](https://img.shields.io/badge/Windows-x64-2563eb)
 [![MIT license](https://img.shields.io/badge/license-MIT-0f766e)](LICENSE)
 
-[Demo](#demo) · [Quick start](#quick-start) · [Features](#features) · [FAQ](#faq) · [Roadmap](#roadmap) · [Build and test](#build-and-test)
+[Website](https://leofrichudde.github.io/Devroft/) · [Demo](#demo) · [Quick start](#quick-start) · [Features](#features) · [FAQ](#faq) · [Roadmap](#roadmap) · [Build and test](#build-and-test)
 
 ## Demo
 
-Follow a sample storefront from the dashboard to its dependencies, API startup order, open ports, Docker logs and staged Git changes. The 24-second tour uses the 1.1.0 interface with sample data.
+Follow a sample storefront from the dashboard to its dependencies, API startup order, open ports, Docker logs and staged Git changes. The 24-second tour uses the 1.2.0 interface with sample data.
 
-![DevNest 1.1.0 tour starting on the dashboard and ending on the light dashboard](docs/devnest-demo.gif)
+![Devroft 1.2.0 tour starting on the dashboard and ending on the light dashboard](docs/devroft-demo.gif)
 
 <details>
 <summary>Browse still screenshots in workflow order</summary>
@@ -64,9 +66,9 @@ Follow a sample storefront from the dashboard to its dependencies, API startup o
 1. **Install or run portable.** Both editions require Windows x64 and the [WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/). The installer runs per user. The portable edition runs directly. Both store preferences in your Windows profile.
 2. **Add a trusted folder.** Open **Workspace → Add folder** and select a project or its parent. To explore without adding files, try **Settings → Preview sample dashboard**.
 3. **Check the project.** In **Projects**, click its name and open **Health** to check runtimes, environment keys and a local port. Follow the project’s setup instructions before running it.
-4. **Start the server.** Select **Run** on the project card and review the command. DevNest prefers the npm `dev` script and falls back to `start`. Read **Terminal → Process output** for the URL or error. Choose **Stop** when finished.
+4. **Start the server.** Select **Run** on the project card and review the command. Devroft prefers the npm `dev` script and falls back to `start`. Read **Terminal → Process output** for the URL or error. Choose **Stop** when finished.
 
-> **Before installing** DevNest 1.1.0 has no Windows publisher signature. Windows may show an unknown publisher warning. Download from [GitHub Releases](https://github.com/leofrichudde/DevNest/releases/latest) and [check the file hash](docs/GETTING_STARTED.md#1-choose-a-download) before running it.
+> **Before installing** Devroft 1.2.0 has no Windows publisher signature. Windows may show an unknown publisher warning. Download from [GitHub Releases](https://github.com/leofrichudde/Devroft/releases/latest) and [check the file hash](docs/GETTING_STARTED.md#1-choose-a-download) before running it.
 
 | To use | Install |
 | --- | --- |
@@ -76,7 +78,7 @@ Follow a sample storefront from the dashboard to its dependencies, API startup o
 | GitHub browsing, cloning and publishing | Git and [GitHub CLI](https://cli.github.com/) |
 | Container controls | Docker CLI with a running engine and the intended context selected |
 
-Restart DevNest after installing tools. [Download the offline guide](https://github.com/leofrichudde/DevNest/releases/download/v1.1.0/DevNest-1.1.0-Getting-Started.html) or [read the troubleshooting steps](docs/GETTING_STARTED.md#7-troubleshooting).
+Restart Devroft after installing tools. [Download the offline guide](https://github.com/leofrichudde/Devroft/releases/download/v1.2.0/Devroft-1.2.0-Getting-Started.html) or [read the troubleshooting steps](docs/GETTING_STARTED.md#7-troubleshooting).
 
 ## Features
 
@@ -89,15 +91,15 @@ Press **Ctrl+K** to find a project or action. Use the arrow keys and Enter to op
 | **Projects · Favorites · Recent** | Switch between cards and lists, star projects, create collections and keep local notes and links. |
 | **Project details** | Read the README, check npm dependencies, install packages, compare environment keys with `.env.example` and override the default editor. |
 | **Processes → Launcher** | Save commands, order services, wait for ports, retry once on failure and open a local page. |
-| **Processes → Resources / Ports** | Inspect CPU, memory, uptime and TCP listeners. Stop services managed by DevNest. |
+| **Processes → Resources / Ports** | Inspect CPU, memory, uptime and TCP listeners. Stop services managed by Devroft. |
 | **Processes → Docker** | List existing containers in the active context, read logs, start, restart or stop a container. |
-| **Terminal** | Keep PowerShell tabs active across pages, split panes and review npm output. Hiding DevNest in the tray keeps services running. |
+| **Terminal** | Keep PowerShell tabs active across pages, split panes and review npm output. Hiding Devroft in the tray keeps services running. |
 | **Git Center** | Compare branch status across repositories, inspect diffs, stage individual files, manage local branches and browse commit history. |
 | **GitHub** | Clone or publish repositories and review issues, pull requests, Actions, releases and notifications. |
 | **Storage · Analytics** | Compare disk usage and project activity. Move selected generated folders to the Recycle Bin after checking that you can rebuild them. |
 | **Settings** | Choose a theme and editor, schedule local scans, export settings, manage GitHub access and check for updates. |
 
-[Changes in 1.1.0](CHANGELOG.md) · [Detailed workspace guide](docs/WORKBENCH.md)
+[Changes in 1.2.0](CHANGELOG.md) · [Detailed workspace guide](docs/WORKBENCH.md)
 
 ### Run an API and frontend together
 
@@ -117,7 +119,7 @@ Use **Load profile** to refill the form next time. The list shows **No saved pro
 
 ## FAQ
 
-### Can I use DevNest without a GitHub account?
+### Can I use Devroft without a GitHub account?
 
 Yes. Add a local folder to get started. For GitHub features, use **Settings → GitHub account**. Choose **Connect GitHub** for an existing CLI session or **Sign in with browser**. Check the username in the sidebar. **Disconnect** leaves GitHub CLI signed in. Switching the CLI account can affect other tools.
 
@@ -127,7 +129,7 @@ The installer and portable executable lack a Windows Authenticode signature. The
 
 ### How do I upgrade?
 
-From 1.0.0, stop services, quit DevNest and install 1.1.0 manually. From 1.1.0, use **Settings → Updates → Check now**. Daily checks are optional and installation requires confirmation. Portable users should replace the executable manually. Keep a private backup of your settings.
+From DevNest 1.0.0, quit the app and install Devroft manually. From DevNest 1.1.0 or later, use **Settings → Updates → Check now**. Daily checks are optional and installation requires confirmation. Portable users should replace the executable manually. Keep a private backup of your settings.
 
 ### Why is Run disabled or Docker empty?
 
@@ -147,7 +149,7 @@ These are ideas for feedback. There are no scheduled release dates.
 - **Docker Compose** — Group containers by Compose project and show service health together.
 - **Workspace portability** — Preview folder mappings before importing settings on another computer.
 
-[Suggest a use case or report a bug](https://github.com/leofrichudde/DevNest/issues/new/choose) · [Contributing](CONTRIBUTING.md)
+[Suggest a use case or report a bug](https://github.com/leofrichudde/Devroft/issues/new/choose) · [Contributing](CONTRIBUTING.md)
 
 
 ## Build and test
@@ -183,6 +185,6 @@ For an optional read-only live GitHub test, set DEVNEST_EXPECT_LOGIN to your act
 
 ## License
 
-DevNest is licensed under the [MIT License](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.txt) for dependency licenses.
+Devroft is licensed under the [MIT License](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.txt) for dependency licenses.
 
 Built by [Leofric Hudde](https://github.com/leofrichudde) with Rust, Tauri 2, React and TypeScript.

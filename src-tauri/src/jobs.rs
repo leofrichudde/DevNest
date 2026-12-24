@@ -58,7 +58,7 @@ impl Jobs {
                     )
                 })
                 .find(|(node, cli)| node.is_file() && cli.is_file())
-                .ok_or("Install Node.js with npm and restart DevNest.")?;
+                .ok_or("Install Node.js with npm and restart Devroft.")?;
             let mut c = Command::new(node);
             c.creation_flags(0x08000000).arg(cli).args(["run", script]);
             c

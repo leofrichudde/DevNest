@@ -4,7 +4,7 @@ const fs = require("fs"),
   { chromium } = require("playwright-core"),
   assert = require("assert/strict");
 const folder = fs.mkdtempSync(
-    path.join(require("os").tmpdir(), "DevNest-layout-"),
+    path.join(require("os").tmpdir(), "Devroft-layout-"),
   ),
   root = path.join(folder, "projects"),
   out = process.env.QA_DIR || folder;
@@ -14,7 +14,7 @@ fs.writeFileSync(
   '{"name":"layout-test","scripts":{"dev":"node app.js"}}',
 );
 const app = spawn(
-  path.resolve("release/DevNest-1.1.0-x64-portable.exe"),
+  path.resolve("release/Devroft-1.2.0-x64-portable.exe"),
   ["--workspace", root],
   {
     windowsHide: true,

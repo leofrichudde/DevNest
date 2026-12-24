@@ -3,7 +3,7 @@ const { spawn } = require("node:child_process");
 const path = require("node:path");
 const fs = require("node:fs");
 const assert = require("node:assert/strict");
-const folder = fs.mkdtempSync(path.join(require("os").tmpdir(), "DevNest QA "));
+const folder = fs.mkdtempSync(path.join(require("os").tmpdir(), "Devroft QA "));
 const root = path.join(folder, "workspace");
 function fixture(name, scripts, js) {
   const d = path.join(root, name);
@@ -70,7 +70,7 @@ const engine = require("node:http").createServer((req, res) => {
       JSON.stringify([
         {
           Id: "a".repeat(64),
-          Names: ["/devnest-fixture"],
+          Names: ["/devroft-fixture"],
           Image: "fixture:1",
           State: "running",
           Status: "Up 5 minutes",
@@ -93,7 +93,7 @@ const engine = require("node:http").createServer((req, res) => {
     return res.end(
       JSON.stringify({
         Id: "a".repeat(64),
-        Name: "/devnest-fixture",
+        Name: "/devroft-fixture",
         Config: { Tty: true },
       }),
     );
@@ -113,7 +113,7 @@ if (mockDocker)
 else launch("");
 function launch(host) {
   app = spawn(
-    path.resolve("src-tauri/target/release/devnest.exe"),
+    path.resolve("src-tauri/target/release/devroft.exe"),
     ["--workspace", root],
     {
       env: {
@@ -194,7 +194,7 @@ async function test() {
   w.on("pageerror", (e) => console.error(e.message));
   fs.mkdirSync("docs", { recursive: true });
   await click("Settings");
-  await w.getByText(/Version 1.1.0.*Leofric Hudde/).waitFor();
+  await w.getByText(/Version 1.2.0.*Leofric Hudde/).waitFor();
   await click("Use light theme");
   await click("Preview sample dashboard");
   await w.locator(".heat").waitFor();
@@ -298,11 +298,11 @@ async function test() {
   await w.locator(".xterm-screen").waitFor();
   await sleep(2500);
   await w.locator(".xterm-helper-textarea").focus();
-  await w.keyboard.type("Set-Content -Path devnest-qa.txt -Value OK", {
+  await w.keyboard.type("Set-Content -Path devroft-qa.txt -Value OK", {
     delay: 25,
   });
   await w.keyboard.press("Enter");
-  const shellFile = path.join(root, "No Script", "devnest-qa.txt");
+  const shellFile = path.join(root, "No Script", "devroft-qa.txt");
   for (let i = 0; i < 60 && !fs.existsSync(shellFile); i++) await sleep(200);
   assert.ok(fs.existsSync(shellFile), "PowerShell command not received");
   await click("+ New tab");
@@ -388,16 +388,16 @@ async function test() {
   console.log("PASS retry once, readiness gate and manual stop");
   if (mockDocker) {
     await click("Docker");
-    await w.getByText(/devnest-fixture/).waitFor({ timeout: 30000 });
+    await w.getByText(/devroft-fixture/).waitFor({ timeout: 30000 });
     await click("logs");
     await w.getByText(/DEVNEST_FIXTURE_LOG/).waitFor();
     await w
       .locator(".entry")
-      .filter({ hasText: "devnest-fixture" })
+      .filter({ hasText: "devroft-fixture" })
       .getByText("restart", { exact: true })
       .click();
     confirm("Manage Docker container?");
-    await w.getByText(/devnest-fixture/).waitFor();
+    await w.getByText(/devroft-fixture/).waitFor();
     console.log(
       "PASS Docker CLI against local fixture, list, logs and restart request",
     );

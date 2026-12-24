@@ -72,7 +72,7 @@ fn docker(op: &str, id: &str) -> R<Value> {
     }
     let out = cmd
         .output()
-        .map_err(|_| "Install Docker CLI and restart DevNest.")?;
+        .map_err(|_| "Install Docker CLI and restart Devroft.")?;
     if !out.status.success() {
         return Err(
             "Docker command failed. Check your active context, permissions and engine.".into(),
@@ -127,11 +127,11 @@ pub async fn updates(app: AppHandle, install: String) -> R<Value> {
     else {
         return Ok(Value::Null);
     };
-    if !u
-        .download_url
-        .as_str()
-        .starts_with("https://github.com/leofrichudde/DevNest/releases/download/")
-    {
+    if !["Devroft", "DevNest"].iter().any(|repo| {
+        u.download_url.as_str().starts_with(&format!(
+            "https://github.com/leofrichudde/{repo}/releases/download/"
+        ))
+    }) {
         return Err("Unexpected update source".into());
     }
     if !install.is_empty() {
@@ -144,7 +144,7 @@ pub async fn updates(app: AppHandle, install: String) -> R<Value> {
         if confirmed(
             "Install signed update?",
             &format!(
-                "Save your work first. DevNest will exit and run the Windows installer for {}.",
+                "Save your work first. Devroft will exit and run the Windows installer for {}.",
                 u.version
             ),
         ) {
