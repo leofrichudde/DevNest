@@ -3,19 +3,19 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>DevNest — Your local dev workspace for Windows</title>
+    <title>Devroft — Your local dev workspace for Windows</title>
     <meta
       name="description"
       content="Run local projects, launch services, inspect Docker logs and manage Git in one open-source Windows desktop app. Built with Rust and Tauri."
     />
-    <meta property="og:title" content="DevNest — Your local dev workspace" />
+    <meta property="og:title" content="Devroft — Your local dev workspace" />
     <meta
       property="og:description"
       content="Start your frontend and API together, monitor ports and review Git changes. Free and open source for Windows."
     />
     <meta
       property="og:image"
-      content="https://leofrichudde.github.io/DevNest/assets/dashboard.png"
+      content="https://leofrichudde.github.io/Devroft/assets/dashboard.png"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/mark.svg" />
@@ -34,29 +34,7 @@
     <header>
       <div class="wrap bar">
         <a class="brand" href="#top"
-          ><svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            class="lucide lucide-layers"
-            aria-hidden="true"
-          >
-            <path
-              d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
-            ></path>
-            <path
-              d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"
-            ></path>
-            <path
-              d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"
-            ></path></svg
-          >DevNest</a
+          ><img src="assets/mark.svg" class="orbit" alt="" />Devroft</a
         >
         <nav id="nav" aria-label="Main">
           <a href="#features">Features</a><a href="#demo">Demo</a
@@ -104,7 +82,7 @@
                 d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
               ></path>
             </svg></button
-          ><a href="https://github.com/leofrichudde/DevNest" class="gh"
+          ><a href="https://github.com/leofrichudde/Devroft" class="gh"
             ><svg
               xmlns="http://www.w3.org/2000/svg"
               width="24"
@@ -175,11 +153,8 @@
         <canvas aria-hidden="true" id="waves"></canvas>
         <div class="wrap intro">
           <a
-            class="pill"
-            href="https://github.com/leofrichudde/DevNest/releases/latest"
-            ><i></i><strong data-version>v1.1.0</strong>
-            <span>See what’s new</span
-            ><svg
+            class="pill" href="#changelog"
+            ><i></i><span>Introducing Devroft</span><svg
               xmlns="http://www.w3.org/2000/svg"
               width="24"
               height="24"
@@ -205,7 +180,7 @@
             <a
               class="btn primary"
               data-file="x64-setup.exe"
-              href="https://github.com/leofrichudde/DevNest/releases/download/v1.1.0/DevNest-1.1.0-x64-setup.exe"
+              href="https://github.com/leofrichudde/Devroft/releases/download/v1.2.0/Devroft-1.2.0-x64-setup.exe"
               ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path
                   d="M1 1h10v10H1zM13 1h10v10H13zM1 13h10v10H1zM13 13h10v10H13z"
@@ -238,7 +213,7 @@
             <span>Windows x64</span><i></i
             ><a
               data-file="x64-portable.exe"
-              href="https://github.com/leofrichudde/DevNest/releases/download/v1.1.0/DevNest-1.1.0-x64-portable.exe"
+              href="https://github.com/leofrichudde/Devroft/releases/download/v1.2.0/Devroft-1.2.0-x64-portable.exe"
               >Portable version
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -257,7 +232,7 @@
                 <path d="m6 11 6 6 6-6"></path>
                 <path d="M19 21H5"></path></svg></a
             ><i></i
-            ><a href="https://github.com/leofrichudde/DevNest/blob/main/LICENSE"
+            ><a href="https://github.com/leofrichudde/Devroft/blob/main/LICENSE"
               >MIT license</a
             >
           </div>
@@ -267,14 +242,14 @@
               width="1192"
               height="820"
               fetchpriority="high"
-              alt="DevNest dashboard with recent projects, running services, Git changes and storage breakdown"
+              alt="Devroft dashboard with recent projects, running services, Git changes and storage breakdown"
               src="assets/dashboard.png"
             />
           </div>
         </div>
       </section>
       <div class="stats wrap">
-        <a href="https://github.com/leofrichudde/DevNest/stargazers"
+        <a href="https://github.com/leofrichudde/Devroft/stargazers"
           ><svg
             xmlns="http://www.w3.org/2000/svg"
             width="24"
@@ -294,7 +269,7 @@
           </svg>
           <strong id="starCount">136</strong> GitHub stars</a
         ><a
-          href="https://github.com/leofrichudde/DevNest/releases"
+          href="https://github.com/leofrichudde/Devroft/releases"
           title="Installer and portable downloads across releases, including test downloads"
           ><svg
             xmlns="http://www.w3.org/2000/svg"
@@ -314,7 +289,7 @@
             <path d="m7 10 5 5 5-5"></path>
           </svg>
           <strong id="downloads">11</strong> EXE downloads</a
-        ><a href="https://github.com/leofrichudde/DevNest/blob/main/LICENSE"
+        ><a href="https://github.com/leofrichudde/Devroft/blob/main/LICENSE"
           ><svg
             xmlns="http://www.w3.org/2000/svg"
             width="24"
@@ -419,7 +394,7 @@
             <h3>Find busy ports</h3>
             <p>
               See which process owns a port, check CPU and memory usage, and
-              stop services you started in DevNest.
+              stop services you started in Devroft.
             </p>
           </article>
           <article>
@@ -503,8 +478,8 @@
       </section>
       <section class="wrap block centered" id="demo">
         <div class="eyebrow">Product tour</div>
-        <h2>Explore DevNest.</h2>
-        <p>Take a closer look at the sample workspace in version 1.1.0.</p>
+        <h2>Explore Devroft.</h2>
+        <p>Take a closer look at the sample workspace in version 1.2.0.</p>
         <div class="tabs" role="group" aria-label="Choose a screenshot">
           <button aria-pressed="true" data-image="dashboard">Dashboard</button
           ><button aria-pressed="false" data-image="projects">Projects</button
@@ -568,7 +543,7 @@
               <circle cx="12" cy="12" r="10"></circle>
             </svg>
             Watch the 24-second tour</button
-          ><a href="https://github.com/leofrichudde/DevNest#demo"
+          ><a href="https://github.com/leofrichudde/Devroft#demo"
             >All screenshots
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -594,7 +569,7 @@
         <div class="steps">
           <ol>
             <li>
-              <h3>Install DevNest</h3>
+              <h3>Install Devroft</h3>
               <p>
                 Choose the installer or portable EXE for Windows x64. Both need
                 the
@@ -615,7 +590,7 @@
               <h3>Start the server</h3>
               <p>
                 Install the project’s dependencies, then select <b>Run</b>.
-                DevNest tries the npm <code>dev</code> script first, then
+                Devroft tries the npm <code>dev</code> script first, then
                 <code>start</code>. Find the server URL in
                 <b>Terminal → Process output</b>.
               </p>
@@ -623,7 +598,7 @@
           </ol>
           <div class="guides">
             <a
-              href="https://github.com/leofrichudde/DevNest/blob/main/docs/GETTING_STARTED.md"
+              href="https://github.com/leofrichudde/Devroft/blob/main/docs/GETTING_STARTED.md"
               ><svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
@@ -659,7 +634,7 @@
                 <path d="M7 7h10v10"></path>
                 <path d="M7 17 17 7"></path></svg></a
             ><a
-              href="https://github.com/leofrichudde/DevNest/blob/main/docs/WORKBENCH.md"
+              href="https://github.com/leofrichudde/Devroft/blob/main/docs/WORKBENCH.md"
               ><svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
@@ -694,7 +669,7 @@
                 <path d="M7 7h10v10"></path>
                 <path d="M7 17 17 7"></path></svg></a
             ><a
-              href="https://github.com/leofrichudde/DevNest/blob/main/docs/GETTING_STARTED.md#6-connect-github-and-sync"
+              href="https://github.com/leofrichudde/Devroft/blob/main/docs/GETTING_STARTED.md#6-connect-github-and-sync"
               ><svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
@@ -730,7 +705,7 @@
                 <path d="M7 7h10v10"></path>
                 <path d="M7 17 17 7"></path></svg></a
             ><a
-              href="https://github.com/leofrichudde/DevNest/releases/download/v1.1.0/DevNest-1.1.0-Getting-Started.html"
+              href="https://github.com/leofrichudde/Devroft/releases/download/v1.2.0/Devroft-1.2.0-Getting-Started.html"
               ><svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
@@ -751,7 +726,7 @@
                 <path d="M12 18v-6"></path>
                 <path d="m9 15 3 3 3-3"></path>
               </svg>
-              Offline guide for 1.1.0
+              Offline guide for 1.2.0
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
@@ -767,7 +742,7 @@
               >
                 <path d="M7 7h10v10"></path>
                 <path d="M7 17 17 7"></path></svg></a
-            ><a href="https://github.com/leofrichudde/DevNest#build-and-test"
+            ><a href="https://github.com/leofrichudde/Devroft#build-and-test"
               ><svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
@@ -808,10 +783,11 @@
       <div class="wrap plans">
         <section id="changelog" class="block">
           <div class="eyebrow">Changelog</div>
-          <h2>What’s shipped</h2>
+          <h2>Version history</h2>
+<h3><a href="#download">v1.2.0</a></h3><p>DevNest is now Devroft. The new Orbit icon and refreshed dashboard keep your existing projects and preferences in place.</p>
           <h3>
             <a
-              href="https://github.com/leofrichudde/DevNest/releases/tag/v1.1.0"
+              href="https://github.com/leofrichudde/Devroft/releases/tag/v1.1.0"
               >v1.1.0
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -837,7 +813,7 @@
           </p>
           <h3>
             <a
-              href="https://github.com/leofrichudde/DevNest/releases/tag/v1.0.0"
+              href="https://github.com/leofrichudde/Devroft/releases/tag/v1.0.0"
               >v1.0.0
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -863,7 +839,7 @@
           </p>
           <a
             class="link"
-            href="https://github.com/leofrichudde/DevNest/releases"
+            href="https://github.com/leofrichudde/Devroft/releases"
             >All releases
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -965,7 +941,7 @@
           </ul>
           <a
             class="link"
-            href="https://github.com/leofrichudde/DevNest/issues/new?template=feature.md"
+            href="https://github.com/leofrichudde/Devroft/issues/new?template=feature.md"
             >Suggest a feature
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -990,7 +966,7 @@
         <h2>Common questions</h2>
         <details>
           <summary>
-            Is DevNest free?<svg
+            Is Devroft free?<svg
               xmlns="http://www.w3.org/2000/svg"
               width="24"
               height="24"
@@ -1008,7 +984,7 @@
             </svg>
           </summary>
           <p>
-            Yes. DevNest is open source under the MIT license. You can use your
+            Yes. Devroft is open source under the MIT license. You can use your
             local projects without creating an account.
           </p>
         </details>
@@ -1034,7 +1010,7 @@
           <p>
             Install Node.js with npm for npm projects, Git for version control
             and GitHub CLI to connect an account. Docker controls need a Docker
-            CLI and a running engine. Restart DevNest after installing tools.
+            CLI and a running engine. Restart Devroft after installing tools.
           </p>
         </details>
         <details>
@@ -1082,11 +1058,11 @@
             </svg>
           </summary>
           <p>
-            Version 1.1.0 has no Windows Authenticode signature. Download only
+            Version 1.2.0 has no Windows Authenticode signature. Download only
             from GitHub Releases and compare the SHA-256 hash with the matching
             checksum. The in-app updater verifies a separate Tauri signature.
             <a
-              href="https://github.com/leofrichudde/DevNest/blob/main/CODE_SIGNING.md"
+              href="https://github.com/leofrichudde/Devroft/blob/main/CODE_SIGNING.md"
               >Read the signing policy</a
             >.
           </p>
@@ -1119,7 +1095,7 @@
         </details>
         <details>
           <summary>
-            Where does DevNest store my data?<svg
+            Where does Devroft store my data?<svg
               xmlns="http://www.w3.org/2000/svg"
               width="24"
               height="24"
@@ -1141,7 +1117,7 @@
             profile. Removing a scan folder leaves your files on disk. Keep
             exported settings private.
             <a
-              href="https://github.com/leofrichudde/DevNest/blob/main/PRIVACY.md"
+              href="https://github.com/leofrichudde/Devroft/blob/main/PRIVACY.md"
               >Read the privacy policy</a
             >.
           </p>
@@ -1150,14 +1126,14 @@
       <section class="end centered" id="download">
         <div class="wrap">
           <div class="eyebrow">
-            Windows x64 · <span data-version>v1.1.0</span>
+            Windows x64 · <span data-version>v1.2.0</span>
           </div>
-          <h2>Get DevNest for Windows.</h2>
+          <h2>Get Devroft for Windows.</h2>
           <div class="buttons">
             <a
               class="btn primary"
               data-file="x64-setup.exe"
-              href="https://github.com/leofrichudde/DevNest/releases/download/v1.1.0/DevNest-1.1.0-x64-setup.exe"
+              href="https://github.com/leofrichudde/Devroft/releases/download/v1.2.0/Devroft-1.2.0-x64-setup.exe"
               ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path
                   d="M1 1h10v10H1zM13 1h10v10H13zM1 13h10v10H1zM13 13h10v10H13z"
@@ -1167,7 +1143,7 @@
             ><a
               class="btn"
               data-file="x64-portable.exe"
-              href="https://github.com/leofrichudde/DevNest/releases/download/v1.1.0/DevNest-1.1.0-x64-portable.exe"
+              href="https://github.com/leofrichudde/Devroft/releases/download/v1.2.0/Devroft-1.2.0-x64-portable.exe"
               ><svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
@@ -1191,7 +1167,7 @@
           <p>
             <a
               data-file="SHA256.txt"
-              href="https://github.com/leofrichudde/DevNest/releases/download/v1.1.0/DevNest-1.1.0-SHA256.txt"
+              href="https://github.com/leofrichudde/Devroft/releases/download/v1.2.0/Devroft-1.2.0-SHA256.txt"
               >SHA-256 checksums</a
             >
             · <a href="#faq">Windows signing information</a>
@@ -1202,45 +1178,23 @@
     <footer>
       <div class="wrap">
         <a class="brand" href="#top"
-          ><svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            class="lucide lucide-layers"
-            aria-hidden="true"
-          >
-            <path
-              d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
-            ></path>
-            <path
-              d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"
-            ></path>
-            <path
-              d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"
-            ></path></svg
-          >DevNest</a
+          ><img src="assets/mark.svg" class="orbit" alt="" />Devroft</a
         ><span
           >Built by
           <a href="https://github.com/leofrichudde">Leofric Hudde</a></span
-        ><a href="https://github.com/leofrichudde/DevNest">GitHub</a
+        ><a href="https://github.com/leofrichudde/Devroft">GitHub</a
         ><a
-          href="https://github.com/leofrichudde/DevNest/blob/main/CONTRIBUTING.md"
+          href="https://github.com/leofrichudde/Devroft/blob/main/CONTRIBUTING.md"
           >Contribute</a
-        ><a href="https://github.com/leofrichudde/DevNest/issues">Issues</a
-        ><a href="https://github.com/leofrichudde/DevNest/blob/main/PRIVACY.md"
+        ><a href="https://github.com/leofrichudde/Devroft/issues">Issues</a
+        ><a href="https://github.com/leofrichudde/Devroft/blob/main/PRIVACY.md"
           >Privacy</a
-        ><a href="https://github.com/leofrichudde/DevNest/blob/main/SECURITY.md"
+        ><a href="https://github.com/leofrichudde/Devroft/blob/main/SECURITY.md"
           >Security</a
         >
       </div>
     </footer>
-    <dialog aria-label="DevNest preview">
+    <dialog aria-label="Devroft preview">
       <button id="close" aria-label="Close preview">%X%</button
       ><video
         controls
@@ -1248,7 +1202,7 @@
         preload="none"
         poster="assets/dashboard.png"
         src="assets/tour.mp4"
-        aria-label="Silent DevNest tour with sample data"
+        aria-label="Silent Devroft tour with sample data"
       ></video
       ><img hidden alt="Enlarged screenshot" />
     </dialog>

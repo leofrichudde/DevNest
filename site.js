@@ -22,7 +22,7 @@ function waves() {
       g.scale(-1, 1);
     }
     const fade = g.createLinearGradient(0, 0, 660, 0);
-    const rgb = light ? "0,139,122" : side ? "65,228,205" : "60,223,189";
+    const rgb = light ? "0,139,122" : side ? "40,255,150" : "49,255,161";
     [0, 0.36, 0.72, 1].forEach((stop, i) =>
       fade.addColorStop(
         stop,
@@ -44,7 +44,7 @@ function waves() {
         465 + t * 106,
       );
       g.bezierCurveTo(635, 500 + 140 * t, 670, 565, 800, 578);
-      g.globalAlpha = 0.26 + 0.64 * Math.sin(Math.PI * (t * 0.91 + 0.08));
+      g.globalAlpha = 0.46 + 0.54 * Math.sin(Math.PI * (t * 0.91 + 0.08));
       g.stroke();
     }
     g.restore();
@@ -90,7 +90,7 @@ all("[data-image]").forEach(
         x.setAttribute("aria-pressed", x === b),
       );
       $("#gallery").src = "assets/" + b.dataset.image + ".png";
-      $("#gallery").alt = "DevNest " + b.textContent;
+      $("#gallery").alt = "Devroft " + b.textContent;
     }),
 );
 function preview(image) {
@@ -115,7 +115,7 @@ modal.onclick = (e) => {
   if (e.target === modal) modal.close();
 };
 modal.onclose = () => film.pause();
-const api = "https://api.github.com/repos/leofrichudde/DevNest";
+const api = "https://api.github.com/repos/leofrichudde/Devroft";
 async function json(url) {
   const r = await fetch(api + url, {
     credentials: "omit",
@@ -133,9 +133,9 @@ async function stats() {
   if (!/^v\d+\.\d+\.\d+$/.test(latest.tag_name)) return;
   const version = latest.tag_name.slice(1),
     prefix =
-      "https://github.com/leofrichudde/DevNest/releases/download/" +
+      "https://github.com/leofrichudde/Devroft/releases/download/" +
       latest.tag_name +
-      "/DevNest-" +
+      "/Devroft-" +
       version +
       "-";
   const urls = Array.from(all("[data-file]"), (a) => [
@@ -167,4 +167,4 @@ async function stats() {
   $("#downloads").textContent = fmt(sum);
   $("#fresh").textContent = "Source · GitHub Releases & repository";
 }
-stats().catch(() => {});
+if (location.protocol !== "file:") if (location.protocol !== "file:") stats().catch(() => {});

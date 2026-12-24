@@ -15,10 +15,10 @@
   --dim: #8d9caf;
   --border: #222d3a;
   --card: #111a25;
-  --accent: #55e2c3;
+  --accent: #50f59c;
   --header: #080d14ed;
-  --btn: #59e5c5;
-  --glow: #0fb99824;
+  --btn: #4bf79e;
+  --glow: #05bf7133;
 }
 .light {
   color-scheme: light;
@@ -28,7 +28,7 @@
   --dim: #526377;
   --border: #cfdce4;
   --card: white;
-  --accent: #007e6b;
+  --accent: #007448;
   --header: #f8fbfdf2;
   --glow: #11c79c22;
 }
@@ -137,7 +137,7 @@ footer .wrap,
   font-weight: 750;
   letter-spacing: -1px;
 }
-.brand svg {
+.brand .orbit {
   color: var(--accent);
   width: 30px;
   height: 30px;
@@ -240,7 +240,7 @@ nav {
   height: 6px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 11px #43edb99c;
+  box-shadow: 0 0 11px #50f59c99;
 }
 .pill strong {
   font-weight: 630;
@@ -271,7 +271,7 @@ h1 {
 em {
   color: var(--accent);
   font-style: normal;
-  background: linear-gradient(110deg, #81f3cf, #36d5bc);
+  background: linear-gradient(110deg, #4bff9c, #22eb81);
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -695,7 +695,7 @@ dialog img {
     font-size: 19px;
     gap: 6px;
   }
-  .brand svg {
+  .brand .orbit {
     width: 25px;
   }
   .gh > span {
@@ -862,3 +862,5 @@ dialog img {
     transition: none !important;
   }
 }
+
+.brand .orbit {width:34px;height:auto} .light .brand .orbit{background:#080e18;border-radius:8px;padding:4px} .pill span{border:0;padding:0;color:var(--fg);font-weight:600} @media(max-width:680px){.brand .orbit{width:25px}}
